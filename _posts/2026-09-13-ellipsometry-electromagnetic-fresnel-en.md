@@ -11,9 +11,11 @@ description: The mathematical chain from Maxwell's equations to the Fresnel refl
 math: true
 ---
 
-Ellipsometry determines the thickness and refractive index of a thin film by measuring how the polarization state of light changes on reflection from a sample surface. Understanding it means returning to the most basic question in electromagnetics: how light reflects and refracts at the boundary between two media. This series covers that background over three posts. This first one follows the mathematical chain from Maxwell's equations to the Fresnel equations. [Post 2](/en/posts/ellipsometry-polarization-mueller-matrix/) treats the Stokes vector and Mueller matrix that describe a polarization state, and [Post 3](/en/posts/ellipsometry-thin-film-multilayer-reflectance/) covers reflection from a multilayer thin-film stack and the ellipsometric parameters $\Psi$ and $\Delta$.
+Whether it is a photodiode or a CCD or CMOS camera, every detector of light measures how strong the light is. Yet light is a wave, and a wave has a phase as well as a strength. How much the phase of light reflected from a sample has shifted is an important clue to the thickness of a thin film. If the detector measures only intensity, how is that phase found?
 
-There is one point in particular worth watching for here. The Fresnel equations themselves are a standard result found in any optics textbook. But answering the question "why is a technique that compares polarization states needed at all?" requires pausing at the Poynting vector, midway through their derivation. A detector does not measure the electric field itself, and what is lost as a result is the motivation running through this entire series.
+Ellipsometry is the measurement technique that answers this question. It determines the thickness and refractive index of a thin film by measuring how the polarization state of light changes on reflection from a sample surface. Understanding it means returning to the most basic question in electromagnetics: how light reflects and refracts at the boundary between two media. This series covers that background over three posts. This first one follows the mathematical chain from Maxwell's equations to the Fresnel equations. [Post 2](/en/posts/ellipsometry-polarization-mueller-matrix/) treats the Stokes vector and Mueller matrix that describe a polarization state, and [Post 3](/en/posts/ellipsometry-thin-film-multilayer-reflectance/) covers reflection from a multilayer thin-film stack and the ellipsometric parameters.
+
+The Fresnel equations themselves are a standard result found in any optics textbook. The equations alone, however, do not explain why a technique that compares polarization states is needed at all. The answer lies at the Poynting vector, midway through their derivation. A detector does not measure the electric field itself, and what is lost as a result is the motivation running through this entire series.
 
 ## 1. How do Maxwell's equations produce a wave?
 
@@ -33,9 +35,11 @@ The solutions to this wave equation take the form of plane waves.
 
 $$ \mathbf{E}(\mathbf{r}, t) = \mathbf{E}_0\, e^{j(\omega t - \mathbf{k}\cdot\mathbf{r})}, \qquad \mathbf{B}(\mathbf{r}, t) = \mathbf{B}_0\, e^{j(\omega t - \mathbf{k}\cdot\mathbf{r})} $$
 
-Here $\mathbf{k}$ is the wave vector and $\omega$ the angular frequency, related by $\lvert \mathbf{k} \rvert = \omega/c$. Taking the time factor as $e^{j\omega t}$ follows the convention widely used in the ellipsometry literature since the 1968 Nebraska conference (Azzam & Bashara, Fujiwara). The literature is not uniform on this, however. The sign convention matters again in section 3, when the complex refractive index is defined, so it is fixed here in advance.
+Here $\mathbf{k}$ is the wave vector and $\omega$ the angular frequency, related by $\lvert \mathbf{k} \rvert = \omega/c$. The time factor is taken as $e^{j\omega t}$. This is the convention widely used in the ellipsometry literature since the 1968 Nebraska conference (Azzam & Bashara, Fujiwara). The literature is not uniform on this, however. The sign convention matters again in section 3, when the complex refractive index is defined, so it is fixed here in advance.
 
-The exponential form is used because it makes calculation easier. The physical quantity is the real part of this complex expression, but differentiation and phase arithmetic are far simpler in exponential form, so the notation is carried all the way to the Fresnel equations. One important fact is already visible at this point. The electric field is a complex quantity carrying not only the amplitude $\mathbf{E}_0$ but also the phase $\omega t - \mathbf{k}\cdot\mathbf{r}$.
+The exponential form is used because it makes calculation easier. The physical quantity is the real part of this complex expression, but differentiation and phase arithmetic are far simpler in exponential form, so the notation is carried all the way to the Fresnel equations.
+
+One important fact is already visible at this point. The electric field is a complex quantity carrying not only the amplitude $\mathbf{E}_0$ but also the phase $\omega t - \mathbf{k}\cdot\mathbf{r}$.
 
 ## 2. What does a detector see of the electric field?
 
@@ -43,7 +47,7 @@ If the field carries both amplitude and phase, which of the two does a detector 
 
 $$ \mathbf{S} = \frac{1}{\mu_0}(\mathbf{E} \times \mathbf{B}) $$
 
-The angular frequency of visible light is on the order of $10^{15}\,\mathrm{rad/s}$; at 633 nm one period lasts about 2.1 fs. No detector, whether photodiode, CCD or CMOS, can follow a field oscillating at that rate in real time. What a detector actually responds to is the energy flow integrated over the exposure, that is, its time average.
+The angular frequency of visible light is on the order of $10^{15}\,\mathrm{rad/s}$. At 633 nm one period lasts about 2.1 fs. Whether it is a photodiode, a CCD or a CMOS sensor, no detector can follow a field oscillating at that rate in real time. What a detector actually responds to is the energy flow integrated over the exposure, that is, its time average.
 
 $$ \langle \mathbf{S} \rangle = \frac{1}{2}\,\mathrm{Re}(\mathbf{E} \times \mathbf{H}^*) $$
 
@@ -53,7 +57,9 @@ $$ I = \lvert \langle \mathbf{S} \rangle \rvert = \frac{1}{2}\sqrt{\frac{\epsilo
 
 Inside a medium of refractive index $n$ the right-hand side gains a factor $n$, but the intensity is still proportional to $\lvert \mathbf{E}_0 \rvert^2$.
 
-This expression is the starting point of the whole series. The intensity $I$ keeps only the amplitude $\lvert \mathbf{E}_0 \rvert$ and erases the phase completely in the squaring and time-averaging. Two waves of equal amplitude but different phase therefore look identical to a detector. Measurements that record only intensity, such as reflectance and transmittance, are usually called photometry. From the intensity at a single wavelength they have no access to the phase. A Kramers–Kronig analysis of a broadband reflectance spectrum can recover it, but only with extrapolation beyond the measured range and for a bulk sample. Section 7 returns to this point.
+This expression is the starting point of the whole series. The intensity $I$ keeps only the amplitude $\lvert \mathbf{E}_0 \rvert$ and erases the phase completely in the squaring and time-averaging. Two waves of equal amplitude but different phase therefore look identical to a detector.
+
+Measurements that record only intensity, such as reflectance and transmittance, are usually called photometry. From the intensity at a single wavelength they have no access to the phase. A Kramers–Kronig analysis of a broadband reflectance spectrum can recover it, but only with extrapolation beyond the measured range and for a bulk sample. Section 7 returns to this point.
 
 ## 3. Why does light bend at an interface?
 
@@ -68,7 +74,9 @@ The reflection angle always equals the incidence angle, and the refraction angle
 
 $$ \theta_i = \theta_r, \qquad N_1 \sin\theta_i = N_2 \sin\theta_t $$
 
-Here $N_1$ and $N_2$ are the refractive indices of the two media. A real absorbing material is described by a complex refractive index $N = n - jk$. Its real part $n$ is the ordinary refractive index, and its imaginary part $k$, the extinction coefficient, expresses how strongly the material absorbs light. Note that this $k$ shares its letter with the bold wave vector $\mathbf{k}$. The minus sign pairs with the $e^{j(\omega t - \mathbf{k}\cdot\mathbf{r})}$ convention fixed in section 1: substituting the wavenumber $\lvert \mathbf{k} \rvert = N\omega/c$ under that convention yields a decay $e^{-k\omega z/c}$ along the direction of propagation. Under the physics convention, with a time factor $e^{-j\omega t}$, the same decay requires $N = n + jk$ instead. Either is valid, but mixing the two turns absorption into gain, so one convention is used throughout.
+Here $N_1$ and $N_2$ are the refractive indices of the two media. A real absorbing material is described by a complex refractive index $N = n - jk$. Its real part $n$ is the ordinary refractive index, and its imaginary part $k$, the extinction coefficient, expresses how strongly the material absorbs light. Note that this $k$ shares its letter with the bold wave vector $\mathbf{k}$.
+
+The minus sign on the imaginary part pairs with the $e^{j(\omega t - \mathbf{k}\cdot\mathbf{r})}$ convention fixed in section 1. Substituting the wavenumber $\lvert \mathbf{k} \rvert = N\omega/c$ under that convention yields a decay $e^{-k\omega z/c}$ along the direction of propagation. Under the physics convention, with a time factor $e^{-j\omega t}$, the same decay requires $N = n + jk$ instead. Either is valid, but mixing the two turns absorption into gain, so one convention is used throughout.
 
 This is the same Snell's law that the lens refraction calculation of [Ray Tracing 1](/en/posts/raytracing-spherical-lens-refraction/) took as given without asking why it holds. The answer is here. At any point on the interface, the wave above and the wave below cannot have different phases. So the spacing of wave crests, measured along the interface, must be the same on both sides. In the higher-index medium 2 the wavelength is shorter, and the wavefronts can keep the same spacing only by tilting. That tilt is the refraction angle.
 
@@ -83,9 +91,13 @@ Snell's law says only at what angle refraction occurs, not how much light is ref
 
 $$ r_p = \frac{N_2\cos\theta_i - N_1\cos\theta_t}{N_2\cos\theta_i + N_1\cos\theta_t}, \qquad r_s = \frac{N_1\cos\theta_i - N_2\cos\theta_t}{N_1\cos\theta_i + N_2\cos\theta_t} $$
 
-The transmission coefficients $t_p$ and $t_s$ follow the same way and reappear in Post 3 when calculating multiple reflections inside a film. The point to notice is that $N_1$ and $N_2$ are complex in general. For an absorbing medium $N=n-jk$, so $r_p$ and $r_s$ are complex too. A complex reflection coefficient carries two pieces of information at once: its magnitude, the amplitude ratio, and its argument, the phase shift. This is the first opening on the problem raised in section 2. The phase is alive in the reflection coefficient $r$ all along.
+The transmission coefficients $t_p$ and $t_s$ follow the same way and reappear in Post 3 when calculating multiple reflections inside a film.
 
-Start with the simplest case. At normal incidence ($\theta_i = 0$), $\cos\theta_i = \cos\theta_t = 1$, so $r_p = (N_2-N_1)/(N_2+N_1)$ and $r_s = -(N_2-N_1)/(N_2+N_1)$. From air ($N_1=1.0$) into glass ($N_2=1.5$), $r_p = +0.2$ and $r_s = -0.2$, and both reflectances are $0.2^2 = 0.04$. At normal incidence nothing distinguishes s from p, so the two polarizations are physically reflected alike. The sign difference $r_p = -r_s$ comes from the convention for the p reference direction. This post uses the same convention as Born & Wolf and Fujiwara, as do Posts 2 and 3. Under it, the 180° phase difference between the two reflected waves at normal incidence serves as the reference value.
+Note, however, that $N_1$ and $N_2$ are complex in general. For an absorbing medium $N=n-jk$, so $r_p$ and $r_s$ are complex too. A complex reflection coefficient carries two pieces of information at once: its magnitude, the amplitude ratio, and its argument, the phase shift. This is the first opening on the problem raised in section 2. The phase is alive in the reflection coefficient $r$ all along.
+
+Start with the simplest case. At normal incidence ($\theta_i = 0$), $\cos\theta_i = \cos\theta_t = 1$, so $r_p = (N_2-N_1)/(N_2+N_1)$ and $r_s = -(N_2-N_1)/(N_2+N_1)$. From air ($N_1=1.0$) into glass ($N_2=1.5$), $r_p = +0.2$ and $r_s = -0.2$, and both reflectances are $0.2^2 = 0.04$. At normal incidence nothing distinguishes s from p, so the two polarizations are physically reflected alike.
+
+Why, then, do the signs differ, with $r_p = -r_s$? The difference comes from the convention for the p reference direction. This post uses the same convention as Born & Wolf and Fujiwara, as do Posts 2 and 3. Under it, the 180° phase difference between the two reflected waves at normal incidence serves as the reference value.
 
 ## 5. Why does p-reflectance vanish at one angle?
 
@@ -98,14 +110,20 @@ Computing $R_p$ and $R_s$ against angle of incidence for light passing from air 
 <img src="/assets/img/posts/ellipsometry-electromagnetic-fresnel/en/fig2-fresnel-reflectance.png" alt="Fresnel reflectance R_p and R_s against angle of incidence, with the Brewster angle marked" width="600">
 _Fig 3. Fresnel reflectance for incidence from air ($$N_1=1.0$$) onto glass ($$N_2=1.5$$). $$R_s$$ (purple) rises monotonically with angle, while $$R_p$$ (green) falls to zero at the Brewster angle of 56.3° (dashed line). Both equal 0.04 at normal incidence._
 
-The two curves start together at 0.04. $R_s$ increases monotonically with angle, but $R_p$ falls, touches zero at one angle, and rises again. That angle is the Brewster angle. Solving the condition that the numerator of $r_p$ vanish, $N_2\cos\theta_i = N_1\cos\theta_t$, together with Snell's law gives $\theta_B = \arctan(N_2/N_1)$, which is 56.3° for the air-glass pair. At the Brewster angle no p-polarized light is reflected, and the reflected light is purely s-polarized. The reflected and refracted rays are then exactly perpendicular (the refraction angle in glass is 33.7°, and 56.3° + 33.7° = 90°). This property is used in practice to calibrate the azimuth reference of a polarizer, that is, the direction of the plane of incidence. Fig 4 shows the situation.
+The two curves start together at 0.04. $R_s$ increases monotonically with angle, but $R_p$ falls, touches zero at one angle, and rises again. That angle is the Brewster angle. Solving the condition that the numerator of $r_p$ vanish, $N_2\cos\theta_i = N_1\cos\theta_t$, together with Snell's law gives $\theta_B = \arctan(N_2/N_1)$, which is 56.3° for the air-glass pair.
+
+At the Brewster angle no p-polarized light is reflected, and the reflected light is purely s-polarized. The reflected and refracted rays are then exactly perpendicular. The refraction angle in glass is 33.7°, so 56.3° + 33.7° = 90°. This property is used in practice to calibrate the azimuth reference of a polarizer, that is, the direction of the plane of incidence. Fig 4 shows the situation.
 
 <img src="/assets/img/posts/ellipsometry-electromagnetic-fresnel/ext-brewster-angle.png" alt="Reflection and refraction at the Brewster angle; the reflected light is purely s-polarized" width="500">
 _Fig 4. Unpolarized light incident at the Brewster angle $$\theta_B$$, with its reflected and refracted rays. Dots mark oscillation perpendicular to the page (s) and double arrows oscillation in the plane of incidence (p). Only dots remain on the reflected ray, so it is s-polarized; the refracted ray keeps both components and is only slightly polarized, and the two rays meet at a right angle. (Source: Pajs, [Brewsters-angle](https://commons.wikimedia.org/wiki/File:Brewsters-angle.svg), public domain)_
 
-There is one thing Fig 3 cannot show: the sign of $r_p$. In glass, $r_s$ grows more negative with angle (−0.303 at 45°, −0.547 at 70°). $r_p$, by contrast, shrinks and passes through zero at the Brewster angle into negative values (+0.092 at 45°, −0.206 at 70°). Crossing the Brewster angle therefore flips the phase difference between the two reflected waves from 180° to 0°. Reflectance does not see this. $R_p$ is 0.0085 at both 45° and 63.6°, yet $r_p$ is +0.092 at one and −0.092 at the other. The conclusion of section 2, that intensity erases phase, appears here as numbers.
+There is one thing Fig 3 cannot show: the sign of $r_p$. In glass, $r_s$ grows more negative with angle. It is −0.303 at 45° and −0.547 at 70°. $r_p$, by contrast, shrinks and passes through zero at the Brewster angle into negative values. It is +0.092 at 45° and −0.206 at 70°. Crossing the Brewster angle therefore flips the phase difference between the two reflected waves from 180° to 0°.
 
-An absorbing sample behaves a little differently. When $N$ is complex the numerator of $r_p$ never vanishes exactly, so $R_p$ reaches only a minimum. That angle is the pseudo-Brewster angle. For Si at 633 nm ($N \approx 3.88 - 0.016j$) the minimum is $R_p \approx 4\times10^{-6}$ at about 75.6°. Near that angle the phase difference changes fastest: 179.4° at 70° and 173.9° at 75°, it passes 90° near 75.6° and reaches 0.6° by 80°. The neighbourhood of the pseudo-Brewster angle is where a small change in the sample shows up most strongly in the phase difference. That is one reason ellipsometers measuring samples on Si substrates set the angle of incidence in the 70s. Why oblique incidence is needed, and how an instrument uses this angle, is covered in section 1 of [Ellipsometer Instrumentation 1](/en/posts/ellipsometer-oblique-rotating-element/).
+Reflectance does not see this. $R_p$ is 0.0085 at both 45° and 63.6°, yet $r_p$ is +0.092 at one and −0.092 at the other. The conclusion of section 2, that intensity erases phase, appears here as numbers.
+
+An absorbing sample behaves a little differently. When $N$ is complex the numerator of $r_p$ never vanishes exactly, so $R_p$ reaches only a minimum. That angle is the pseudo-Brewster angle. At 633 nm the complex refractive index of Si is $N \approx 3.88 - 0.016j$, and the minimum is $R_p \approx 4\times10^{-6}$ at about 75.6°.
+
+Near that angle the phase difference changes fastest. It is 179.4° at 70° and 173.9° at 75°. It then passes 90° near 75.6° and reaches 0.6° by 80°. The neighbourhood of the pseudo-Brewster angle is where a small change in the sample shows up most strongly in the phase difference. That is one reason ellipsometers measuring samples on Si substrates set the angle of incidence in the 70s. Why oblique incidence is needed, and how an instrument uses this angle, is covered in section 1 of [Ellipsometer Instrumentation 1](/en/posts/ellipsometer-oblique-rotating-element/).
 
 ## 6. Why are absorbing substrates measured in reflection?
 
@@ -117,13 +135,13 @@ Here $\lambda$ is the vacuum wavelength. The depth at which the incident intensi
 
 $$ \delta = \frac{1}{\alpha_{abs}} = \frac{\lambda}{4\pi k} $$
 
-This explains why thin-film metrology is mostly done in reflection. Where the substrate absorbs, $\delta$ is far shorter than the substrate thickness: about 3 µm for silicon at 633 nm, against a wafer several hundred µm thick. The light does not pass through the sample, and transmission measurement becomes impossible. This is one reason ellipsometry of films on silicon and other absorbing substrates is built around a reflection geometry.
+This explains why thin-film metrology is mostly done in reflection. Where the substrate absorbs, $\delta$ is far shorter than the substrate thickness. The penetration depth of silicon at 633 nm is about 3 µm, while a wafer is several hundred µm thick. The light does not pass through the sample, and transmission measurement becomes impossible. This is one reason ellipsometry of films on silicon and other absorbing substrates is built around a reflection geometry.
 
 ## 7. What do we gain by measuring polarization instead of intensity?
 
 The thread left hanging in section 2 can now be picked up. The intensity a detector records, $I \propto \lvert E_0 \rvert^2$, carries only the magnitude $\lvert r \rvert$ of the reflection coefficient; the phase of $r$ vanishes in the measurement. However precisely the reflectance $R=\lvert r \rvert^2$ is measured at a single wavelength, it gives no direct access to the phase difference between the s- and p-polarized reflected waves. Yet, as section 5 showed, that phase difference is exactly the quantity that responds sensitively to film thickness and optical constants.
 
-This is why ellipsometry measures the change in polarization state rather than intensity. Preparing the incident light in a known polarization state (usually linear) and measuring how that state has changed after reflection yields the ratio of the two reflection coefficients:
+This is why ellipsometry measures the change in polarization state rather than intensity. The incident light is prepared in a known polarization state, usually linear. Measuring how that state has changed after reflection yields the ratio of the two reflection coefficients:
 
 $$ \rho = \frac{r_p}{r_s} = \tan\Psi \, e^{j\Delta} $$
 
@@ -135,7 +153,7 @@ This pair $\Psi, \Delta$ is what ellipsometry actually delivers. Recovering thic
 
 This post followed a single mathematical chain from Maxwell's equations in vacuum through the wave equation, the plane-wave solution and the Poynting vector, to Snell's law and the Fresnel equations at an interface. From a metrology standpoint the crucial link was the time average of the Poynting vector: intensity erases the phase of the electric field. The Fresnel coefficients $r_p$ and $r_s$ are complex and do carry phase. At an air-glass boundary the phase difference between the two reflected waves flips from 180° to 0° across the Brewster angle of 56.3°, and on Si it changes fastest near the pseudo-Brewster angle of 75.6°. Ellipsometry recovers this phase difference by measuring the ratio of the two polarization components instead of intensity.
 
-The next post covers the tools that describe a polarization state quantitatively: the Stokes vector and the Mueller matrix. The change in polarization state, noted here only as $\rho = \tan\Psi\, e^{j\Delta}$, is taken up there as the mathematical object it actually is. The instrument-side question, how $\Psi$ and $\Delta$ can be extracted with a detector that reports only intensity, is picked up by [Ellipsometer Instrumentation 1](/en/posts/ellipsometer-oblique-rotating-element/). This Foundations series sets up the calculation; the Instrumentation series covers the hardware that turns it into a measurement.
+The next post covers the tools that describe a polarization state quantitatively: the Stokes vector and the Mueller matrix. The change in polarization state, written here only as the single line $\rho = \tan\Psi\, e^{j\Delta}$, is taken up there as the mathematical object it actually is. The instrument-side question, how $\Psi$ and $\Delta$ can be extracted with a detector that reports only intensity, is picked up by [Ellipsometer Instrumentation 1](/en/posts/ellipsometer-oblique-rotating-element/). This Foundations series sets up the calculation; the Instrumentation series covers the hardware that turns it into a measurement.
 
 ## References
 
