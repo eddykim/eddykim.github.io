@@ -58,7 +58,7 @@ for _ in range(n_iter):
 
 The LM code of post 3 is not used here: SA crosses basins through its acceptance rule alone, with no local optimizer. What it does track separately is the lowest point visited so far (`best_d`, `best_J`) rather than the current position. Since the Metropolis criterion probabilistically accepts bad steps, there is no guarantee that where the walk currently stands is the best place it has been.
 
-The 80 nm proposal width already predicts the next section's result. From the 1293 nm floor, the only place where $J$ drops below that floor's value (0.867) is the interval 1463–1517 nm. A single proposal lands there with probability about 1.4%. Such a proposal lowers $J$, so it is accepted whatever the temperature. The barrier is thus jumped in one go, with no uphill step at all, at a 1.4% chance per step, and the median number of steps to the first success is about 49.
+The 80 nm proposal width already predicts the next section's result. From the 1293 nm floor, the only place where $J$ drops below that floor's value (0.867) is the interval 1463–1517 nm. A single proposal lands there with probability about 1.4 %. Such a proposal lowers $J$, so it is accepted whatever the temperature. The barrier is thus jumped in one go, with no uphill step at all, at a 1.4 % chance per step, and the median number of steps to the first success is about 49.
 
 ### 2.3 Does changing the initial temperature change the outcome?
 
@@ -109,7 +109,7 @@ for _ in range(n_hops):
         best_d, best_J = d, J
 ```
 
-The perturbation size (`perturb_sigma`) has to be comparable to the basin width (about 200 nm, from Figure 1) for any chance of landing in a different basin. It is set to 150 nm here; since the neighbouring boundary is about 100 nm from the 1293 nm floor, each hop (one perturbation plus one local optimization) then has roughly a 23% chance of landing in the global basin.
+The perturbation size (`perturb_sigma`) has to be comparable to the basin width (about 200 nm, from Figure 1) for any chance of landing in a different basin. It is set to 150 nm here; since the neighbouring boundary is about 100 nm from the 1293 nm floor, each hop (one perturbation plus one local optimization) then has roughly a 23 % chance of landing in the global basin.
 
 ### 3.3 Why does a high temperature fail?
 
@@ -131,9 +131,9 @@ The better showing of SA at $T_0=5$ (141/200) cannot, however, be put down to th
 Rather than looking at a single starting point, $d_0$ was drawn at random from $[1200, 1800]$ fifty times and the success rates of the three methods compared. "Success" is defined as reaching within 5 nm of the global minimum at 1490 nm. SA used $T_0=0.02$ with cooling 0.97; basin-hopping used a fixed $T_0=0.05$.
 
 <img src="/assets/img/posts/optimization-global-heuristics/en/fig4-success-rate-comparison.png" alt="Success rate over 50 random starts" width="600">
-_Fig 4. Fraction of 50 random starts that reach within 5 nm of the global minimum (SA: T0 = 0.02, 300 iterations; basin-hopping: fixed T0 = 0.05, 15 hops). The 36% of a single LM run is close to the share of the search range taken up by the correct basin (33%)._
+_Fig 4. Fraction of 50 random starts that reach within 5 nm of the global minimum (SA: T0 = 0.02, 300 iterations; basin-hopping: fixed T0 = 0.05, 15 hops). The 36 % of a single LM run is close to the share of the search range taken up by the correct basin (33 %)._
 
-A single LM, with no retries, managed 18/50 = 36%, close to the 33% share that the basin width (198 nm) occupies of the whole search range (600 nm). That is exactly the limit of a local method that succeeds only when the initial value already lies in the right basin. SA, on a budget of 300 iterations, reached 50/50 = 100%, taking on average 61.8 iterations to first come within 5 nm. Basin-hopping, on a budget of 15 hops, also reached 50/50 = 100%, taking on average 2.2 hops.
+A single LM, with no retries, managed 18/50 = 36 %, close to the 33 % share that the basin width (198 nm) occupies of the whole search range (600 nm). That is exactly the limit of a local method that succeeds only when the initial value already lies in the right basin. SA, on a budget of 300 iterations, reached 50/50 = 100 %, taking on average 61.8 iterations to first come within 5 nm. Basin-hopping, on a budget of 15 hops, also reached 50/50 = 100 %, taking on average 2.2 hops.
 
 Neither global method failed within these budgets. Iteration counts and hop counts must not be compared directly, though: one SA step is a single evaluation of the objective, whereas one basin-hopping hop contains an entire LM run (several iterations, Jacobians included) descending to a floor. Basin-hopping therefore needs far fewer outer steps, while SA keeps taking small refining steps even near a valley floor. A common yardstick is the number of reflectance (forward-model) evaluations. In the 50 runs above, the mean per starting point was about 121 for a single LM, 301 for SA and about 1,790 for basin-hopping. Basin-hopping takes fewer outer steps but costs about six times as much computation as SA. The counts that [post 5](/en/posts/optimization-nn-regression/) measured under different conditions (100 random starts; SA 301, basin-hopping 1,806) show the same ratio.
 
@@ -146,7 +146,7 @@ _Fig 5. Trial floors that LM reached at each hop of the T0 = 0.05 run in Figure 
 
 The blue square is the first floor reached by LM from $d_0=1300$ ($d=1293$); the green star is the global minimum, moved to at the fourteenth hop. The 25 tries landed on six floors. Thirteen came back to the starting 1293 nm floor: eleven of them before the move, accepted with $\Delta J\approx0$, and two after the search had moved to 1490 nm, rejected with $\Delta J\approx0.86$. The 1689 nm floor (two tries) and three floors outside the search range (1022 nm, 1130 nm and near 1860 nm, four tries in all) were higher than the current floor and were all rejected. The only hop that actually moved the search was the fourteenth, the first to land on the 1490 nm floor. Basin-hopping does not sweep the landscape; it probes several floors and moves only when a lower one turns up. LM alone would have stayed at the blue square forever.
 
-## 6. Summary: when is a local method enough?
+## Summary
 
 Everything refined across posts 1 to 3 (gradient descent, Newton, Gauss-Newton, LM) rested on the premise of already being in the right basin. As this post shows, the moment that premise breaks, no way of tuning the damping rescues a local method: it has no way of seeing another valley in the first place.
 
@@ -154,7 +154,7 @@ In practice, four questions usually settle which to use.
 
 | Question | When | Use | Why | Numbers in this post |
 | --- | --- | --- | --- | --- |
-| Prior information on the initial value | A previous measurement, process spec or design value narrows the initial guess to within a basin width | A single LM run | It starts inside the correct basin | Basin width 198 nm; single LM from random starts 36% |
+| Prior information on the initial value | A previous measurement, process spec or design value narrows the initial guess to within a basin width | A single LM run | It starts inside the correct basin | Basin width 198 nm; single LM from random starts 36 % |
 | Cost of the objective | Milliseconds per evaluation (transfer matrix of a multilayer stack) or seconds (FDTD) | Global search only when needed | Global search makes several to over ten times as many calls | Calls per start: LM 121, SA 301, basin-hopping about 1,790 |
 | Number and spacing of basins | Many, closely spaced basins (especially with several parameters) | Set temperature and perturbation with care; add cooling if needed | The high-temperature failure of wandering among worse basins appears readily | Three basins, each about 200 nm wide: a low temperature is enough |
 | Local structure and local optimizer | A smooth landscape and a trustworthy local optimizer (LM) | Basin-hopping | It compares floors and moves basin by basin | Reached in 2.2 hops on average |

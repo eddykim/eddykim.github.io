@@ -111,14 +111,14 @@ Starting values were drawn at random from $[1200, 1800]$ over 100 trials. The co
 
 | Condition | Success rate | Median \|error\| (nm) | Mean iterations |
 | --- | ---: | ---: | ---: |
-| (a) Network alone | 100% | 0.930 | – |
-| **(b) Network → LM** | **100%** | **0.060** | 6.6 |
-| (c) Random start → LM | 37% | 196.873 | 22.8 |
-| (d) $d_0=1300$ → LM | 0% | 196.945 | 29.8 |
+| (a) Network alone | 100 % | 0.930 | – |
+| **(b) Network → LM** | **100 %** | **0.060** | 6.6 |
+| (c) Random start → LM | 37 % | 196.873 | 22.8 |
+| (d) $d_0=1300$ → LM | 0 % | 196.945 | 29.8 |
 
 "Success" is defined as in post 4: arriving within 5 nm of the global minimum.
 
-The picture inverts. LM from a random start **returns the wrong answer roughly two times in three.** The figure of 37% is close to the 36% measured in post 4, and corresponds roughly to the fraction of the search range (600 nm) occupied by the correct basin (198 nm). The errors on failure cluster consistently near **197 nm**, which is the signature of choosing an entire basin wrongly.
+The picture inverts. LM from a random start **returns the wrong answer roughly two times in three.** The figure of 37 % is close to the 36 % measured in post 4, and corresponds roughly to the fraction of the search range (600 nm) occupied by the correct basin (198 nm). The errors on failure cluster consistently near **197 nm**, which is the signature of choosing an entire basin wrongly.
 
 Seeded with the network's output, LM succeeds every time, and its median error of 0.060 nm is **15 times smaller than that of the network alone** (0.930 nm). The network cannot deliver an accurate answer, but it **does pick the right basin**, and picking a basin demands a precision of only ±99 nm.
 
@@ -128,7 +128,7 @@ That was the conclusion Fried and Masa drew. Neural pre-evaluation is neither mo
 
 ## 5. Compared with global search, what does it cost?
 
-But post 4 already solved the basin problem. Simulated annealing and Basin-Hopping (a global search that repeats local optimization and hops between basins) never failed in post 4's 50 trials. Under the changed conditions of the 100 trials here they reach 93% and 99%. If the network also reaches 100%, nothing new has been gained.
+But post 4 already solved the basin problem. Simulated annealing and Basin-Hopping (a global search that repeats local optimization and hops between basins) never failed in post 4's 50 trials. Under the changed conditions of the 100 trials here they reach 93 % and 99 %. If the network also reaches 100 %, nothing new has been gained.
 
 By success rate, nothing has. **The difference lies in cost.**
 
@@ -139,10 +139,10 @@ _Fig 1. Success rate by method (bars, left axis) and forward-model calls per sam
 
 | Method | Success rate | Forward-model calls / sample | Time / sample |
 | --- | ---: | ---: | ---: |
-| Single LM (random start) | 37% | 119 | 1.03 ms |
-| Simulated annealing | 93% | 301 | 2.96 ms |
-| Basin-Hopping | 99% | 1,806 | 15.85 ms |
-| **Network → LM** | **100%** | **35** | **0.34 ms** |
+| Single LM (random start) | 37 % | 119 | 1.03 ms |
+| Simulated annealing | 93 % | 301 | 2.96 ms |
+| Basin-Hopping | 99 % | 1,806 | 15.85 ms |
+| **Network → LM** | **100 %** | **35** | **0.34 ms** |
 
 In Fig 1 the bars give the success rate and the dashed line the forward-model calls per sample. The bars for simulated annealing, Basin-Hopping and network → LM are similar in height, while the dashed line is lowest for network → LM.
 
@@ -195,7 +195,7 @@ Cases (a) and (c) differ in kind. The first calls for widening the training dist
 The augmentation axes follow the setup Kwak and co-workers used for 3D multilayer semiconductor metrology. Unable to obtain many normal samples from a production line, they expanded 125 into 5,000. What deserves attention is that the perturbations were not arbitrary noise but **the actual error modes of a spectrometer**: a vertical offset and a lateral (wavelength-axis) offset. The same axes were carried over here.
 
 - **Noise**: a standard deviation drawn per sample from $[0, 0.02]$ and injected
-- **Vertical**: $R \to (1+s)R + c$, with scale $s$ at ±5% and baseline $c$ at ±0.04
+- **Vertical**: $R \to (1+s)R + c$, with scale $s$ at ±5 % and baseline $c$ at ±0.04
 - **Lateral**: the wavelength axis shifted by ±6 nm
 
 <img src="/assets/img/posts/optimization-nn-regression/en/fig3-augmentation-rmse.png" alt="Errors augmentation fixes, and errors it does not" width="700">
@@ -263,10 +263,10 @@ The simplest approach was tried first: widen the wavelength range from 450-750 n
 
 | Range | Local minima | LM success, random start | Network validation RMSE |
 | --- | ---: | ---: | ---: |
-| 450-750 nm | 3 | 28% | 0.55 nm |
-| 450-1000 nm | **3** | 37% | 0.45 nm |
+| 450-750 nm | 3 | 28 % | 0.55 nm |
+| 450-1000 nm | **3** | 37 % | 0.45 nm |
 
-The 28% LM success rate is for the same 450-750 nm condition as the 37% of section 4, yet the values differ, because here a single noise realization was paired with a fresh set of 100 starting points. With 100 trials the standard error is about 5 percentage points, so neither the gap between 28% and 37% nor the change on widening the range is large enough to be statistically meaningful.
+The 28 % LM success rate is for the same 450-750 nm condition as the 37 % of section 4, yet the values differ, because here a single noise realization was paired with a fresh set of 100 starting points. With 100 trials the standard error is about 5 percentage points, so neither the gap between 28 % and 37 % nor the change on widening the range is large enough to be statistically meaningful.
 
 **The count of local minima did not fall.** Because the repeat period $\lambda/2n_1$ scales with the centre wavelength (205 nm at 600 nm, 248 nm at 725 nm), widening the range leaves the number of basins unchanged.
 
@@ -277,7 +277,7 @@ Add an unknown to see it more sharply. What happens if the refractive index $n_1
 | 450-750 nm | −0.997866 | 2.47e+08 | 0.962 |
 | 450-1000 nm | −0.996694 | 1.59e+08 | 0.967 |
 
-Widening the range moves the correlation only from −0.9979 to −0.9967, and the thickness scatter in the table above stays at 0.962 versus 0.967 nm. In the 300-point simulation below it shrinks by only about 10% (9.7%). The reason lies in the physics. At normal incidence the phase is $\beta = 2\pi n_1 d / \lambda$, so reflectance depends chiefly on the **product of $n_1$ and $d$**. However much data of the same kind is collected, none of it constrains that degenerate direction.
+Widening the range moves the correlation only from −0.9979 to −0.9967, and the thickness scatter in the table above stays at 0.962 versus 0.967 nm. In the 300-point simulation below it shrinks by only about 10 % (9.7 %). The reason lies in the physics. At normal incidence the phase is $\beta = 2\pi n_1 d / \lambda$, so reflectance depends chiefly on the **product of $n_1$ and $d$**. However much data of the same kind is collected, none of it constrains that degenerate direction.
 
 ### Adding a different kind of measurement
 
@@ -299,7 +299,7 @@ _Fig 5. Scatter of (d, n1) estimates when the number of data points is fixed at 
 | **0°+60°, 150 points each** | **−0.976132** | **3.45e+07** | **0.458** | **0.00034** |
 | **0°+45°+70°, 100 points each** | −0.975515 | 3.84e+07 | **0.340** | **0.00024** |
 
-The same 300 points give different answers. Widening the wavelength range improves the thickness scatter by 9.7%, while **mixing angles improves it roughly threefold (3.1 from the linearized covariance, 3.8 in the 40-trial simulation) and the condition number by a factor of 6.4.**
+The same 300 points give different answers. Widening the wavelength range improves the thickness scatter by 9.7 %, while **mixing angles improves it roughly threefold (3.1 from the linearized covariance, 3.8 in the 40-trial simulation) and the condition number by a factor of 6.4.**
 
 The normal-incidence points in Fig 5 fall on a line with a slope of about −0.001 per nm. That line is the direction along which $n_1 d$ stays constant: keeping $n_1 d$ fixed requires $\Delta n_1 = -(n_1/d)\,\Delta d \approx -(1.46/1490)\,\Delta d = -0.00098\,\Delta d$, and lines fitted to the normal-incidence points have slopes of −0.00097 to −0.00098 per nm. The line the points follow is the degenerate direction. Mixing angles (orange) shortens the spread considerably.
 
@@ -307,7 +307,7 @@ This is the conclusion of section 9. **What is needed is not "enough data" but "
 
 And this is not a neural network story. Johnson, treating parameter cross-correlation in curve fitting generally, observed that once the correlation is nearly complete the estimation procedure cannot identify unique parameter values or their standard errors. The correlation coefficient in his two-exponential example was −0.999933, the same kind of degeneracy as the −0.9979 seen here. More important is the qualification he adds: a correlation between two parameters does not imply that anything in the underlying mechanism is correlated, and **may simply be a consequence of estimating from a limited set of observations.**
 
-## Closing the series
+## Summary
 
 From gradient descent in post 1 to here, five posts have solved the same problem with seven methods: gradient descent, Newton's method, Gauss-Newton, LM, simulated annealing, Basin-Hopping and the network regressor. Posts 1 through 4 were about how well a given set of data can be mined: how to use the gradient ([post 1](/en/posts/optimization-gradient-descent/)), how to approximate the curvature ([post 2](/en/posts/optimization-newton-gauss-newton/)), how to tune the damping ([post 3](/en/posts/optimization-levenberg-marquardt/)), how to cross between basins ([post 4](/en/posts/optimization-global-heuristics/)).
 
