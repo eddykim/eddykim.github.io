@@ -11,7 +11,9 @@ description: "Smoothing buys lower noise at the cost of blurring something. This
 math: true
 ---
 
-[Post 1](/en/posts/imgproc-sampling-noise-model/) fixed what a single pixel value counts and how much it scatters. Now those values get mixed together. Almost every operation that combines neighbouring pixels reduces to convolution, and smoothing, differentiation and edge detection all come down to choosing one kernel.
+Suppose you need the position of an edge, a contour where brightness changes abruptly, in a noisy image. Averaging neighbouring pixels to reduce the noise should make the position scatter less. But the more you average, the more the contour itself blurs. Can deliberately blurring an image make the edge position more accurate? If so, how much blur is right?
+
+[Post 1](/en/posts/imgproc-sampling-noise-model/) fixed what a single pixel value counts and how much it scatters. This post mixes those values. Almost every operation that combines neighbouring pixels reduces to convolution, and smoothing, differentiation and edge detection all come down to choosing one kernel.
 
 Mixing has a price. Averaging neighbours to suppress noise blurs edges; differentiating to sharpen edges brings the noise back. This post does not settle for describing that trade in words. It measures it. The goal is a concrete answer to the question of how wide the smoothing kernel should be.
 
@@ -35,9 +37,11 @@ Given a kernel, can the output noise be computed in advance? If the input pixels
 
 $$ \sigma_{out}^2 = \sigma_{in}^2 \sum_k w(k)^2 $$
 
-Two conditions separate out here. Preserving the brightness of flat regions requires $\sum w = 1$; reducing noise requires $\sum w^2 < 1$. The second condition is not free. Once negative weights appear, $\sum w^2$ can exceed 1 while $\sum w = 1$ still holds. The common 3×3 sharpening kernel $[0,-1,0;\,-1,5,-1;\,0,-1,0]$ is such a case, with $\sum w^2 = 29$, amplifying noise by a factor of 5.4.
+Two conditions separate out here. Preserving the brightness of flat regions requires $\sum w = 1$, and reducing noise requires $\sum w^2 < 1$.
 
-A box kernel of width $k$ has $\sum w^2 = 1/k$, so noise falls as $1/\sqrt{k}$. This is the same form as the $1/\sqrt{N}$ of frame averaging in Post 1. The cost differs, though. Frame averaging spends time; spatial averaging spends resolution.
+The second condition does not follow automatically. Once negative weights appear, $\sum w^2$ can exceed 1 while $\sum w = 1$ still holds. The common 3×3 sharpening kernel $[0,-1,0;\,-1,5,-1;\,0,-1,0]$ is such a case. Its $\sum w^2 = 29$, so it amplifies noise 5.4-fold.
+
+Conversely, a box kernel of width $k$ has $\sum w^2 = 1/k$, so noise falls as $1/\sqrt{k}$. This is the same form as the $1/\sqrt{N}$ of frame averaging in Post 1. The cost differs, though. Frame averaging spends time; spatial averaging spends resolution.
 
 A two-dimensional Gaussian is the one-dimensional kernel applied once along each axis. Its ratio of standard deviations is therefore the square of the one-dimensional ratio $\sqrt{\sum w^2}$, which is simply $\sum w^2$ of the one-dimensional kernel. That is why the theory curve in Fig 1 is $\sum w^2$.
 
@@ -55,11 +59,11 @@ If several kernels remove comparable amounts of noise, what decides between them
 <img src="/assets/img/posts/imgproc-convolution-kernels/en/fig2-kernel-shape-response.png" alt="Shapes and frequency responses of box and Gaussian kernels" width="750">
 _Fig 2. Kernel shapes (left) and frequency responses (right) of a width-9 box and a σ=2 Gaussian. Past its first null the box still leaves sidelobes up to 0.23 and passes 0.11 at Nyquist, while the Gaussian is effectively zero at Nyquist._
 
-The box response does not settle to zero past its first null but repeats in sidelobes. A width-9 box peaks at $0.227$ in its largest sidelobe and still passes $0.111$ at Nyquist. A $\sigma=2$ Gaussian passes $1.5\times10^{-5}$ there, which is zero for practical purposes.
+The box response does not settle to zero past its first null but repeats in sidelobes. A width-9 box peaks at $0.227$ in its largest sidelobe and still passes $0.11$ at Nyquist. A $\sigma=2$ Gaussian passes $1.5\times10^{-5}$ there, which is zero for practical purposes.
 
 Section 6 of Post 1 is where this difference bites. Low-pass filtering before sampling is meant to prevent aliasing. A box, however, passes up to 23 % in its sidelobes beyond the first null, and all of that folds straight back down. The alternating sign of the sidelobes is a second problem: some frequency components pass with inverted phase, so a bright stripe in the original can appear as a dark one.
 
-The Gaussian became standard for reasons beyond the absence of sidelobes. A two-dimensional Gaussian separates into two one-dimensional passes, which is cheap, and repeated Gaussian filtering yields another Gaussian whose width is simply $\sqrt{\sigma_1^2+\sigma_2^2}$.
+The Gaussian became standard for reasons beyond the absence of sidelobes. A two-dimensional Gaussian separates into two one-dimensional passes. This property is called separability, and it makes the computation cheap. Repeated Gaussian filtering also yields another Gaussian, whose width is simply $\sqrt{\sigma_1^2+\sigma_2^2}$.
 
 The benefit of separability grows with kernel size.
 
@@ -81,7 +85,7 @@ A derivative kernel has $\sum w = 0$, because it must return zero over flat regi
 <img src="/assets/img/posts/imgproc-convolution-kernels/en/fig3-derivative-kernels.png" alt="Frequency responses of derivative kernels compared with the ideal derivative" width="700">
 _Fig 3. Frequency responses of the central difference, of a kernel combining [1,2,1] along the same axis (the diagonal section of the Sobel response), and of a σ=2 DoG, compared with the ideal derivative (dotted). The central difference follows the ideal derivative at low frequencies; the DoG peaks at f=0.15 and pushes everything above it nearly to zero._
 
-The ideal derivative responds in direct proportion to frequency. The central difference tracks that line well at low frequencies, sags gradually below it, peaks at $f=0.5$ with a value of $1.0$, and falls to zero at Nyquist. Patterns near Nyquist are therefore invisible to a central difference, which is worth knowing in its own right.
+The ideal derivative responds in direct proportion to frequency. The central difference tracks that line well at low frequencies and then sags below it. It peaks at $1.0$ at $f=0.5$ and falls to zero at Nyquist. Patterns near Nyquist are therefore invisible to a central difference.
 
 The real problem is that signal and noise occupy different parts of this response curve. An edge that has passed through optics is blurred, so its gradient information sits at low frequencies. That is precisely where the derivative response is smallest. Noise, by contrast, is spread evenly across all frequencies and passes freely through the mid-band where the response peaks. This is how differentiation degrades the signal-to-noise ratio.
 
@@ -97,13 +101,17 @@ CENTRAL_DIFF = np.array([-0.5, 0.0, 0.5])
 w_dog = np.gradient(gaussian_kernel(2.0))   # derivative of a Gaussian
 ```
 
-The familiar Sobel kernel has the same structure: a $[-1, 0, 1]$ derivative component multiplied by a $[1, 2, 1]$ smoothing component along the orthogonal axis. That smoothing leaves the response along the derivative axis untouched, so along that axis Sobel responds exactly like the central difference. What it does instead is suppress noise in the orthogonal direction, lowering $\sqrt{\sum w^2}$ from $0.707$ to $0.433$. The green curve in Fig 3 is the response with the same $[1, 2, 1]$ applied along the derivative axis, which equals the diagonal cross-section of the Sobel response. Scharr's $[3, 10, 3]$ revises that smoothing component, with the aim of improving the rotational symmetry of the gradient direction rather than the noise.
+The familiar Sobel kernel has the same structure: a $[-1, 0, 1]$ derivative component multiplied by a $[1, 2, 1]$ smoothing component along the orthogonal axis. That smoothing leaves the response along the derivative axis untouched, so along that axis Sobel responds exactly like the central difference. What it does instead is suppress noise in the orthogonal direction, lowering $\sqrt{\sum w^2}$ from $0.707$ to $0.433$.
+
+The green curve in Fig 3 is the response with the same $[1, 2, 1]$ applied along the derivative axis, which equals the diagonal cross-section of the Sobel response. Scharr's $[3, 10, 3]$ revises that smoothing component, with the aim of improving the rotational symmetry of the gradient direction rather than the noise.
 
 ## 5. How much smoothing should be applied?
 
-Everything so far was preparation. Stronger smoothing lowers the noise and stabilizes the edge position, while simultaneously blurring the edge and making its position harder to pin down. Two effects in opposite directions imply an optimum. The following experiment measures where it lies.
+Everything so far was preparation. Stronger smoothing lowers the noise and stabilizes the edge position, while simultaneously blurring the edge and making its position harder to pin down. Two effects in opposite directions imply an optimum. Where does it lie? The experiment below measures it.
 
-A synthetic edge with a known position was generated. The convolution of a step with a Gaussian point spread function (PSF) is an error function, so the edge profile is an erf; the blur width (the standard deviation of the Gaussian PSF) was set to $1.2$ pixels and the true position to $63.37$ pixels. The contrast of 1200 DN and the noise of 17.2 DN are carried over from section 5 of Post 1. For each smoothing width, noise was redrawn 400 times. The position was estimated by fitting a parabola through the three samples around the gradient maximum and taking its vertex.
+A synthetic edge with a known position was generated. The convolution of a step with a Gaussian point spread function (PSF) is an error function, so the edge profile is an erf. The blur width is the standard deviation of the Gaussian PSF, set to $1.2$ pixels. The true position is $63.37$ pixels. The contrast of 1200 digital numbers (DN) and the noise of 17.2 DN are carried over from section 5 of Post 1.
+
+For each smoothing width, noise was redrawn 400 times. The position was estimated by fitting a parabola through the three samples around the gradient maximum and taking its vertex. This method is called parabolic interpolation.
 
 ```python
 # core of edge_experiment.py
@@ -118,28 +126,30 @@ def estimate_edge(profile, smooth_sigma):
 <img src="/assets/img/posts/imgproc-convolution-kernels/en/fig4-edge-tradeoff.png" alt="Edge position scatter traded against edge width as smoothing increases" width="700">
 _Fig 4. Position scatter (red, left axis) and edge width (blue, right axis) of a synthetic edge with 1.2-pixel blur, from 400 noise draws at each smoothing width σ. The scatter bottoms out at 0.036–0.038 pixels over the shaded range σ=2–4, while the edge width keeps growing from 3.2 to 25.8 pixels._
 
-Without smoothing the position scatter is $0.094$ pixels. It improves 2.6-fold to $0.037$ pixels at $\sigma=2$, stays nearly flat up to $\sigma=4$, then degrades again, reaching $0.051$ pixels at $\sigma=10$. The edge width is the length of the interval over which brightness rises from 10 % to 90 %; over the same range it grows monotonically from $3.2$ to $25.8$ pixels.
+Without smoothing the position scatter is $0.094$ pixels. At $\sigma=2$ it improves 2.6-fold to $0.037$ pixels. It stays nearly flat up to $\sigma=4$ and then degrades again, reaching $0.051$ pixels at $\sigma=10$. The edge width is the length of the interval over which brightness rises from 10 % to 90 %. Over the same range it grows monotonically from $3.2$ to $25.8$ pixels.
 
-That the scatter worsens again is the key result. Early on, the gain from noise reduction dominates. Past a certain width the gradient peak becomes too flat for its vertex to be located reliably. A flat peak means the denominator $a-2b+c$ of the parabolic interpolation approaches zero, so small noise is amplified into large position error.
+Why does the scatter worsen again? This is the heart of the experiment. Early on, the gain from noise reduction dominates. Past a certain width the gradient peak becomes too flat for its vertex to be located reliably. A flat peak means the denominator $a-2b+c$ of the parabolic interpolation approaches zero. Small noise is then amplified into a large position error.
 
 The practical rule is to keep the smoothing $\sigma$ within two to three times the $\sigma$ of the optical PSF. With a PSF of $1.2$ pixels, the scatter in this experiment bottomed out at $0.036$–$0.038$ pixels for smoothing widths of $2$–$4$ pixels. The floor is flat enough that 400 trials cannot locate a minimum within it, which is why Fig 4 marks it as a band rather than a point. Going far beyond the PSF spends resolution for nothing.
 
-One more thing deserves attention: bias. Averaged over the 400 trials, the bias stayed below $0.02$ pixels throughout. Smoothing with a symmetric kernel widens an edge but does not shift it to one side. Where the small residual bias comes from shows up once the noise is removed. On a noise-free edge the bias is $-0.023$ pixels without smoothing, shrinking to $-0.007$ at $\sigma=2$ and $-0.002$ at $\sigma=4$. The bias therefore comes not from smoothing but from locating the vertex with a three-point parabola, and smoothing actually reduces it. Where subpixel estimation acquires such bias is treated separately in Post 4.
+Does smoothing push the edge position to one side? That is the question of bias. Averaged over the 400 trials, the bias stayed below $0.02$ pixels throughout. Smoothing with a symmetric kernel widens an edge but does not shift it to one side.
+
+Where the small residual bias comes from shows up once the noise is removed. On a noise-free edge the bias is $-0.023$ pixels without smoothing. It shrinks to $-0.007$ at $\sigma=2$ and $-0.002$ at $\sigma=4$. The bias therefore comes not from smoothing but from locating the vertex with a three-point parabola, and smoothing actually reduces it. Where subpixel estimation acquires such bias is treated separately in Post 4.
 
 ## 6. What happens at the borders?
 
 A kernel demands neighbouring values for every output pixel. At the very edge of an image, some of those values lie outside the array. What should fill them?
 
-There is no correct answer. Something must be assumed about the outside, and each mode assumes something different. Zero padding assumes darkness beyond the border; replication assumes the final value persists; reflection assumes the signal folds back symmetrically. Even "reflect" means different things in different libraries. numpy's `reflect` and the OpenCV default do not repeat the edge pixel, whereas scipy.ndimage's `reflect` does. This post uses the variant that does not repeat it.
+There is no correct answer. Something must be assumed about the outside, and each mode assumes something different. Zero padding assumes darkness beyond the border. Replication assumes the final value persists. Reflection assumes the signal folds back symmetrically. Even "reflect" means different things in different libraries. numpy's `reflect` and the OpenCV default do not repeat the edge pixel, whereas scipy.ndimage's `reflect` does. This post uses the variant that does not repeat it.
 
 We built a signal that genuinely continues past the array and treated only its central 96 pixels as the captured image. The ground truth is the full-length signal smoothed in one piece.
 
 <img src="/assets/img/posts/imgproc-convolution-kernels/en/fig5-boundary-modes.png" alt="Error comparison of zero, replicate and reflect padding modes" width="750">
 _Fig 5. Error left by three padding modes when a sloped scene, of which only the central 96 pixels were captured, is filtered with a σ=3 Gaussian. Zero padding deviates by up to 493 DN at the border (left); replication and reflection leave about one tenth and one fifth of that in RMS over the outer five pixels (right, rescaled vertical axis)._
 
-Zero padding produces errors an order of magnitude apart from the others: $191$ DN RMS over the outer five pixels, peaking at $493$ DN. This is the familiar darkening of a bright image's border, and searching for edges on top of it yields a strong spurious edge tracing the frame.
+Zero padding produces errors an order of magnitude apart from the others. Over the outer five pixels the root-mean-square (RMS) error is $191$ DN, peaking at $493$ DN. This is the familiar darkening of a bright image's border. Searching for edges on top of it yields a strong spurious edge tracing the frame.
 
-The other two are five to ten times smaller. Replication gives $18.7$ DN RMS and reflection $37.4$ DN. Reflection came out worse here because this scene carries a gradient across the border. Folding the signal also inverts the sign of that gradient, creating a kink. Had the scene been flat near the border, the ranking could reverse.
+The other two are five to ten times smaller. Replication gives $18.7$ DN RMS and reflection $37.4$ DN. Reflection came out worse here. This scene carries a gradient across the border, and folding the signal also inverts the sign of that gradient, creating a kink. Had the scene been flat near the border, the ranking could reverse.
 
 No mode is therefore universally better. In metrology the reliable solution is not to choose the assumption well but to avoid depending on it. Shrinking the region of interest (ROI) by half the kernel width keeps invented values from ever reaching the result. For a Gaussian, the half-width is the radius at which the kernel is truncated, commonly $4\sigma$; with $\sigma=3$ in this experiment, that means 12 pixels. A little field of view is traded for the complete removal of border artefacts.
 
@@ -155,15 +165,19 @@ The experiment takes the simplest case and plants only single-pixel spikes. Extr
 <img src="/assets/img/posts/imgproc-convolution-kernels/en/fig6-median-vs-gaussian.png" alt="Gaussian and median filters applied to an image with spike pixels" width="750">
 _Fig 7. A test image with 0 or 255 planted on 1.01 % of its pixels (left), filtered with a σ=1.5 Gaussian (centre) and a 3×3 median (right). The Gaussian smears each dot into a grey blob; the median removes the dots._
 
-The numbers are unambiguous. The spiked image has an RMS error of $14.5$ DN against the original. A Gaussian raises it to $15.3$ DN, so **it makes things worse**. A median filter brings it down to $9.2$ DN. Most of both figures, however, comes from blurring image detail rather than from the spikes. Applied to the spike-free original, the same filters already give $14.9$ DN for the Gaussian and $9.2$ DN for the median. Isolating the spike contribution, the Gaussian reduces it to $2.8$ DN and the median to $1.8$ DN. Total RMS alone cannot separate the two filters fairly; the spike share does.
+The numbers are unambiguous. The spiked image has an RMS error of $14.5$ DN against the original. A Gaussian raises it to $15.3$ DN, making things worse. A median filter brings it down to $9.2$ DN.
 
-The Gaussian cannot remove a spike cleanly because of linearity itself. A linear filter returns a weighted sum of its input, so it cannot destroy the total error an outlier brings; it can only distribute that error among the neighbours. The grey blobs where white dots used to be, in the centre panel of Fig 7, are the result. A single contaminated point has been widened to the kernel width, so the peak error drops while the contaminated area grows.
+Most of both figures, however, comes from blurring image detail rather than from the spikes. Applied to the spike-free original, the same filters already give $14.9$ DN for the Gaussian and $9.2$ DN for the median. Isolating the spike contribution, the Gaussian reduces it to $2.8$ DN and the median to $1.8$ DN. Total RMS alone cannot separate the two filters fairly; the spike share does.
+
+Why can't a Gaussian remove a spike cleanly? The reason is linearity itself. A linear filter returns a weighted sum of its input, so it cannot destroy the total error an outlier brings; it can only distribute that error among the neighbours. The grey blobs where white dots used to be, in the centre panel of Fig 7, are the result. A single contaminated point has been widened to the kernel width, so the peak error drops while the contaminated area grows.
 
 A median filter sorts and takes the middle value. Being non-linear, it discards outliers outright. The cost is real, though. It is not a convolution, so frequency response says nothing about it, and it erases lines narrower than half its window and rounds off sharp corners. Where fine structure is itself the measurand, a median filter cannot be applied casually.
 
 ## Summary
 
-Choosing a kernel fixes its noise reduction through $\sum w^2$ and its signal preservation through the frequency response. Those two numbers are the whole of smoothing kernel selection. A derivative kernel has $\sum w = 0$ with a response that grows with frequency, so it must be fused with smoothing, which is what the DoG does; the Sobel family applies its smoothing orthogonally to cut noise. Smoothing width has an optimal range, here around two to three times the PSF width. Borders and spikes are the two places where the assumptions behind linear convolution break, answered respectively by shrinking the region of interest and by switching to a non-linear filter.
+Choosing a kernel fixes its noise reduction through $\sum w^2$ and its signal preservation through the frequency response. Those two numbers are the whole of smoothing kernel selection. A derivative kernel has $\sum w = 0$ with a response that grows with frequency, so it must be fused with smoothing. That fusion is the DoG. The Sobel family applies its smoothing orthogonally to cut noise.
+
+Smoothing width has an optimal range. In this experiment the edge position scatter bottomed out around two to three times the PSF width. Borders and spikes are the two places where the assumptions behind linear convolution break, answered respectively by shrinking the region of interest and by switching to a non-linear filter.
 
 The next post moves to the frequency domain. Having explained kernel behaviour through frequency response, it asks what happens when filters are designed there directly. It covers the removal of periodic noise such as illumination ripple and grating patterns, which cannot be touched in the spatial domain. It then turns to why an ideal filter produces ringing, and what the extrema envelope method introduced in the author's dissertation does about it.
 
