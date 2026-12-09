@@ -167,8 +167,6 @@ This is the point of computational imaging. Measurement design and prior knowled
 
 Undoing a blur looks solvable once the forward model is known, but it collapses the moment noise is divided by small singular values. There were two broad defences. On the computing side, the missing components are filled with assumptions: that the solution is small (Tikhonov), smooth, or has sparse gradients (TV), and stopping an iteration early has the same effect. The strength of the assumption is set by the size of the noise. On the measuring side, the optics are designed to lose less information in the first place. How the work is divided between the two is decided by the kind and size of the noise. In practice, use the discrepancy principle to choose $\lambda$ when $\sigma$ is known, and the L-curve when it is not, remembering that its corner is blurred when the condition number is only in the hundreds.
 
-## Next
-
 The forward model in this post stayed linear throughout. With $y = Ax$, superposition holds and the SVD explains everything. The story changes when the detector records intensity. A sensor stores not the complex amplitude but its squared magnitude, so the forward model becomes $y = \lvert Ax \rvert^2$. The phase vanishes from the measurement entirely, and the equation is no longer linear. This is where the phase-contrast difficulty of Electron Microscopy Foundations 6 comes from. The next post takes up phase retrieval, recovering phase from intensity alone. It starts from the iterative method of Gerchberg and Saxton (1972), follows how Fienup repaired it, and asks why it still occasionally stalls.
 
 ## References

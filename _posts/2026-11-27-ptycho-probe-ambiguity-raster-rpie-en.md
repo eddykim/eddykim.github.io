@@ -102,8 +102,6 @@ With the probe unknown, solutions appear that the measurement cannot distinguish
 
 ePIE is slow because its weight barely corrects anything outside the bright part of the probe. rPIE changes the denominator so that pixels of intermediate brightness are corrected substantially too, and it solved the same problem more than ten times faster. Of the cases where ePIE struggles, it was stable with a defocused probe, but it could not solve the diffuser probe.
 
-## Next
-
 rPIE could not solve the diffuser probe either. Post 5 starts from there. The momentum that Maiden and colleagues added to rPIE (mPIE) is tried on this problem, but momentum brings a new risk. The scale exchange, called harmless in this post, can grow out of control once it meets momentum. Post 5 then compares how the method that applies the difference map of Post 2 to ptychography (DM) handles all of these cases.
 
 ## References

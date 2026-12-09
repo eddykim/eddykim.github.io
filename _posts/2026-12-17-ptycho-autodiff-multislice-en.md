@@ -38,7 +38,7 @@ Automatic differentiation is neither numerical differentiation (nudge a value an
 Is the result the same as the hand derivation? We rewrote the three costs of post 6 in PyTorch and compared the AD gradients with the gradients derived by hand there.
 
 <img src="/assets/img/posts/ptycho-autodiff-multislice/en/fig1-gradient-check.png" alt="Pixel-by-pixel comparison of AD and hand-derived gradients for three costs" width="950">
-_Fig 1. Autodiff gradient (half, per the PyTorch convention) against the hand-derived gradient for three costs. All 2000 pixels lie on the diagonal_
+_Fig 1. Autodiff gradient (half, per the PyTorch convention) against the hand-derived gradient for three costs. All 2000 pixels lie on the diagonal._
 
 For all three costs the maximum relative difference is below $2\times10^{-9}$. One point differs, by exactly a factor of two. PyTorch differentiates a complex variable through its real and imaginary parts, so it returns twice the gradient $\partial L / \partial O^*$ taken with respect to the conjugate variable. The direction is identical; only the step size needs rescaling. In short, writing a few lines of forward model reproduces the derivative worked out by hand in post 6 automatically.
 
@@ -47,7 +47,7 @@ For all three costs the maximum relative difference is below $2\times10^{-9}$. O
 If the gradients are the same, are the results? We used the problem of post 6 ($10^6$ photons per pattern, unknown probe), started with 50 iterations of rPIE, and continued with three methods: the hand-coded ML of post 6, Adam, the optimizer common in machine learning, and L-BFGS, a quasi-Newton method. All reduce the same Poisson cost.
 
 <img src="/assets/img/posts/ptycho-autodiff-multislice/en/fig2-optimizers.png" alt="Object error versus iteration count and time for hand-coded ML, Adam with three step sizes, and L-BFGS" width="950">
-_Fig 2. Convergence from a 50-iteration rPIE result with the probe unknown (median of 3 noise draws; right: one draw). Hand-coded ML is fastest, Adam reaches the same answer later depending on its step, L-BFGS stalled (at 0.026 in the draw on the right)_
+_Fig 2. Convergence from a 50-iteration rPIE result with the probe unknown (median of 3 noise draws; right: one draw). Hand-coded ML is fastest, Adam reaches the same answer later depending on its step, L-BFGS stalled (at 0.026 in the draw on the right)._
 
 | Method | 10 iter. | 50 iter. | 100 iter. | 300 iter. | Time per iteration |
 |---|---|---|---|---|---|
@@ -68,7 +68,7 @@ The starting point matters in the same way. On the same data, starting directly 
 The real advantage of AD is how easily it adds unknowns. Consider the position correction of post 7 again. Shifting the probe by a sub-pixel amount at each position is a Fourier phase ramp, so it is differentiable with respect to the shift. We put the shift into the probe in the forward model and add the shifts to the list of unknowns. We did not write a single line of the position derivative. As in post 7, the ambiguity of shifting all positions together was removed by resetting the mean of the corrections to zero at every iteration.
 
 <img src="/assets/img/posts/ptycho-autodiff-multislice/en/fig3-autodiff-positions.png" alt="Initial position error and the error remaining after AD-based correction" width="650">
-_Fig 3. Position correction by autodiff with the positions as unknowns (3 error draws). Large errors are not fully corrected_
+_Fig 3. Position correction by autodiff with the positions as unknowns (3 error draws). Large errors are not fully corrected._
 
 | Initial position error (rms) | Start (rPIE 50 iter., no correction) | AD (Adam 300 iter.) | Post 7 annealing | Post 7 gradient |
 |---|---|---|---|---|
@@ -91,7 +91,7 @@ Here $\mathcal{P}_{\Delta z}$ is angular-spectrum propagation over a distance $\
 We computed two phase slices (phase 0.8 rad) separated by $\Delta z$, with a focused probe of numerical aperture 0.15. At a wavelength of 633 nm, $\lambda/\mathrm{NA}^2$ (half the distance over which the axial intensity first drops to zero) is about 28 µm. With the probe known, we reconstructed from an empty object with Adam for 500 iterations, using a one-slice model and a two-slice model.
 
 <img src="/assets/img/posts/ptycho-autodiff-multislice/en/fig4-multislice-separation.png" alt="Data residual and object error of the one- and two-slice models versus the spacing of two phase slices" width="950">
-_Fig 4. Data residual (left) and specimen error (right) versus the separation between two phase slices. Close slices mix_
+_Fig 4. Data residual (left) and specimen error (right) versus the separation between two phase slices. Close slices mix._
 
 | Spacing | One-slice model: residual / error against the product $O_1O_2$ | Two-slice model: residual / per-slice error |
 |---|---|---|
@@ -104,7 +104,7 @@ _Fig 4. Data residual (left) and specimen error (right) versus the separation be
 The one-slice model explains the data less and less as the spacing grows. The residual rises from $10^{-2}$ at 1 µm to 0.12 at 80 µm. The product approximation breaks down. The two-slice model recovers the two slices separately once the spacing is 10 µm or more. At 30 µm and beyond, the error is of order $10^{-6}$.
 
 <img src="/assets/img/posts/ptycho-autodiff-multislice/en/fig5-multislice-images.png" alt="True first and second slices, the two slices reconstructed by the two-slice model at 30 µm and 1 µm, and the one-slice result at 30 µm" width="950">
-_Fig 5. With enough separation the two-slice model recovers each slice (top); with close slices it fits the data but the slices mix (bottom third)_
+_Fig 5. With enough separation the two-slice model recovers each slice (top); with close slices it fits the data but the slices mix (bottom third)._
 
 The situation differs when the spacing is small. At 1 µm the two-slice model fits the data well (residual $1.7\times10^{-3}$). The per-slice error, however, is 0.078, and as in the third lower panel of Fig 5 the pattern of the second slice shows through in the first. This is the ambiguity pointed out by Maiden et al. When two slices are close enough for the product approximation to hold, replacing them by $(f\,O_1,\ O_2/f)$ for any function $f$ leaves the measurement nearly unchanged. It has the same form as the periodic function that a regular grid let the object and probe trade in [post 4](/posts/ptycho-probe-ambiguity-raster-rpie/).
 
@@ -123,8 +123,6 @@ The algorithms of posts 3 through 8 were all ways of reducing one cost. Automati
 What it does not take over was equally clear. In this problem the hand-coded version, which divides the step by the illumination, was 2–5 times faster than Adam, and Adam's step still had to be chosen by a person. From an empty start with an unknown probe, both Adam and L-BFGS lagged far behind rPIE. Position correction was less precise than the dedicated methods and could not fix large errors. The practical order is therefore unchanged: start quickly with a projection method and finish with a differentiable model. Automatic differentiation nearly removes the cost of changing the model in that finishing stage.
 
 Thick specimens were handled with the multislice model. The product approximation explained the data less as the spacing between the two slices grew, and the two-slice model recovered the two slices separately when their spacing was wide enough for the probe to tell them apart. When they were too close, it fit the data while the two slices mixed.
-
-## Next Post
 
 Post 10 closes this series. So far imaging has meant looking at a specimen; the same technology can also measure it. We move to imaging reflectometry, which uses extreme ultraviolet (EUV) reflection ptychography to measure the thickness and composition of thin films and patterns. It is where the reflection measurements of the ellipsometer series meet the phase retrieval of this one.
 

@@ -26,7 +26,7 @@ $$ \psi_j(r) = P(r - R_j)\, O(r), \qquad I_j(k) = \lvert \mathcal{F}\{\psi_j\}(k
 where $P$ is the probe, $O$ the specimen, and $I_j$ the diffraction intensity recorded by a far-field detector at that position. One such pattern accumulates per position.
 
 <img src="/assets/img/posts/ptycho-overlap-pie-epie/en/fig1-setup.png" alt="Scan positions over the specimen and diffraction patterns at individual positions" width="900">
-_Fig 1. The probe is stepped with overlap, and one diffraction pattern is recorded at each position_
+_Fig 1. The probe is stepped with overlap, and one diffraction pattern is recorded at each position._
 
 The computations borrow the setup of the 2009 simulations of Maiden and Rodenburg (a grid of 144 positions, two images in amplitude 0.2–1, and a probe formed by propagating an aperture a short distance). The numbers below are this post's own choices. The probe is the field 200 µm behind a pinhole of radius 12 µm (wavelength 633 nm, pixel 1 µm). It spreads as it propagates and develops Fresnel fringes at its edge. Since 90 % of its energy lies within a diameter of 36 pixels, that is used as the probe diameter here. The specimen carries different images in its amplitude (0.2–1) and phase (0–π, this post's choice). The scan is a regular grid with each position jittered by ±1 pixel; Maiden and Rodenburg warned that a perfectly regular grid leaves a periodic pattern in the reconstruction, a topic for Post 4. Fig. 1 shows an 8-pixel step, 12 × 12 = 144 positions. The circles on the left mark the regions the probe illuminates, and the three orange circles are positions 1, 2 and 14, whose patterns are shown on the right. Neighbouring circles overlap heavily, and each pattern has a bright central spot ringed by the Fresnel fringes of the probe.
 
@@ -39,7 +39,7 @@ As in Post 2's ER, pick a position, form the exit wave from the current estimate
 The first idea is to divide: since $$\psi' = P\,O$$, $$O = \psi' / P$$. But as Rodenburg and Maiden point out, the probe is not a sharp disc. It weakens towards its edge and drops almost to zero in the troughs of its Fresnel fringes, and dividing there diverges. The red curve in Fig. 2 shows how much division amplifies noise: a factor of about 40 just 30 pixels from the centre.
 
 <img src="/assets/img/posts/ptycho-overlap-pie-epie/en/fig2-pie-weight.png" alt="Probe amplitude and phase, and the gain of plain division and the PIE weight versus distance from the probe centre" width="900">
-_Fig 2. Instead of dividing by the probe, PIE corrects only as much as the probe is bright. The white and randomly coloured pixels at the edge of the phase panel are the phase where the amplitude is almost zero_
+_Fig 2. Instead of dividing by the probe, PIE corrects only as much as the probe is bright. The white and randomly coloured pixels at the edge of the phase panel are the phase where the amplitude is almost zero._
 
 This is exactly the inverse-filter problem of Post 1, and the remedy is the same. Multiply numerator and denominator by $P^*$ to make the denominator real, then add a small constant $\alpha$. Rodenburg and Faulkner themselves call this effectively a Wiener filter. One more ingredient is added: strongly illuminated regions put more information into the diffraction pattern, so they are corrected more, and weakly illuminated regions less. The result is the PIE update.
 
@@ -54,7 +54,7 @@ If the illumination is a sharp disc, the update amounts to pasting the data-cons
 Assume the probe is known exactly and run PIE. One iteration uses each of the 144 positions once, in random order.
 
 <img src="/assets/img/posts/ptycho-overlap-pie-epie/en/fig3-pie-convergence.png" alt="Error versus iteration for PIE and ePIE, and the amplitude and phase of the true specimen and the PIE reconstruction" width="900">
-_Fig 3. With a known probe PIE converges in tens of iterations; PIE with a wrong probe stalls, while ePIE, which also corrects the probe, keeps falling_
+_Fig 3. With a known probe PIE converges in tens of iterations; PIE with a wrong probe stalls, while ePIE, which also corrects the probe, keeps falling._
 
 The specimen error falls from 0.47 after one iteration to 0.039 after 10, 0.0033 after 50, and 0.00096 after 100. The two images placed in amplitude and phase come back separately, without leaking into each other. The contrast with Post 2 is large. No support had to be known in advance, no twin image appeared in this calculation, and what HIO needed hundreds of iterations for took tens. Nor did it stagnate the way ER did.
 
@@ -65,7 +65,7 @@ The reason is the overlap. Taken alone, any single pattern is matched equally we
 If overlap is the key, how much is needed? The step was varied from 4 to 24 pixels while covering the same area. Wider steps reduce the number of positions from 484 to 25, and with it the overlap.
 
 <img src="/assets/img/posts/ptycho-overlap-pie-epie/en/fig4-overlap.png" alt="PIE and ePIE error versus overlap, and reconstructions at low and high overlap" width="900">
-_Fig 4. With a known probe half overlap suffices; recovering the probe as well needs more_
+_Fig 4. With a known probe half overlap suffices; recovering the probe as well needs more._
 
 | Step (pixels) | Overlap (90 % diameter) | Overlap (pinhole diameter) | PIE, 100 it. | ePIE, 200 it. |
 |---|---|---|---|---|
@@ -94,7 +94,7 @@ $$ O \leftarrow O + \frac{P^*}{\lvert P \rvert_{\max}^2} (\psi' - \psi), \qquad 
 The weighting is simpler than PIE's: multiply by the conjugate and divide by the squared maximum, with no division by the probe itself. This form has a clean interpretation. The gradient of the error at one position, $\lVert\, \lvert \mathcal{F}(P\,O) \rvert - \sqrt{I_j} \,\rVert^2$, with respect to the specimen is $$2P^*(\psi - \psi')$$. The ePIE specimen update is exactly a step of $1/(2\lvert P \rvert_{\max}^2)$ against that gradient. Checked against a finite-difference gradient, the gradient agrees to about $10^{-9}$, and the updates agree to $10^{-16}$. Unlike [gradient descent](/en/posts/optimization-gradient-descent/), which reduces the total error at once, it picks positions one at a time in random order and reduces only that position's error. This is called stochastic gradient descent.
 
 <img src="/assets/img/posts/ptycho-overlap-pie-epie/en/fig5-epie-probe.png" alt="Amplitude and phase of the initial disc probe, the probe found by ePIE, and the true probe" width="700">
-_Fig 5. Starting from a disc of roughly the right size, ePIE recovers the probe's fringes and phase_
+_Fig 5. Starting from a disc of roughly the right size, ePIE recovers the probe's fringes and phase._
 
 ePIE started from the same disc follows the green curve in Fig. 3. It is not smooth: the error rises from 0.42 at 10 iterations to 0.49 at 20, then falls to 0.19 at 50, 0.076 at 100, and 0.048 at 200. The probe error reaches 0.065 by 200 iterations. As Fig. 5 shows, the probe ePIE finds closely matches the true probe down to its Fresnel fringes and concentric phase, although all it was given was a disc of roughly the right size. Maiden and Rodenburg also started from a disc slightly too large (about 2 pixels in diameter) and held the probe fixed for the first iteration; this post enlarges the radius by 2 pixels and likewise holds the probe fixed in the first iteration.
 
@@ -109,7 +109,7 @@ Post 2 ended by saying that a single pattern has no redundancy. Does overlap cre
 Does this redundancy help when the photon budget is the same? The number of photons per illuminated specimen pixel was matched. For the single-pattern case, the central 48 × 48 pixels of the same specimen were reconstructed with Post 2's method (HIO followed by ER, median of six starts).
 
 <img src="/assets/img/posts/ptycho-overlap-pie-epie/en/fig6-dose.png" alt="Error of single-pattern CDI, PIE, and ePIE versus photons per illuminated pixel, with reconstructions" width="900">
-_Fig 6. At equal dose, overlapping measurements give a smaller error (2-4 times, for PIE). The two right-hand images show the amplitude of the central 48 × 48 pixels_
+_Fig 6. At equal dose, overlapping measurements give a smaller error (2-4 times, for PIE). The two right-hand images show the amplitude of the central 48 × 48 pixels._
 
 | Photons per pixel | Single-pattern CDI | PIE | ePIE |
 |---|---|---|---|
@@ -126,8 +126,6 @@ At high dose ePIE has a larger error than PIE, because 200 iterations are not ye
 Ptychography moves the probe with overlap and records many diffraction patterns. PIE corrects the exit wave at one position at a time to agree with the data and feeds the correction back into the specimen. Plain division by the probe diverges in dark regions, so a small constant is added as in a Wiener filter and the correction is applied in proportion to the probe's brightness. With a disc illumination and a single position it is identical to Post 2's ER. With many overlapping positions there is no need for a support or for worry about the twin image, and it converges in tens of iterations.
 
 When the probe is unknown, ePIE corrects specimen and probe symmetrically, as stochastic gradient descent on the error at each position. The cost is more overlap: in these computations PIE needed 56 % and ePIE 72 % or more. Overlap gives the measurement redundancy: with a known probe, PIE was 2–4 times more accurate than a single pattern for the same photons (1.5–2.8 times for ePIE).
-
-## Next
 
 Making the probe unknown in ePIE introduced new ambiguities. Scale exchange and phase ramps are harmless, something to align only when measuring error, but a regular scan grid admits a different and much larger ambiguity that imprints a grid pattern on the reconstruction. Post 4 looks at when these ambiguities cause real trouble and introduces rPIE, a refinement of ePIE. Post 5 then compares mPIE, which adds momentum, with the difference map (DM), Post 2's algorithm applied to ptychography.
 

@@ -18,7 +18,7 @@ Light and electron waves carry both an amplitude and a phase. Yet every camera a
 How much is lost with the phase? Fourier transform two photos, swap their magnitudes and phases, and it becomes clear which of the two carries the information.
 
 <img src="/assets/img/posts/ptycho-phase-problem-iterative-retrieval/en/fig1-phase-swap.png" alt="Result of swapping the Fourier magnitude and phase of two images" width="850">
-_Fig 1. Swap Fourier magnitude and phase, and the image follows the phase. Both images (cameraman, astronaut) are scikit-image built-in test images_
+_Fig 1. Swap Fourier magnitude and phase, and the image follows the phase. Both images (cameraman, astronaut) are scikit-image built-in test images._
 
 The magnitude of A with the phase of B looks like B, and the reverse looks like A. Most of an image's outlines and layout live in the phase. A diffraction experiment, however, throws exactly that phase away and keeps only the magnitude. X-ray crystallography, coherent diffraction imaging (CDI), and ptychography, the destination of this series, all have to solve this phase problem. This post follows the classical methods for recovering phase from a single pattern: the iterative method of Gerchberg and Saxton (1972), how Fienup improved it, and why it can still get stuck.
 
@@ -33,7 +33,7 @@ Here $o$ is the complex amplitude of the object and $r$ is the displacement. In 
 Three such pairs always exist: the object multiplied by a constant phase (global phase), the object shifted as a whole (translation), and the object inverted through the origin and complex conjugated (conjugate inversion). The last is called the twin image. None of the three changes the autocorrelation. Shechtman and colleagues call them the trivial ambiguities. No algorithm can distinguish them, so they are counted as the same answer from the outset.
 
 <img src="/assets/img/posts/ptycho-phase-problem-iterative-retrieval/en/fig2-trivial-ambiguities.png" alt="The original object, a translated copy, and its twin image, with their identical diffraction intensity" width="850">
-_Fig 2. The original, the translated copy and the twin image look different, yet the diffraction intensity on the right (log scale) is the same for all three_
+_Fig 2. The original, the translated copy and the twin image look different, yet the diffraction intensity on the right (log scale) is the same for all three._
 
 In Fig. 2 the first three objects differ in position and orientation, but their diffraction intensity is identical. This matters when results are evaluated. A reconstruction that comes out flipped or shifted is not wrong. Every error in this post is measured after aligning translation, twin image, and global phase. When the author first ran these computations, the alignment was left out, and runs that had found the twin image exactly were tallied as failures with an error of 0.2. Alignment is therefore a necessity in evaluation, not an option.
 
@@ -42,7 +42,7 @@ In Fig. 2 the first three objects differ in position and orientation, but their 
 Once the trivial ambiguities are set aside, is the answer unique? Not in one dimension.
 
 <img src="/assets/img/posts/ptycho-phase-problem-iterative-retrieval/en/fig3-1d-counterexample.png" alt="Two 1D signals with the same support and the same autocorrelation" width="800">
-_Fig 3. In 1D, two non-trivially different signals (left) have the same autocorrelation (right) and therefore the same intensity_
+_Fig 3. In 1D, two non-trivially different signals (left) have the same autocorrelation (right) and therefore the same intensity._
 
 The example is from Shechtman and colleagues. $u = [1, 0, -2, 0, -2]$ and $v = [1-\sqrt{3}, 0, 1, 0, 1+\sqrt{3}]$ have the same length and the same nonzero positions. Neither can be obtained from the other by shifting, flipping, or changing sign. Yet both have the autocorrelation $[-2, 0, 2, 0, 9, 0, 2, 0, -2]$. A direct calculation gives agreement to the last decimal place, which is why the two curves on the right of Fig. 3 coincide.
 
@@ -61,7 +61,7 @@ Sampling theory gives a stricter criterion. Rodenburg and Maiden put it this way
 What happens in between, for $2 < \sigma < 4$? The object size was varied, with eight random starts for each size.
 
 <img src="/assets/img/posts/ptycho-phase-problem-iterative-retrieval/en/fig4-oversampling.png" alt="Supports of the object and its autocorrelation, and reconstruction successes versus oversampling ratio" width="850">
-_Fig 4. The autocorrelation is twice the size of the object (left, an example at σ ≈ 7), and near σ = 2 a solution exists but is hard to find (right; solid 3000 iterations, dashed 600; the real and complex 600-iteration curves overlap)_
+_Fig 4. The autocorrelation is twice the size of the object (left, an example at σ ≈ 7), and near σ = 2 a solution exists but is hard to find (right; solid 3000 iterations, dashed 600; the real and complex 600-iteration curves overlap)._
 
 | σ | Real, 600 it. | Real, 3000 it. | Complex, 600 it. | Complex, 3000 it. |
 |---|---|---|---|---|
@@ -79,7 +79,7 @@ Suppose there are enough measurements. How is the phase found? Two things are kn
 So the two constraints can be enforced in turn. Gerchberg and Saxton did this when the intensities in both the image and the diffraction plane were known, and Fienup generalized it into what he called the error-reduction (ER) algorithm.
 
 <img src="/assets/img/posts/ptycho-phase-problem-iterative-retrieval/en/fig5-er-loop.png" alt="Loop diagram of the ER algorithm" width="700">
-_Fig 5. Gerchberg–Saxton and ER fit the real-space estimate to the magnitude constraint in Fourier space and to the support constraint in real space, in turn_
+_Fig 5. Gerchberg–Saxton and ER fit the real-space estimate to the magnitude constraint in Fourier space and to the support constraint in real space, in turn._
 
 One turn of the loop in Fig. 5 goes as follows. Fourier transform the current estimate $g$, replace the magnitude with the measurement while keeping the phase, and transform back. Something will now sit outside the support; set it to zero. For a real object, set negative values to zero too. Repeat. Both steps are projections: each moves the current point to the nearest point satisfying one constraint. Writing the modulus and support projections as $P_m$ and $P_s$, ER is one line.
 
@@ -92,7 +92,7 @@ Fienup's 1982 paper showed two things. First, the mismatch with the measurement 
 And it shares the weakness of gradient descent: on a non-convex objective it stops at a local minimum. Does ER really stop like that?
 
 <img src="/assets/img/posts/ptycho-phase-problem-iterative-retrieval/en/fig6-er-vs-hio.png" alt="Error versus iteration for ER and HIO, and reconstructions after 600 iterations" width="900">
-_Fig 6. The ER error stalls near 0.19, while the HIO error wanders before reaching the answer (here, the twin); left, error curves, right, reconstructions after 600 iterations_
+_Fig 6. The ER error stalls near 0.19, while the HIO error wanders before reaching the answer (here, the twin); left, error curves, right, reconstructions after 600 iterations._
 
 The red curve on the left of Fig. 6 is ER. For the real object, the ER error falls quickly from 0.61 after one iteration to 0.28 after 10 and 0.19 after 50, then stops. After 600 iterations it is still 0.185. Out of eight random starts, none reached the answer. This is stagnation. The guarantee that the mismatch never increases does not mean the iteration reaches the answer: the error stops growing, but it need not reach zero.
 
@@ -119,7 +119,7 @@ Why does HIO work where ER fails? Recasting phase retrieval as geometry makes it
 When both sets are convex and they intersect, simply alternating projections is known to reach the intersection. When one is not convex, that guarantee disappears. A 2D toy shows how. The straight line is $S$, the curve is $M$, and they meet only at the star.
 
 <img src="/assets/img/posts/ptycho-phase-problem-iterative-retrieval/en/fig7-sets-toy.png" alt="Trajectories of ER and HIO searching for the intersection of a line and a curve" width="900">
-_Fig 7. The star is the intersection of the two sets; ER (red) is trapped where the sets come closest, and HIO (blue) is pushed along the gap and finds the intersection_
+_Fig 7. The star is the intersection of the two sets; ER (red) is trapped where the sets come closest, and HIO (blue) is pushed along the gap and finds the intersection._
 
 ER (red) slides into the valley where the curve comes closest to the line and stops there. At that point the two projections point at each other, leaving no reason to move. The remaining gap is 0.077. HIO (blue) behaves differently. As long as a gap remains, it keeps pushing its input in the gap's direction. It is pushed downwards for 200 iterations; the moment the nearest point on the curve jumps to the other branch, it moves sideways, circles the intersection, and settles exactly on it after several hundred iterations. Marchesini summarized HIO as an algorithm that keeps moving in the direction of the gap.
 
@@ -140,7 +140,7 @@ More recently, the same problem has been attacked directly as optimization. The 
 So far the measurement has been perfect. What about real measurements that count photons? Poisson noise was added to the diffraction intensity, and the reconstruction repeated for different total photon counts.
 
 <img src="/assets/img/posts/ptycho-phase-problem-iterative-retrieval/en/fig8-noise.png" alt="Reconstruction error versus total photon count, and amplitude and phase of the reconstructions" width="900">
-_Fig 8. The reconstruction collapses quickly as photons drop; a single pattern has no other measurement to compensate (left, median error over 6 runs; right, amplitude and phase of the best run's reconstructions). The complex object's amplitude is cameraman and its phase is astronaut_
+_Fig 8. The reconstruction collapses quickly as photons drop; a single pattern has no other measurement to compensate (left, median error over 6 runs; right, amplitude and phase of the best run's reconstructions). The complex object's amplitude is cameraman and its phase is astronaut._
 
 The curve on the left of Fig. 8 climbs as the photon count falls. With $10^9$ photons the error is 0.008. It grows to 0.032 at $10^8$, 0.16 at $10^7$, and 0.31 at $10^6$. A diffraction pattern is bright at the centre and dark towards the edges. As photons decrease, the high spatial frequencies at the edges should be the first to sink into noise, and no other measurement exists to restore them. The measurement has no redundancy. At $10^5$ photons the error is 0.43. Methods that hold on by adding assumptions, like the regularization of Post 1, do exist, but fundamentally the information in a single pattern is fixed. There is no way to save photons and keep the accuracy.
 
@@ -151,8 +151,6 @@ The twin-image ambiguity also remains. If the support is centrosymmetric, the or
 Measuring intensity loses the phase, and what remains is the autocorrelation. Objects with the same autocorrelation cannot be distinguished: translation, the twin image, and global phase always, and in 1D other partners as well. In two or more dimensions most objects are unique up to the trivial ambiguities, but only if the intensity is sampled finely enough. The counting criterion is $\sigma \ge 2$ and the sampling criterion is twofold per axis. In between, an answer may exist yet be hard to find.
 
 Finding the answer started from enforcing the two constraints in turn. ER is gradient descent and never increases the mismatch with the measurement, but the non-convex modulus set makes it stagnate. HIO treats the input as a driving signal and keeps pushing along the gap until it escapes. Seen as combinations of projections and reflections, these algorithms form one family whose success depends on their parameters. And a single pattern has no slack against noise or the twin image.
-
-## Next
 
 The last example of Section 7 is the starting point of the next post. Moving the illumination and recording diffraction patterns from overlapping regions turns a problem that was marginal with one pattern into a comfortable one. Measurements far outnumber unknowns, overlapping parts are guarded jointly by neighbouring patterns, and the support no longer needs to be known in advance. In the handbook's words, oversampling is not a fundamental constraint in ptychography. Post 3 builds from scratch the PIE (ptychographical iterative engine), the first iterative implementation of this idea, and its refinement ePIE (extended PIE).
 

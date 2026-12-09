@@ -24,7 +24,7 @@ $$ p(n \mid I) = \frac{I^{\,n}\, e^{-I}}{n!} $$
 Here $I$ is the expected value set by the specimen and probe, the intensity written so far as $$\lvert \mathcal{F}\{\psi_j\} \rvert^2$$, and $n$ is the measured photon count. The variance of this distribution equals its mean. Where 100 photons are expected, the count varies by about ±10; where 1 is expected, 0 or 2 are common. The relative error is $1/\sqrt{I}$, so brighter pixels are more trustworthy.
 
 <img src="/assets/img/posts/ptycho-noise-maximum-likelihood/en/fig1-photon-patterns.png" alt="The same diffraction pattern drawn with 10 to the 4th, 6th and 8th photons per pattern" width="900">
-_Fig 1. The same diffraction pattern drawn at three doses (log colour). At low dose most outer pixels hold 0 or 1 photon_
+_Fig 1. The same diffraction pattern drawn at three doses (log colour). At low dose most outer pixels hold 0 or 1 photon._
 
 Diffraction patterns span a very wide range of brightness. Fig 1 shows the pattern at the central position drawn at three doses. In this post the dose is defined as the number of photons in the brightest single pattern. At $10^8$ photons the centre receives close to a million, and only 0.4 % of pixels hold 0–1 photons. At $10^6$ that fraction is 25 %; at $10^4$ it is 94 %. The fine structure of the specimen lives at high spatial frequencies, in the outer part of the pattern, and that information arrives as one or two photons.
 
@@ -45,7 +45,7 @@ $$ L_{\text{amplitude}} = \sum_{j,q} \left( \sqrt{I_{jq}} - \sqrt{n_{jq}} \right
 Which of the three suits the noise? In a 2012 paper, Thibault and Guizar-Sicairos showed that expanding the Poisson cost around $\sqrt{n}$ gives the amplitude cost. The reason is that the square root evens out the variance. The variance of the count $n$ grows with its mean, but the variance of $\sqrt{n}$ settles at about 1/4 regardless of the mean once the mean is reasonably large. This is called variance stabilization.
 
 <img src="/assets/img/posts/ptycho-noise-maximum-likelihood/en/fig2-variance-stabilization.png" alt="Variance of n and of the square root of n under a Poisson distribution, as a function of the mean photon count" width="650">
-_Fig 2. The variance of the photon count n equals its mean, but the variance of √n settles near 1/4 once the mean exceeds a few_
+_Fig 2. The variance of the photon count n equals its mean, but the variance of √n settles near 1/4 once the mean exceeds a few._
 
 Fig 2 checks this by Monte Carlo. The variance of $\sqrt{n}$ is 0.253 at a mean of 30 and 0.251 at 300, close to 1/4. At a mean of 5 it is 0.285 and at 1 it is 0.40, above 1/4, and at even lower means it drops below. The amplitude cost is a Gaussian assumption that every pixel fluctuates by the same amount, and for pixels with more than a few photons that assumption is nearly the same as Poisson. It breaks down for pixels holding 0–1 photons.
 
@@ -56,7 +56,7 @@ One point deserves attention here. The Fourier projection used since Post 2 repl
 Does the theory hold up in calculation? To isolate the effect of noise, the probe was given. The three costs were minimised the same way, by gradient descent: the gradient is divided by the illumination each pixel received, $\sum \lvert P \rvert^2$, to set the direction, and a line search picks a step that actually lowers the cost. Odstrčil et al. replaced the line search with a closed-form least-squares step along each update direction (LSQ-ML). rPIE from Post 4 and the difference map (DM) from Post 5 are included alongside.
 
 <img src="/assets/img/posts/ptycho-noise-maximum-likelihood/en/fig3-error-vs-dose.png" alt="Final error versus dose with the probe known, for rPIE, rPIE with a decaying step, DM, amplitude ML, Poisson ML and intensity least squares" width="750">
-_Fig 3. Final error versus dose with the probe known (300 iterations, median and range of 3 noise draws). Amplitude and Poisson ML are lowest. The dotted line is a $1/\sqrt{N}$ slope reference_
+_Fig 3. Final error versus dose with the probe known (300 iterations, median and range of 3 noise draws). Amplitude and Poisson ML are lowest. The dotted line is a $1/\sqrt{N}$ slope reference._
 
 | Photons in the brightest pattern | rPIE | DM | ML (amplitude) | ML (Poisson) | Intensity least squares |
 |---|---|---|---|---|---|
@@ -72,7 +72,7 @@ Amplitude ML and Poisson ML are practically the same at every dose. The largest 
 Why is intensity least squares so poor? The cause can be split in two. Starting from the true specimen, each method stays near the minimum of its own cost, and that error measures the quality of the estimator itself. At $10^6$ photons, amplitude ML stays at 0.0172, Poisson ML at 0.0165, and intensity least squares at 0.038. Its minimum alone is more than twice as bad, because it trusts the large fluctuations of bright pixels as much as the dark ones. Starting from a blank specimen, it is still at 0.31 after 1000 iterations. The intensity enters its gradient once more, so the bright central pixels dominate the step size and the structure carried by the dark pixels barely moves. The large wrong patches in the rightmost reconstruction of Fig 4 are the trace of this.
 
 <img src="/assets/img/posts/ptycho-noise-maximum-likelihood/en/fig4-reconstructions.png" alt="True specimen phase and phases reconstructed by rPIE, Poisson ML and intensity least squares at 10 to the 5th photons per pattern" width="950">
-_Fig 4. Reconstructed phase at $10^5$ photons per pattern with the probe known. Same data; only the cost and update differ, and only intensity least squares gets large patches wrong_
+_Fig 4. Reconstructed phase at $10^5$ photons per pattern with the probe known. Same data; only the cost and update differ, and only intensity least squares gets large patches wrong._
 
 ## 4. Same Cost, So Why Does rPIE Lag?
 
@@ -89,7 +89,7 @@ Projections that fit the measurement exactly are tools for noise-free data. With
 So far the probe was given. What happens when it is unknown? Following the conclusion of Post 5, rPIE with a small step for the first 10 iterations was run for 50 iterations to get a starting point, then either continued as rPIE for 400 more iterations or refined with ML.
 
 <img src="/assets/img/posts/ptycho-noise-maximum-likelihood/en/fig5-low-dose-drift.png" alt="Error and amplitude of an unilluminated pixel for rPIE, rPIE without power control, amplitude ML and Poisson ML at 10 to the 5th photons per pattern with the probe unknown" width="950">
-_Fig 5. $10^5$ photons per pattern, probe unknown. Continued rPIE drifts along the scale direction and collapses; ML refinement from iteration 50 drops at once and stays down_
+_Fig 5. $10^5$ photons per pattern, probe unknown. Continued rPIE drifts along the scale direction and collapses; ML refinement from iteration 50 drops at once and stays down._
 
 At $10^5$ photons, rPIE stays near 0.11 until about iteration 200 and then collapses, reaching 0.95–0.97 in all three runs by iteration 450. Why, with no momentum? The right side of Fig 5 gives the clue. The amplitude of a pixel that is never illuminated grows by more than $10^5$ times. This is the same picture as in Post 5. The factors that power control applies each time it pulls the probe back have piled up on the specimen side, which means the specimen and probe drifted along the scale ambiguity. Without power control (a calculation not shown in the figure), the probe power grows to $6\times10^9$–$2\times10^{11}$ times its true value and the reconstruction collapses the same way. This did not happen with the noise-free rPIE of Post 5.
 
@@ -102,7 +102,7 @@ ML has no such drift. The line search accepts only steps that actually lower the
 Given a fixed dose, is it better to place positions densely and use few photons per pattern, or to use fewer positions with more photons each? Rodenburg and Maiden note in their handbook chapter that what matters is not the noise in any single pattern but the total number of photons the reconstruction gathers (when the detector counts photons nearly perfectly and has no read noise).
 
 <img src="/assets/img/posts/ptycho-noise-maximum-likelihood/en/fig6-dose-fractionation.png" alt="Specimen error as the number of positions changes from 47 to 369 with the total photon count fixed" width="650">
-_Fig 6. Total photons fixed at $1.44\times10^8$ while the number of positions changes. The number of positions barely changes the error_
+_Fig 6. Total photons fixed at $1.44\times10^8$ while the number of positions changes. The number of positions barely changes the error._
 
 The spacing of a Fermat spiral covering the same area was varied to use 47 to 369 positions, with the total photon count fixed at $1.44 \times 10^8$. While the number of positions changes by nearly a factor of eight, the amplitude-ML error stays at 0.016–0.020. It was slightly lower with fewer positions, but small compared with the change from varying the dose. The total photon count sets the error. The number of positions can be chosen for overlap, scan time, and the algorithmic convergence covered up to Post 5.
 
@@ -113,8 +113,6 @@ The noise of photon counting follows a Poisson distribution, whose variance equa
 Even with the same cost, the update scheme changes the result. rPIE, which fits each position's measurement almost completely, fluctuated with the noise and was 1.5–1.8 times worse than ML; at low dose with the probe unknown it drifted along the scale direction and collapsed. DM oscillated with noise. ML refinement, which accepts only steps that lower the total cost, has no such drift and reaches the same error as with the probe known. The error is inversely proportional to the square root of the total photon count, and how those photons are split among positions matters little.
 
 In practice: start quickly with rPIE or DM as before. When photons are scarce, use that result as the starting point and finish with ML on the amplitude or Poisson cost (ML after DM follows the proposal of Thibault and colleagues). Do not use a cost that fits the intensities directly with this optimization scheme.
-
-## Next
 
 Besides noise, real experiments break two more assumptions: scan positions are not exact, and the light is not fully coherent. Post 7 covers correcting the scan positions along with the specimen, and representing partial coherence as a mixture of several probe modes.
 

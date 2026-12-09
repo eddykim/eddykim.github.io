@@ -124,8 +124,6 @@ The values are specimen errors after 300 iterations, medians over five orders. W
 
 In practice this suggests an order. Start with rPIE and a reduced specimen step for the first few iterations. Watch the data residual alongside to confirm convergence. If a faster or deeper answer is needed, add momentum or DM at that point, with the probe power fixed. Whatever the method, trust a result only after running it with several orders.
 
-## Next
-
 All the data so far have been ideal: no noise, exact scan positions, and fully coherent light. Post 6 breaks the first of these assumptions, noise. It covers a cost function suited to the Poisson noise of photon counting (maximum likelihood), and the noise-model discussion deferred from Post 1 returns there. Correcting the scan positions along with the specimen when they are wrong, and representing partial coherence with several probe modes, follow in Post 7.
 
 ## References

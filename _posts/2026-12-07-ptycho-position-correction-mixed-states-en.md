@@ -123,8 +123,6 @@ Treating incoherent light as a single wave makes the reconstruction fail outrigh
 
 Both problems teach the same lesson. When the data do not fit the model, add the variables that explain the mismatch and solve for them with the data. The generous information from ptychographic overlap is what makes room for that.
 
-## Next
-
 So far the probe has been moved over the specimen. Post 8 turns this around. With the specimen under a lens, several low-resolution images are taken while the illumination angle changes, giving a resolution beyond the numerical aperture of the lens. This is Fourier ptychography. It overlaps angles instead of positions and Fourier space instead of real space, but the mathematics has the same form as before.
 
 ## References
