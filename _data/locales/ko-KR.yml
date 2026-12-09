@@ -1,0 +1,14 @@
+# 테마(jekyll-theme-chirpy 7.6)의 ko-KR 말꼴에 탭 이름만 더한다.
+# Jekyll 은 테마 _data 위에 이 저장소 _data 를 깊게 합치므로(reader.rb read_data),
+# 여기 적은 키만 더해지고 테마의 나머지 말꼴은 그대로 쓴다.
+#
+# 왜: 테마의 _includes/head.html 은 탭 쪽의 <title> 을
+#   site.data.locales[lang].tabs[ page.title | downcase ]
+# 로만 찾고 page.title 로 물러서지 않는다(본문 제목·상단 막대는 물러선다).
+# 그래서 title 을 손으로 적은 탭은 브라우저 탭 제목이 "| 사이트 이름" 으로 빈다.
+# 키는 각 탭 파일의 title 을 소문자로 바꾼 값이어야 한다(2026-12-10).
+tabs:
+  "도구": 도구
+  "글": 글
+  "정보": 정보
+  "개인정보·라이선스": 개인정보·라이선스

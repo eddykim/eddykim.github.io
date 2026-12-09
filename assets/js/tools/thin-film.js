@@ -323,11 +323,15 @@ export function sweep({
   return rows;
 }
 
-/** 표를 CSV 로. 엑셀이 UTF-8 로 열게 BOM 을 붙인다. */
+/**
+ * 표를 CSV 로. 엑셀이 UTF-8 로 열게 BOM 을 붙인다.
+ * 첫 열은 훑은 축의 값이라 뒤의 세 열 가운데 하나와 같은 수다. 이름까지 같으면
+ * 표 도구가 열을 가르지 못하므로(pandas 는 '.1' 을 붙인다) 'sweep_' 을 앞에 단다.
+ */
 export function toCsv(rows, axis) {
   const head = [
-    axis === 'wavelength' ? 'wavelength_nm'
-      : axis === 'aoi' ? 'aoi_deg' : 'thickness_nm',
+    `sweep_${axis === 'wavelength' ? 'wavelength_nm'
+      : axis === 'aoi' ? 'aoi_deg' : 'thickness_nm'}`,
     'wavelength_nm', 'aoi_deg', 'thickness_nm',
     'Rs', 'Rp', 'psi_deg', 'delta_deg', 'tan_psi', 'cos_delta',
     're_rs', 'im_rs', 're_rp', 'im_rp',

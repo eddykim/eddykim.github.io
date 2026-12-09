@@ -1,7 +1,7 @@
 ---
 repo:          eddykim.github.io
 stage:         B — 첫 화면 (도구·글·소개)
-commits:       3c67144^..3c67144   # 단계 C·B가 한 커밋. 신청서 고침은 단계 A 신청서 커밋에 함께 있다
+commits:       3c67144^..3c67144   # 단계 C·B가 한 커밋. 신청서 고침은 단계 A 신청서 커밋에 함께 있다. 2026-12-10 고침 커밋은 맨 아래 보완 기록
 intent:        .claude/plan/ops-improvement.md "단계 B — 첫 화면 (도구 · 글 · 소개)"
 date:          2026-11-08
 written_by:    Opus 5
@@ -34,7 +34,8 @@ written_by:    Opus 5
   - `/posts/`의 묶음 기준을 **카테고리 소분류**로 삼았다. 포스트에 "시리즈" 항목이 따로 없어
     이미 손으로 분류해 둔 소분류를 쓰고, 그 안에서 날짜 오름차순으로 세웠다.
 - 감사 동안 바꾸지 않을 파일: `_layouts/home.html`(11-08에는 landing.html), `index.html`, `assets/css/landing.css`,
-  `_data/landing.yml`, `_tabs/tools.md`, `_tabs/tools-en.md`, `_tabs/posts.md`, `_tabs/posts-en.md`,
+  `_data/landing.yml`, `_data/locales/ko-KR.yml`, `_data/locales/en.yml`(2026-12-10 더함),
+  `_tabs/tools.md`, `_tabs/tools-en.md`, `_tabs/posts.md`, `_tabs/posts-en.md`,
   `_tabs/`의 order만 고친 다섯 쌍, `_config.yml`의 `paginate` 주석.
 
 ## B. 재현 안내
@@ -64,6 +65,12 @@ written_by:    Opus 5
    - `<title>`이 `| `로 시작하지 않는지, `id="topbar-title"` 안의 글자가 사이트 이름인지,
      사이드바의 `<li class="nav-item active">`가 `/`를 가리키는지. 테마는 `page.layout`이
      `home`일 때만 이 셋을 첫 화면답게 채운다(gem의 `head.html`·`topbar.html`·`sidebar.html`)
+   - (2026-12-10 더함) 탭 페이지마다 `<title>`이 `| `로 시작하지 않는지. 볼 파일은
+     `_site/{tools,posts,about,privacy,categories}/index.html`과 `_site/en/` 아래 같은 다섯.
+     테마의 `head.html`은 탭의 `<title>`을 `site.data.locales[lang].tabs[page.title | downcase]`로만
+     찾고 `page.title`로 물러서지 않는다. 손으로 `title:`을 적은 탭은 그 키가 말꼴에 있어야 한다.
+     말꼴을 더한 뒤에도 테마의 나머지 말꼴이 살아 있는지 — 검색 칸의 `placeholder`가
+     한국어판 `검색...`, 영문판 `Search...`인지, 사이드바 메뉴 글자가 배포본과 같은지 — 함께 본다
 
 4. **글 목록 페이지**
    - `_site/posts/index.html`, `_site/en/posts/index.html`이 있는지
@@ -148,9 +155,10 @@ written_by:    Opus 5
 - **소분류를 시리즈로 삼은 것이 늘 맞지는 않는다.** "기하광학" 묶음에는 기하광학 배경이론
   시리즈와 레이트레이싱 시리즈가 섞여 날짜순으로 한 줄에 놓인다. 읽는 순서로는 통하지만
   "시리즈 하나"는 아니다.
-- **(2026-12-09 일부 해소 — 아래 보완 기록.)** 첫 화면은 브라우저에서 보았고, 거기서 결함
-  하나를 찾아 고쳤다. **아직 보지 못한 것**: 넓은 화면(사이드바가 펼쳐지는 너비)의 모양,
-  `/tools/`와 `/posts/` 두 탭의 실제 모양. 아래는 11-08에 쓴 원문이다.
+- **(2026-12-09 일부 해소, 12-10 더 해소 — 아래 보완 기록.)** 첫 화면은 브라우저에서 보았고, 거기서
+  결함 하나를 찾아 고쳤다. 12-10에 넓은 화면(1440px)의 첫 화면과 `/tools/` 탭을 보았고, 거기서
+  탭 제목 결함을 찾아 고쳤다. **아직 보지 못한 것**: `/posts/` 탭을 넓은 화면에서 눈으로 본 것
+  (제목과 머리 글자만 HTML로 보았다). 아래는 11-08에 쓴 원문이다.
 - **자신 없는 곳 — 브라우저에서 보지 못했다.** 단계 C와 같은 이유(Chrome 확장 미연결)다.
   카드 격자가 실제로 어떻게 접히는지, 어두운 모드 대비, 사이드바에 탭이 여덟 개로 늘어난
   모양을 눈으로 확인하지 못했다. B-9가 그 절차다.
@@ -171,6 +179,7 @@ written_by:    Opus 5
 | `_tabs/posts.md`, `_tabs/posts-en.md` (새 파일) | 글 목록 탭 `/posts/`. 소분류 묶음, 날짜 오름차순 |
 | `_tabs/categories.md`, `tags.md`, `archives.md`, `about.md`, `about-en.md`, `privacy.md`, `privacy-en.md` | `order:` 한 줄씩만 3~7로 |
 | `_config.yml` | `paginate: 10`을 주석 처리하고 이유를 적었다. 사용자 승인 2026-11-08 |
+| `_data/locales/ko-KR.yml`, `_data/locales/en.yml` (새 파일, 2026-12-10) | 테마 말꼴에 탭 이름만 더한다. 손으로 `title:`을 적은 탭의 브라우저 탭 제목이 비던 것을 고친다 |
 
 단계 C에서 함께 바뀐 `_config.yml`의 `collections.tools`와 `sitemap.xml`은 `.audit/C-first-tool.md`에 적었다.
 
@@ -194,3 +203,19 @@ written_by:    Opus 5
   - `_config.yml`의 `paginate` 주석을 새 이름에 맞게 고쳤다. B-1·B-3·C·D·E를 위에 적은 대로 고쳤다.
   - 이 커밋 뒤 단계 A(도메인 이전)가 같은 날 이어진다. `_config.yml`의 `url`과 `_tabs/privacy*.md`의
     도메인 글자는 단계 A의 커밋에 있다.
+- **2026-12-10** (감사 대기 중, 감사가 시작되기 전. 사용자 지시 "지금 고쳐줘"). 남아 있던 브라우저
+  확인(넓은 화면, 두 탭)을 배포본 edkim.dev에서 하다가 **탭 페이지의 브라우저 탭 제목이 비어 있는
+  것**을 찾았다. `/tools/`·`/posts/`·`/about/`·`/privacy/`와 영문판 `/en/tools/`·`/en/posts/`·
+  `/en/privacy/`의 `<title>`이 `| Ed Kim — …`으로 시작했다(본문 제목과 `og:title`은 맞았다).
+  - **까닭**: 테마의 `head.html`이 탭의 `<title>`을 말꼴의 `tabs[page.title | downcase]`로만 찾는다.
+    말꼴의 키는 파일 이름(`home`, `categories`, `about` …)이라, `title:`을 손으로 적은 탭은 빈 값을
+    받는다. 본문 제목(`page.html`)과 상단 막대(`topbar.html`)는 `| default: page.title`로 물러서서
+    드러나지 않았다. `/tools/`·`/posts/`는 이 단계가 만든 탭이라 이 단계의 결함이다. `/about/`·
+    `/privacy/`는 그 전부터 그랬다(`title: 정보`는 `0d2df50`부터) — 같은 고침으로 함께 닫혔다.
+    11-08의 점검과 12-09의 브라우저 확인은 첫 화면의 `<title>`만 보았다.
+  - **고친 것**: `_data/locales/ko-KR.yml`·`en.yml`을 새로 두어 탭 이름 키만 더했다. Jekyll은 테마
+    `_data` 위에 저장소 `_data`를 깊게 합치므로(`jekyll-4.4.1/lib/jekyll/reader.rb`의 `read_data`)
+    테마의 나머지 말꼴은 그대로다. `_includes/`는 덮어쓰지 않았다. 탭 파일은 고치지 않았다.
+  - **고침 커밋**은 이 보완 기록이 들어간 커밋 자신이다. 해시는
+    `git log -1 --format=%h -- _data/locales/ko-KR.yml`로 얻는다.
+  - "감사 동안 바꾸지 않을 파일"에 새 두 파일을 더했다. B-3에 탭 제목 점검을, D·E를 위와 같이 고쳤다.

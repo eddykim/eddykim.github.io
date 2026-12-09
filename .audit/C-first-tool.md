@@ -1,7 +1,7 @@
 ---
 repo:          eddykim.github.io
 stage:         C — 첫 계산기 도구 (박막 반사·타원계측 계산기)
-commits:       3c67144^..3c67144   # 단계 C·B가 한 커밋. 신청서 고침은 단계 A 신청서 커밋에 함께 있다
+commits:       3c67144^..3c67144   # 단계 C·B가 한 커밋. 신청서 고침은 단계 A 신청서 커밋에 함께 있다. 2026-12-10 고침 커밋은 맨 아래 보완 기록
 intent:        .claude/plan/ops-improvement.md "단계 C — 첫 계산기 도구"
 date:          2026-11-08
 written_by:    Opus 5
@@ -116,6 +116,12 @@ written_by:    Opus 5
    뒤 `http://127.0.0.1:4000/tools/thin-film-calculator/`를 연다. 볼 것: 그래프가 그려지는지,
    밝은 모드와 어두운 모드에서 선과 눈금이 보이는지, 폰 너비에서 가로 스크롤이 생기지 않는지,
    CSV 단추가 파일을 주는지, 링크 복사가 되는지.
+   - (2026-12-10 더함) CSV는 실제로 내려받지 않고도 볼 수 있다. 개발자 도구 콘솔에서
+     `URL.createObjectURL`을 감싸 넘겨받은 Blob을 모아 둔 뒤 단추를 누르고 `await blob.text()`로
+     읽는다. 링크 복사도 `navigator.clipboard.writeText`를 감싸 넘겨받은 글을 `location.href`와
+     견준다. 볼 것: CSV 머리줄에 같은 이름의 열이 없는지(첫 열은 훑은 축이라 `sweep_`로
+     시작한다), 줄 수가 점 개수 + 1인지, 복사된 주소가 지금 주소와 같은지.
+   - `node test_kernel.mjs`가 세 축(파장·입사각·두께)의 CSV 머리줄도 본다(열 이름 겹침, 줄 수, 열 수).
 
 ## C. 성취 주장
 
@@ -145,6 +151,14 @@ written_by:    Opus 5
   그렸다. 어두운 모드와 밝은 모드 모두 선·눈금·글자가 보인다. 너비 371px에서 가로 넘침이
   **있었다**(문서 너비 499px, 원인은 별행 수식 하나의 너비 481px). `assets/css/tools.css`에
   수식 상자 안에서만 스크롤하는 규칙을 넣은 뒤 같은 너비에서 문서 너비가 356px이 되었다.
+- **2026-12-10 배포본(edkim.dev)에서 단추 둘을 눌러 본 것.** 링크 복사는 지금 주소와 똑같은 글을
+  넘겼다(쿼리 키 일곱 `axis·from·to·pts·wl·aoi·stack`, 단추 글자가 "복사했다"로 바뀐다).
+  CSV는 `thin-film-wavelength.csv`, 형식 `text/csv;charset=utf-8`, 머리줄 + 301줄이었다.
+  **결함 하나**: 머리줄 첫 두 열 이름이 둘 다 `wavelength_nm`이었다(축이 입사각·두께면
+  `aoi_deg`·`thickness_nm`이 겹친다). 첫 열 이름에 `sweep_`을 붙여 고쳤고, `test_kernel.mjs`에
+  세 축의 머리줄 점검을 더했다. 옛 머리줄을 되살리면 그 점검이 여섯 건을 내며 실패하고
+  (종료 코드 1), 고친 코드에서는 통과한다. 고친 뒤 두 시험 모두 종료 코드 0, 위의 오차 값은 그대로다.
+  같은 날 너비 1440px에서 계산기 화면(사이드바·본문·오른쪽 칸 세 단)도 보았다. 가로 넘침은 없었다.
 
 ## D. 제작 과정과 자신 없는 곳
 
@@ -153,9 +167,10 @@ written_by:    Opus 5
   `R`은 같고 `Δ`만 180도 어긋나므로, 반사율만 보면 못 잡는 종류의 실수다.
 - **복소 제곱근의 분지를 numpy에 맞췄다.** 허수부가 정확히 0이고 실수부가 음수일 때
   (전반사가 그 경우다) numpy는 `+i` 쪽을 준다. JS의 `csqrt`에 그 경우를 따로 적었다.
-- **(2026-12-09 일부 해소 — 아래 보완 기록.)** 그래프·MathJax·두 색 모드·폰 너비는 브라우저에서
-  보았다. **아직 보지 못한 것**: CSV 내려받기와 링크 복사 단추를 실제로 누른 결과,
-  `<link rel="stylesheet">`를 `<body>` 안에 둔 것의 깜빡임. 아래는 11-08에 쓴 원문이다.
+- **(2026-12-09 일부 해소, 12-10 더 해소 — 아래 보완 기록.)** 그래프·MathJax·두 색 모드·폰 너비·
+  넓은 화면은 브라우저에서 보았고, CSV와 링크 복사 단추도 12-10에 눌러 보았다.
+  **아직 보지 못한 것**: `<link rel="stylesheet">`를 `<body>` 안에 둔 것의 깜빡임, CSV를 실제
+  파일로 받아 엑셀에서 여는 것(내용은 Blob에서 읽었다). 아래는 11-08에 쓴 원문이다.
 - **자신 없는 곳 — 브라우저에서 눈으로 본 적이 없다.** Chrome 확장이 이 세션에 연결되어 있지
   않아 실제 렌더링을 확인하지 못했다. 최소 DOM 대역으로 논리는 확인했지만, 다음은 확인하지
   못했다: 어두운 모드에서의 대비, 폰 너비 레이아웃, MathJax가 이 페이지에서 실제로 식을
@@ -178,7 +193,7 @@ written_by:    Opus 5
 | `_tools/thin-film-calculator-en.md` (새 파일) | 영문 도구 페이지 |
 | `_code/tools/thin-film-calculator/make_reference.py` (새 파일) | 파이썬 세 구현에서 기준표를 뽑는다 |
 | `_code/tools/thin-film-calculator/reference.json` (새 파일) | 기준표 87점 |
-| `_code/tools/thin-film-calculator/test_kernel.mjs` (새 파일) | JS 두 경로를 기준표와 비교 |
+| `_code/tools/thin-film-calculator/test_kernel.mjs` (새 파일) | JS 두 경로를 기준표와 비교. 2026-12-10부터 CSV 머리줄도 본다 |
 | `_code/tools/thin-film-calculator/test_ui.mjs` (새 파일) | 최소 DOM 대역 위에서 화면을 돌린다 |
 | `_data/tools.yml` (새 파일) | 도구 목록의 단일 출처. 공개 1개 + 준비 중 2개 |
 | `_config.yml` | `collections.tools` 추가. 사용자 승인 2026-11-08 |
@@ -198,3 +213,13 @@ written_by:    Opus 5
     `assets/css/tools.css` 끝에 별행 수식의 가로 넘침을 막는 규칙을 더했다(2026-12-09).
   - 글에도 같은 넘침이 있을 수 있다(테마에 그 처리가 없다). 이 단계에서는 글을 건드리지
     않았고 확인하지도 않았다.
+- **2026-12-10** (감사 대기 중, 감사가 시작되기 전. 사용자 지시 "지금 고쳐줘"). 남아 있던 브라우저
+  확인(CSV·링크 복사 단추, 넓은 화면)을 배포본에서 하다가 CSV 머리줄의 열 이름 겹침을 찾았다.
+  "감사 동안 바꾸지 않을 파일" 가운데 `assets/js/tools/thin-film.js`를 고친 것이다 — 감사가 아직
+  시작되지 않았고, 감사관이 고친 판을 보게 하려고 사용자 확인을 받아 지금 고쳤다.
+  - **바뀐 코드 둘**: `assets/js/tools/thin-film.js`의 `toCsv` 머리줄 첫 열(`sweep_` 접두),
+    `_code/tools/thin-film-calculator/test_kernel.mjs`의 CSV 머리줄 점검. 열의 수와 순서, 값은 그대로다.
+  - **고침 커밋**은 이 보완 기록이 들어간 커밋 자신이다. 해시는
+    `git log -1 --format=%h -- assets/js/tools/thin-film.js`로 얻는다. 감사 범위는
+    `3c67144^..3c67144`에 그 커밋을 더한 것이다(허브 NEXT.md 그 줄의 커밋 범위가 둘을 함께 덮는다).
+  - B-7에 단추 둘을 내려받기 없이 확인하는 법을, C에 12-10에 본 것을, D·E를 위와 같이 고쳤다.

@@ -22,7 +22,7 @@ const KERNEL = resolve(here, '../../../assets/js/tools/thin-film.js');
 const REF = resolve(here, 'reference.json');
 
 const {
-  C, csub, cabs, solvePoint, selfCheck, sellmeier, cauchy, MATERIALS,
+  C, csub, cabs, solvePoint, selfCheck, sellmeier, cauchy, MATERIALS, sweep, toCsv,
 } = await import(pathToFileURL(KERNEL).href);
 
 const ref = JSON.parse(readFileSync(REF, 'utf8'));
@@ -79,6 +79,26 @@ const coeffSame = fs.B.every((b, i) => b === mine.B[i]) && fs.C.every((c, i) => 
 if (!coeffSame) failures.push('용융실리카 Sellmeier 계수가 파이썬 기준과 다르다');
 const cex = ref.dispersion.cauchy_example;
 const cauchyAt633 = cauchy(633, cex.A, cex.B, cex.C);
+
+// CSV 머리줄: 세 축 모두에서 열 이름이 겹치지 않고, 줄 수가 점 개수 + 1 인지 본다.
+// (2026-12-10 첫 열과 둘째 열이 둘 다 wavelength_nm 이던 것을 실물에서 찾았다)
+for (const axis of ['wavelength', 'aoi', 'thickness']) {
+  const rows = sweep({
+    axis, from: axis === 'wavelength' ? 400 : axis === 'aoi' ? 0 : 0,
+    to: axis === 'wavelength' ? 800 : axis === 'aoi' ? 80 : 500, points: 5,
+    materials: [
+      { kind: 'const', n: 1 }, { kind: 'const', n: 1.46 }, { kind: 'const', n: 3.88, k: 0.02 },
+    ],
+    thickness: [300], wlNm: 633, aoiDeg: 70,
+  });
+  const lines = toCsv(rows, axis).replace(/^﻿/, '').trimEnd().split('\n');
+  const head = lines[0].split(',');
+  const dup = head.filter((h, i) => head.indexOf(h) !== i);
+  if (dup.length) failures.push(`CSV(${axis}) 열 이름이 겹친다: ${dup.join(', ')}`);
+  if (!head[0].startsWith('sweep_')) failures.push(`CSV(${axis}) 첫 열 이름이 sweep_ 로 시작하지 않는다: ${head[0]}`);
+  if (lines.length !== 6) failures.push(`CSV(${axis}) 줄 수가 ${lines.length}다(머리줄 + 5)`);
+  if (lines.slice(1).some((l) => l.split(',').length !== head.length)) failures.push(`CSV(${axis}) 열 수가 머리줄과 다른 줄이 있다`);
+}
 
 console.log(`기준점 ${nPoints}개 × 두 경로(로아드·TMM)`);
 console.log(`  복소 반사계수 최대 오차 : ${worstR.toExponential(3)}   (한계 ${TOL_R.toExponential(0)})`);

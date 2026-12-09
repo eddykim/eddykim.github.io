@@ -1,0 +1,6 @@
+# 테마(jekyll-theme-chirpy 7.6)의 en 말꼴에 탭 이름만 더한다. 까닭은 ko-KR.yml 머리 주석.
+# 키는 각 영문 탭 파일의 title 을 소문자로 바꾼 값이다(2026-12-10).
+tabs:
+  tools: Tools
+  posts: Posts
+  "privacy & licence": Privacy & Licence
