@@ -234,3 +234,54 @@ Chrome 확장이 없어 렌더링을 확인하지 못했다. `bash tools/run.sh`
 ```
 dig +short A edkim.dev @1.1.1.1; dig +short AAAA edkim.dev @1.1.1.1; dig +short CNAME www.edkim.dev @1.1.1.1
 ```
+
+## 단계 A 진행 (2026-12-09) — 이전했다
+
+윈도우 데스크톱에서 했다. 사용자가 Chrome을 연결해 주었고, 그 자리에서 DNS 입력과 GitHub Pages
+설정을 세션이 하도록 맡겼다(질문 창의 답 둘, 2026-12-09).
+
+| 차례 | 한 일 | 확인 |
+|---|---|---|
+| 0 | Cloudflare 화면을 열어 보니 레코드가 **0 / 200**이었다. 11-10에 넣던 것이 저장되지 않았다 | 화면의 "DNS 레코드를 찾을 수 없습니다" |
+| A3 | Cloudflare DNS에 아홉 줄을 넣었다. 전부 DNS only | 1.1.1.1·8.8.8.8에서 A 넷·AAAA 넷, 권위 서버에서 `www` → `eddykim.github.io` |
+| A5 | GitHub Pages의 Custom domain에 `edkim.dev`를 적었다 | `gh api repos/eddykim/eddykim.github.io/pages`의 `cname` |
+| A5 | 인증서가 몇 분 안에 나왔다(`edkim.dev`·`www.edkim.dev`, 만료 2027-03-09). Enforce HTTPS를 켰다 | 같은 API의 `https_certificate.state: approved`, `https_enforced: true` |
+| A6 | `_config.yml`의 `url`, 개인정보 페이지 둘, README, `ads.txt.example`의 주소를 바꿨다 | 빌드 결과에 `https://eddykim.github.io`가 0건 |
+| A8 | 옛 주소 14개가 같은 경로의 새 주소로 301 넘어간다 | `curl -sI`로 하나씩 |
+
+**계획과 달라진 것 둘.**
+
+- **`CNAME` 파일을 만들지 않았다.** 배포가 GitHub Actions(`actions/deploy-pages`) 방식이라 저장소의
+  `CNAME` 파일은 쓰이지 않는다. 주소를 정하는 것은 Settings → Pages의 Custom domain 하나다.
+  "DNS가 먼저, 그다음 Pages 설정"이라는 순서는 그대로 지켰다.
+- **Pages 설정을 브라우저가 아니라 `gh` 명령으로 넣었다.** 연결된 Chrome이 GitHub에 로그인되어
+  있지 않아 설정 화면이 열리지 않았다. 이 PC의 `gh`는 `eddykim` 계정으로 로그인되어 있었다.
+  `gh api -X PUT repos/eddykim/eddykim.github.io/pages -f cname=edkim.dev`, 인증서 뒤
+  `-F https_enforced=true`.
+
+**같은 날 브라우저에서 처음 본 화면에서 고친 것 둘**(단계 C·B의 것. 각 신청서의 보완 기록):
+첫 화면 레이아웃 이름을 `landing` → `home`으로(탭 제목·맨 위 제목·사이드바 강조가 어긋났다),
+도구 페이지의 별행 수식이 폰 너비에서 옆으로 넘치던 것.
+
+**커밋**: `3c67144`(단계 C·B), `6036ed2`(단계 A), 그리고 신청서 `.audit/A-domain.md`를 넣은 커밋.
+
+### 사람이 할 일이 남았다 (A4·A7)
+
+- Search Console에 `edkim.dev`를 **도메인 속성**으로 추가(Cloudflare에 TXT 한 줄) → 사이트맵
+  `https://edkim.dev/sitemap.xml` 제출. 옛 속성에서 주소 변경 도구는 되는 데까지만.
+- GA4 데이터 스트림의 웹사이트 URL을 `https://edkim.dev`로.
+- GoatCounter 설정의 사이트 주소(있다면).
+- giscus 앱 설정에서 허용 출처를 제한해 두었다면 `https://edkim.dev`를 더한다. 댓글은 `pathname`으로
+  묶여 있어 글과의 짝은 그대로다.
+
+### 알아 둘 것
+
+- **옛 주소의 첫 화면만 10분 남짓 늦게 넘어갔다.** CDN이 옛 응답을 쥐고 있었다. 나머지는 바로 넘어갔다.
+- **`www.edkim.dev`는 1.1.1.1에서 30분쯤 "없음"으로 나왔다.** 레코드를 넣기 전에 물어본 답이
+  캐시에 남았을 뿐이다(SOA의 음성 캐시 1800초). 권위 서버와 8.8.8.8은 바로 맞게 답했다.
+- **글에도 수식 가로 넘침이 있을 수 있다.** 테마에 별행 수식의 넘침 처리가 없다. 도구 페이지만
+  고쳤고 글은 확인하지 않았다(글은 재정비 세션의 범위다 — `.claude/plan/post-revision.md`).
+- **기존 방문자의 PWA 캐시.** 옛 주소에서 서비스 워커가 깔린 브라우저는 옛 화면을 한동안 볼 수 있다.
+- **`.claude/skills/`의 옛 주소 둘은 그대로 두었다**: `add-web-figures/scripts/webimg.py`의 User-Agent,
+  `fact-check-post/SKILL.md`의 장부 URL 예시(이 파일은 다른 세션의 미커밋 작업이 있어 손대지 않았다).
+  옛 주소가 301로 넘어가므로 동작에는 지장이 없다.
