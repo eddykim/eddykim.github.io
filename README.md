@@ -1,6 +1,6 @@
 # Ed Kim — 광학 계측 연구노트
 
-[eddykim.github.io](https://eddykim.github.io/)에서 운영하는 개인 기술 블로그입니다.
+[edkim.dev](https://edkim.dev/)에서 운영하는 개인 기술 블로그입니다.
 광학·물리학, 최적화 및 프로그래밍, 이미지 프로세싱, 머신러닝과 관련한 글을 다룹니다.
 
 [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) Jekyll 테마로 만들었습니다.

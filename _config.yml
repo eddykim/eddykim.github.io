@@ -23,7 +23,10 @@ description: >- # used by seo meta and the atom feed
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
-url: "https://eddykim.github.io"
+# 2026-12-09 개인 도메인으로 옮겼다. 옛 주소 https://eddykim.github.io 는 GitHub Pages 가
+# 같은 경로의 새 주소로 301 넘긴다(Settings > Pages 의 Custom domain 이 그 일을 한다.
+# 배포가 Actions 방식이라 저장소에 CNAME 파일은 두지 않는다).
+url: "https://edkim.dev"
 
 github:
   username: eddykim # change to your GitHub username

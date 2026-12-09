@@ -8,7 +8,7 @@ icon: fas fa-shield-halved
 order: 7
 ---
 
-This page describes how this site (`https://eddykim.github.io`) handles visitor information, and the terms under which the writing and code published here may be used.
+This page describes how this site (`https://edkim.dev`) handles visitor information, and the terms under which the writing and code published here may be used.
 
 This is a personal technical notebook. There is no sign-up or login, and no form collects names, contact details, or similar personal information. Everything listed below is handled automatically by external services.
 
