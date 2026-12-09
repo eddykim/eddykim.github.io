@@ -57,7 +57,7 @@ _Fig 2. Kernel shapes (left) and frequency responses (right) of a width-9 box an
 
 The box response does not settle to zero past its first null but repeats in sidelobes. A width-9 box peaks at $0.227$ in its largest sidelobe and still passes $0.111$ at Nyquist. A $\sigma=2$ Gaussian passes $1.5\times10^{-5}$ there, which is zero for practical purposes.
 
-Section 6 of Post 1 is where this difference bites. Low-pass filtering before sampling is meant to prevent aliasing. A box, however, passes up to 23% in its sidelobes beyond the first null, and all of that folds straight back down. The alternating sign of the sidelobes is a second problem: some frequency components pass with inverted phase, so a bright stripe in the original can appear as a dark one.
+Section 6 of Post 1 is where this difference bites. Low-pass filtering before sampling is meant to prevent aliasing. A box, however, passes up to 23 % in its sidelobes beyond the first null, and all of that folds straight back down. The alternating sign of the sidelobes is a second problem: some frequency components pass with inverted phase, so a bright stripe in the original can appear as a dark one.
 
 The Gaussian became standard for reasons beyond the absence of sidelobes. A two-dimensional Gaussian separates into two one-dimensional passes, which is cheap, and repeated Gaussian filtering yields another Gaussian whose width is simply $\sqrt{\sigma_1^2+\sigma_2^2}$.
 
@@ -76,7 +76,7 @@ The figures are multiplications per pixel. Reducing $k \times k$ to $2k$ is ofte
 
 Finding an edge means finding where brightness changes abruptly, which means differentiating. How does this operation, the opposite of smoothing, respond to noise?
 
-A derivative kernel has $\sum w = 0$, because it must return zero over flat regions. Its $\sum w^2$, however, is not zero, so it erases signal while keeping noise. For the central difference $[-0.5, 0, 0.5]$, $\sqrt{\sum w^2} = 0.707$. It removes only 30% of the noise while eliminating the flat component entirely.
+A derivative kernel has $\sum w = 0$, because it must return zero over flat regions. Its $\sum w^2$, however, is not zero, so it erases signal while keeping noise. For the central difference $[-0.5, 0, 0.5]$, $\sqrt{\sum w^2} = 0.707$. It removes only 30 % of the noise while eliminating the flat component entirely.
 
 <img src="/assets/img/posts/imgproc-convolution-kernels/en/fig3-derivative-kernels.png" alt="Frequency responses of derivative kernels compared with the ideal derivative" width="700">
 _Fig 3. Frequency responses of the central difference, of a kernel combining [1,2,1] along the same axis (the diagonal section of the Sobel response), and of a σ=2 DoG, compared with the ideal derivative (dotted). The central difference follows the ideal derivative at low frequencies; the DoG peaks at f=0.15 and pushes everything above it nearly to zero._
@@ -118,7 +118,7 @@ def estimate_edge(profile, smooth_sigma):
 <img src="/assets/img/posts/imgproc-convolution-kernels/en/fig4-edge-tradeoff.png" alt="Edge position scatter traded against edge width as smoothing increases" width="700">
 _Fig 4. Position scatter (red, left axis) and edge width (blue, right axis) of a synthetic edge with 1.2-pixel blur, from 400 noise draws at each smoothing width σ. The scatter bottoms out at 0.036–0.038 pixels over the shaded range σ=2–4, while the edge width keeps growing from 3.2 to 25.8 pixels._
 
-Without smoothing the position scatter is $0.094$ pixels. It improves 2.6-fold to $0.037$ pixels at $\sigma=2$, stays nearly flat up to $\sigma=4$, then degrades again, reaching $0.051$ pixels at $\sigma=10$. The edge width is the length of the interval over which brightness rises from 10% to 90%; over the same range it grows monotonically from $3.2$ to $25.8$ pixels.
+Without smoothing the position scatter is $0.094$ pixels. It improves 2.6-fold to $0.037$ pixels at $\sigma=2$, stays nearly flat up to $\sigma=4$, then degrades again, reaching $0.051$ pixels at $\sigma=10$. The edge width is the length of the interval over which brightness rises from 10 % to 90 %; over the same range it grows monotonically from $3.2$ to $25.8$ pixels.
 
 That the scatter worsens again is the key result. Early on, the gain from noise reduction dominates. Past a certain width the gradient peak becomes too flat for its vertex to be located reliably. A flat peak means the denominator $a-2b+c$ of the parabolic interpolation approaches zero, so small noise is amplified into large position error.
 
@@ -150,10 +150,10 @@ The discussion so far assumed noise of comparable size on every pixel. Dead pixe
 <img src="/assets/img/posts/imgproc-convolution-kernels/ext-cosmic-ray-dark-frame.jpg" alt="Cosmic ray traces on a CCD dark frame taken with the lens covered" width="700">
 _Fig 6. Part of a CCD dark frame taken with the lens covered. Cosmic ray hits appear as dots one or two pixels across, short curved worms a few pixels long, and one long straight track crossing the sensor at an angle. (Source: RadiceEdoardoLuca, [The Sound of Silence](https://commons.wikimedia.org/wiki/File:The_Sound_of_Silence.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0), cropped and brightness adjusted)_
 
-The experiment takes the simplest case and plants only single-pixel spikes. Extreme values were planted on 1.01% of the pixels (259) and both filters were compared against the clean original.
+The experiment takes the simplest case and plants only single-pixel spikes. Extreme values were planted on 1.01 % of the pixels (259) and both filters were compared against the clean original.
 
 <img src="/assets/img/posts/imgproc-convolution-kernels/en/fig6-median-vs-gaussian.png" alt="Gaussian and median filters applied to an image with spike pixels" width="750">
-_Fig 7. A test image with 0 or 255 planted on 1.01% of its pixels (left), filtered with a σ=1.5 Gaussian (centre) and a 3×3 median (right). The Gaussian smears each dot into a grey blob; the median removes the dots._
+_Fig 7. A test image with 0 or 255 planted on 1.01 % of its pixels (left), filtered with a σ=1.5 Gaussian (centre) and a 3×3 median (right). The Gaussian smears each dot into a grey blob; the median removes the dots._
 
 The numbers are unambiguous. The spiked image has an RMS error of $14.5$ DN against the original. A Gaussian raises it to $15.3$ DN, so **it makes things worse**. A median filter brings it down to $9.2$ DN. Most of both figures, however, comes from blurring image detail rather than from the spikes. Applied to the spike-free original, the same filters already give $14.9$ DN for the Gaussian and $9.2$ DN for the median. Isolating the spike contribution, the Gaussian reduces it to $2.8$ DN and the median to $1.8$ DN. Total RMS alone cannot separate the two filters fairly; the spike share does.
 
@@ -161,7 +161,7 @@ The Gaussian cannot remove a spike cleanly because of linearity itself. A linear
 
 A median filter sorts and takes the middle value. Being non-linear, it discards outliers outright. The cost is real, though. It is not a convolution, so frequency response says nothing about it, and it erases lines narrower than half its window and rounds off sharp corners. Where fine structure is itself the measurand, a median filter cannot be applied casually.
 
-## Summary and what comes next
+## Summary
 
 Choosing a kernel fixes its noise reduction through $\sum w^2$ and its signal preservation through the frequency response. Those two numbers are the whole of smoothing kernel selection. A derivative kernel has $\sum w = 0$ with a response that grows with frequency, so it must be fused with smoothing, which is what the DoG does; the Sobel family applies its smoothing orthogonally to cut noise. Smoothing width has an optimal range, here around two to three times the PSF width. Borders and spikes are the two places where the assumptions behind linear convolution break, answered respectively by shrinking the region of interest and by switching to a non-linear filter.
 

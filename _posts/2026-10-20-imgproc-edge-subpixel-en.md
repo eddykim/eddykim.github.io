@@ -35,7 +35,7 @@ Then each pixel integrates the light over its own area. Section 6 of [Post 1](/e
 <img src="/assets/img/posts/imgproc-edge-subpixel/en/fig1-edge-formation.png" alt="An ideal step, the curve after the PSF, and the values sampled by pixels" width="700">
 _Fig 2. An edge rising from 100 to 1300 with blur width w=1.0 pixel and true position 11.37. The ideal step (dotted) becomes an erf curve (solid) after the PSF, and the pixels record that curve averaged over each pixel (dots). The edge is blurred once by the optics and again by pixel integration._
 
-Blur width is not directly observable. In practice the blur is measured as the 10-90% edge width, the distance over which the intensity rises from 10% to 90%. For the Gaussian blur alone this distance is $2.563\,w$. Measured on pixel samples, which adds the pixel aperture, it is slightly wider: 2.18 pixels at $w = 0.8$ and 2.67 pixels at $w = 1.0$. Every bias below is governed by the ratio of this edge width to the pixel spacing. Once noise enters, its level matters too (sections 5 and 6), but the systematic error of subpixel estimation is set by this ratio rather than by noise.
+Blur width is not directly observable. In practice the blur is measured as the 10-90 % edge width, the distance over which the intensity rises from 10 % to 90 %. For the Gaussian blur alone this distance is $2.563\,w$. Measured on pixel samples, which adds the pixel aperture, it is slightly wider: 2.18 pixels at $w = 0.8$ and 2.67 pixels at $w = 1.0$. Every bias below is governed by the ratio of this edge width to the pixel spacing. Once noise enters, its level matters too (sections 5 and 6), but the systematic error of subpixel estimation is set by this ratio rather than by noise.
 
 ## 2. Why is there more than one way to read a position?
 
@@ -87,7 +87,7 @@ The area curve lies almost flat at zero for $w = 0.4$ and $0.6$, since it assume
 How does the bias depend on blur width, then? A sharper edge feels like it should be easier to locate. The answer depends on the method.
 
 <img src="/assets/img/posts/imgproc-edge-subpixel/en/fig4-bias-vs-blur.png" alt="Maximum absolute bias of the three methods against PSF blur width" width="700">
-_Fig 5. Maximum absolute bias of the three methods against blur width w (no noise, maximum over 120 phase steps). The top axis converts w to the 10-90% edge width as 2.563w, and values below 10⁻⁶ are drawn at that floor. The parabola forms a peak, the moment method a U and the area method a rise with blur, so the blur width with the smallest bias differs from method to method._
+_Fig 5. Maximum absolute bias of the three methods against blur width w (no noise, maximum over 120 phase steps). The top axis converts w to the 10-90 % edge width as 2.563w, and values below 10⁻⁶ are drawn at that floor. The parabola forms a peak, the moment method a U and the area method a rise with blur, so the blur width with the smallest bias differs from method to method._
 
 Parabolic interpolation is worst at $w = 0.6$ and improves in both directions. With a very sharp edge, pixel integration and the central difference make the three gradient samples shift linearly with the true position, so the vertex nearly coincides with it (zero bias as $w \to 0$). With enough blur the peak genuinely approaches a parabola and the assumption holds. The worst case lies between.
 
@@ -95,7 +95,7 @@ The moment method traces the opposite shape, a U with its minimum of $0.0016$ pi
 
 The area method stays below $10^{-3}$ pixels for $w \le 0.6$, but its bias grows with blur and reaches $0.011$ pixels at $w = 2.0$. This is not the symmetry assumption failing. It comes from cropping the window to the transition: with the window uncropped, the bias at the same $w = 2.0$ stays at $0.00002$ pixels. As blur grows, the tails of the transition lengthen. If the ends of the cropped window have not reached the plateaus, the $A$ and $B$ taken there are off by that much.
 
-A practical rule follows for the moment method: do not capture the sharpest edge possible. Matching the optics and the pixel spacing so that the 10-90% edge width lands at 2 to 3 pixels serves better. Section 6 of Post 1 argued for enough blur to keep content above Nyquist from folding down. The bias of the moment method points to the same answer. Parabolic interpolation, however, is worst near $w = 0.6$ and still leaves $0.025$ to $0.038$ pixels at a 2-to-3-pixel edge width, more than on sharper edges ($0.009$ pixels at $w = 0.2$). The blur width has to be chosen together with the method.
+A practical rule follows for the moment method: do not capture the sharpest edge possible. Matching the optics and the pixel spacing so that the 10-90 % edge width lands at 2 to 3 pixels serves better. Section 6 of Post 1 argued for enough blur to keep content above Nyquist from folding down. The bias of the moment method points to the same answer. Parabolic interpolation, however, is worst near $w = 0.6$ and still leaves $0.025$ to $0.038$ pixels at a 2-to-3-pixel edge width, more than on sharper edges ($0.009$ pixels at $w = 0.2$). The blur width has to be chosen together with the method.
 
 ## 5. Is an unbiased method enough?
 
@@ -121,7 +121,7 @@ The short answer is that the optics come before the method. If the edge width ca
 <img src="/assets/img/posts/imgproc-edge-subpixel/en/fig6-total-error.png" alt="Total error of the three methods against blur width and noise" width="750">
 _Fig 7. Total error of the three methods, as root-mean-square error (RMSE), against blur width w and noise (1, 3, 10 and 30 DN). The bias is the RMS over 120 phase steps and the scatter comes from 300 trials. Blur width and noise change the winner._
 
-For $w \ge 0.8$, a 10-90% edge width beyond 2 pixels, the moment method wins at every noise level. Its bias is already down at the $0.002$ pixel level, leaving only scatter, and its scatter is the smallest of the three.
+For $w \ge 0.8$, a 10-90 % edge width beyond 2 pixels, the moment method wins at every noise level. Its bias is already down at the $0.002$ pixel level, leaving only scatter, and its scatter is the smallest of the three.
 
 Sharper edges reverse the order. At $w = 0.3$ to $0.5$ with low noise the area method wins, because this is the range where the moment method's step assumption breaks and its bias climbs to $0.06$ pixels, favouring the unbiased option. At the same $w = 0.3$ with noise around 10 DN the parabola wins instead. The area method's scatter grows faster than the noise (section 5), while the parabola keeps a small $0.02$ pixel bias on sharp edges and uses few samples.
 
@@ -144,9 +144,9 @@ At the border of an image the window cannot be formed at all. Section 6 of Post 
 
 Two practical failure checks exist. One is to shift the window by a pixel or two and watch whether the estimate moves; a healthy estimate is insensitive to window placement. The other is to run all three methods and compare. Three methods resting on different assumptions agreeing on a value is grounds for trusting it, and a wide disagreement signals that one of the premises has broken.
 
-## Summary and what comes next
+## Summary
 
-Reading a position finer than a pixel means assuming something about the profile. When that assumption breaks differently at different grid phases, a systematic bias with a period of one pixel appears. Parabolic interpolation is worst near $w = 0.6$, at $0.042$ pixels. The moment method carries a bias of opposite phase that all but vanishes at $w = 0.8$. The area method, assuming only symmetry, is essentially unbiased with an uncropped window. Its scatter then grows nearly in proportion to the window length, and cropping the window trades that scatter for bias. The ranking of the three shifts with blur and noise. Matching the optics to a 10-90% edge width of 2 to 3 pixels makes the choice between the moment and area methods matter less, while the grid bias of parabolic interpolation remains.
+Reading a position finer than a pixel means assuming something about the profile. When that assumption breaks differently at different grid phases, a systematic bias with a period of one pixel appears. Parabolic interpolation is worst near $w = 0.6$, at $0.042$ pixels. The moment method carries a bias of opposite phase that all but vanishes at $w = 0.8$. The area method, assuming only symmetry, is essentially unbiased with an uncropped window. Its scatter then grows nearly in proportion to the window length, and cropping the window trades that scatter for bias. The ranking of the three shifts with blur and noise. Matching the optics to a 10-90 % edge width of 2 to 3 pixels makes the choice between the moment and area methods matter less, while the grid bias of parabolic interpolation remains.
 
 The next post turns to geometric fitting. Having obtained the position of one edge point to subpixel precision, the problem becomes extracting a single parameter, such as a line or a circle, from hundreds of such points. What gets minimized changes the answer, and on short arcs the commonly used algebraic methods carry a pronounced bias. The trade between bias and scatter seen here returns there.
 

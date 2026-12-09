@@ -7,7 +7,7 @@ page_id: imgproc-geometric-fitting
 date: 2026-10-28 20:00:00 +0900
 categories: [Computation, Image Processing]
 tags: [image-processing, circle-fitting, ellipse-fitting, ransac, algebraic-distance, metrology]
-description: "Minimizing the algebraic distance to extract one radius from hundreds of edge points underestimates it by 47% on a 30-degree arc. This traces where that bias comes from."
+description: "Minimizing the algebraic distance to extract one radius from hundreds of edge points underestimates it by 47 % on a 30-degree arc. This traces where that bias comes from."
 math: true
 ---
 
@@ -40,7 +40,7 @@ $$ d^{alg} = d^2 - R^2 = (d-R)(d+R) \approx 2R \cdot d^{geo} $$
 so the same geometric error counts for more when $R$ is large. That $R$ is a free parameter is what makes this a problem. Shrinking the radius shrinks every term at once, and the minimization drags the radius down with it. In other words, the algebraic distance is a balance that penalizes large circles.
 
 <img src="/assets/img/posts/imgproc-geometric-fitting/en/fig1-algebraic-vs-geometric.png" alt="Algebraic and geometric objectives compared on the same point set" width="750">
-_Fig 1. Circle fits to 60 edge points on a 60° arc (radial noise 0.8, 2% of the radius). Left: the circles from the Kåsa method (red) and the geometric fit (blue), overlaid on the true circle (dotted). Right: the two objectives with the radius held fixed and only the centre optimized, each scaled so that its minimum is 1. The minimum of the algebraic objective lies below the true radius of 40._
+_Fig 1. Circle fits to 60 edge points on a 60° arc (radial noise 0.8, 2 % of the radius). Left: the circles from the Kåsa method (red) and the geometric fit (blue), overlaid on the true circle (dotted). Right: the two objectives with the radius held fixed and only the centre optimized, each scaled so that its minimum is 1. The minimum of the algebraic objective lies below the true radius of 40._
 
 The right panel shows this directly. Sixty points on a 60-degree arc were given radial noise of 0.8, and both objectives were plotted with the radius held fixed while the centre was optimized. The algebraic objective bottoms out near $R \approx 36$, the geometric one near $R \approx 44$. The true value is 40. The left panel draws the resulting circles. The Kåsa circle (red, $R=36.4$) passes through the points, yet the whole circle has shrunk inward.
 
@@ -59,10 +59,10 @@ $$ s = R\left(1-\cos\frac{\theta}{2}\right) \approx \frac{R\theta^2}{8} $$
 
 with $\theta$ in radians. The information about the radius sits essentially in this sagitta. For the same string length, a small sagitta means a large circle and a large one a small circle. The sagitta, however, falls with the square of the arc angle. On a circle of radius 40 it is 1.36 for a 30-degree arc, 0.61 for 20 degrees and 0.34 for 15 degrees. In other words, as the arc shortens, the signal that carries the radius sinks to the size of the noise.
 
-How short, then, is short enough to matter? With a true radius of 40, 120 points and radial noise of 0.4 (1% of the radius), the arc span was reduced from 360 to 10 degrees, and the radius bias and scatter were measured over 400 repetitions at each angle.
+How short, then, is short enough to matter? With a true radius of 40, 120 points and radial noise of 0.4 (1 % of the radius), the arc span was reduced from 360 to 10 degrees, and the radius bias and scatter were measured over 400 repetitions at each angle.
 
 <img src="/assets/img/posts/imgproc-geometric-fitting/en/fig2-arc-span-bias.png" alt="Radius bias and scatter of four methods against arc span" width="750">
-_Fig 3. Radius bias (left) and scatter (right) of four methods, fitted 400 times at each arc span with a true radius of 40, 120 points and noise of 0.4 (1% of the radius). The left vertical axis is linear only between −1 and 1 and logarithmic outside. Pratt (orange) almost coincides with Taubin (green). On short arcs only the Kåsa method systematically underestimates the radius, while its scatter is, conversely, the smallest._
+_Fig 3. Radius bias (left) and scatter (right) of four methods, fitted 400 times at each arc span with a true radius of 40, 120 points and noise of 0.4 (1 % of the radius). The left vertical axis is linear only between −1 and 1 and logarithmic outside. Pratt (orange) almost coincides with Taubin (green). On short arcs only the Kåsa method systematically underestimates the radius, while its scatter is, conversely, the smallest._
 
 Over a full circle the four methods are indistinguishable, all biased by less than 0.01. They begin to separate near 120 degrees, and past that only the Kåsa method falls away.
 
@@ -74,7 +74,7 @@ Over a full circle the four methods are indistinguishable, all biased by less th
 | 30° | $-18.87$ | $+0.633$ | $+0.642$ |
 | 20° | $-32.23$ | $+2.85$ | $+2.91$ |
 
-On a 30-degree arc the Kåsa method reports 21.1 for a radius of 40. **That is 47% low, and more points do not remove it.** More points shrink the scatter but do not pull the mean back to the truth. That is what a systematic bias means. The bias does, however, grow with the square of the noise: at the same 30 degrees, halving the noise brings it to $-7.3$, and cutting it tenfold to $-0.3$.
+On a 30-degree arc the Kåsa method reports 21.1 for a radius of 40. **That is 47 % low, and more points do not remove it.** More points shrink the scatter but do not pull the mean back to the truth. That is what a systematic bias means. The bias does, however, grow with the square of the noise: at the same 30 degrees, halving the noise brings it to $-7.3$, and cutting it tenfold to $-0.3$.
 
 Pratt and Taubin use the same algebraic distance yet are essentially unbiased. Both changed the constraint. Seeing the difference requires writing the circle equation with one more coefficient.
 
@@ -91,17 +91,17 @@ The right panel shows scatter, and the order reverses there. At 30 degrees Kåsa
 Since bias and scatter move oppositely, they have to be combined. As in Post 4, the total error is taken as $\sqrt{\text{bias}^2 + \text{scatter}^2}$, which equals the root-mean-square error (RMSE) about the true value.
 
 <img src="/assets/img/posts/imgproc-geometric-fitting/en/fig3-total-error.png" alt="Total radius error of four methods against arc span" width="700">
-_Fig 4. Total radius error of the four methods under the conditions of Fig 3. Down to 20 degrees Taubin, Pratt and the geometric fit have a smaller total error than the Kåsa method; from 15 degrees the order flips. The shaded band is where no method is usable when the noise is 1% of the radius._
+_Fig 4. Total radius error of the four methods under the conditions of Fig 3. Down to 20 degrees Taubin, Pratt and the geometric fit have a smaller total error than the Kåsa method; from 15 degrees the order flips. The shaded band is where no method is usable when the noise is 1 % of the radius._
 
-Down to 20 degrees Taubin and the geometric fit win: at 30 degrees their total error is 3.85 against 18.9 for Kåsa. Even so, at 20 degrees the Taubin total error is 11.6, about 29% of the radius, so winning does not make the result usable. From 15 degrees down the order flips, with Kåsa at 36.2 while Taubin reaches 90.9 and the geometric fit 104.
+Down to 20 degrees Taubin and the geometric fit win: at 30 degrees their total error is 3.85 against 18.9 for Kåsa. Even so, at 20 degrees the Taubin total error is 11.6, about 29 % of the radius, so winning does not make the result usable. From 15 degrees down the order flips, with Kåsa at 36.2 while Taubin reaches 90.9 and the geometric fit 104.
 
 These values below 15 degrees are not numbers to take at face value. Changing the random seed five ways at 15 degrees leaves Kåsa at 36.1 to 36.2, while Taubin ranges from 50 to 135 and the geometric fit from 53 to 162. Chernov (2011) proved that under the usual noise assumptions the estimates of a circle's centre and radius have no finite mean or variance. The property stays hidden on long arcs; on short arcs it shows up as an average that does not settle even over 400 repetitions.
 
 This reversal must not be read as "Kåsa is better on short arcs." On a 10-degree arc the geometric fit scatters by 2760. Measuring a radius of 40 with an error of 2760 is not a measurement. Kåsa's error looks smaller only because this method always collapses toward a smaller radius, so its error cannot exceed $R$ itself. Both have failed; they merely fail differently.
 
-The rule that follows concerns the design of the measurement rather than the choice of method. With noise at 1% of the radius and 120 points, the uncertainty of the radius estimate must be computed explicitly below 90 degrees, and below 20 degrees the radius should not be measured at all. The thresholds move with the noise. At 0.1% of the radius, even a 15-degree arc gives the radius to within 4%.
+The rule that follows concerns the design of the measurement rather than the choice of method. With noise at 1 % of the radius and 120 points, the uncertainty of the radius estimate must be computed explicitly below 90 degrees, and below 20 degrees the radius should not be measured at all. The thresholds move with the noise. At 0.1 % of the radius, even a 15-degree arc gives the radius to within 4 %.
 
-The sagitta of section 2 ties the two thresholds together. When the ratio $s/\sigma$ of sagitta to noise is the same, the errors are similar even for different arc angles and noise levels. With 120 points, at 30 degrees with 1% noise ($s/\sigma = 3.4$) and at 10 degrees with 0.1% noise ($s/\sigma = 3.8$), the Taubin total error is 9.6% and 8.4% of the radius, and the Kåsa bias is $-18.9$ and $-17.1$. With 120 points and $s/\sigma$ above 3, the relative radius error of Taubin can be estimated roughly as $0.32\,\sigma/s$. Below about 1.5 this estimate breaks down and the fit diverges. In other words, before looking at the arc angle, work out how many times the noise the sagitta is.
+The sagitta of section 2 ties the two thresholds together. When the ratio $s/\sigma$ of sagitta to noise is the same, the errors are similar even for different arc angles and noise levels. With 120 points, at 30 degrees with 1 % noise ($s/\sigma = 3.4$) and at 10 degrees with 0.1 % noise ($s/\sigma = 3.8$), the Taubin total error is 9.6 % and 8.4 % of the radius, and the Kåsa bias is $-18.9$ and $-17.1$. With 120 points and $s/\sigma$ above 3, the relative radius error of Taubin can be estimated roughly as $0.32\,\sigma/s$. Below about 1.5 this estimate breaks down and the fit diverges. In other words, before looking at the arc angle, work out how many times the noise the sagitta is.
 
 Needing only the centre helps somewhat, but even the centre error averages 3 pixels at 30 degrees. Section 4.3 of the author's dissertation did not set the reference radius in back focal plane images by fitting a circle. It used the Brewster angle instead, located where $\tan^2\Psi$ is smallest along a diametral profile. Here $\Psi$ is the ellipsometric angle that expresses the ratio of the p and s reflection amplitudes. The reference does not depend on arc length at all.
 
@@ -117,11 +117,11 @@ This equation does not describe only ellipses. The discriminant $B^2-4AC$ is neg
 _Fig 5. Sections of a double cone cut by a plane. A plane perpendicular to the axis gives a circle (1), a slight tilt an ellipse (2), a plane parallel to the side of the cone a parabola (3), and a steeper plane cutting both cones a hyperbola (4). The parabola is merely the boundary case between ellipse and hyperbola. (Source: JensVyff, [TypesOfConicSections](https://commons.wikimedia.org/wiki/File:TypesOfConicSections.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))_
 
 <img src="/assets/img/posts/imgproc-geometric-fitting/en/fig4-ellipse-constraint.png" alt="How often a conic fit returns an ellipse, with and without the constraint" width="750">
-_Fig 6. The fraction of ellipses returned when conics were fitted 300 times to 80 points on a 120° arc at increasing noise (left), and an example at noise 3 in which the unconstrained fit returns a hyperbola (right). The unconstrained fit starts to lose the guarantee at noise 1 and drops to 66% at noise 2, while the Fitzgibbon constraint yields an ellipse at every noise level._
+_Fig 6. The fraction of ellipses returned when conics were fitted 300 times to 80 points on a 120° arc at increasing noise (left), and an example at noise 3 in which the unconstrained fit returns a hyperbola (right). The unconstrained fit starts to lose the guarantee at noise 1 and drops to 66 % at noise 2, while the Fitzgibbon constraint yields an ellipse at every noise level._
 
-Eighty points on a 120-degree arc were fitted 300 times at increasing noise. At low noise the unconstrained fit always returns an ellipse, but the rate falls to 66% at a noise of 2 and to 15% at 5 (it rises again to 22% at noise 8, but the guarantee is still absent). The rest are hyperbolas or parabolas. The right panel shows one such case: for the same points the Fitzgibbon fit is an ellipse and the unconstrained one a two-branch hyperbola.
+Eighty points on a 120-degree arc were fitted 300 times at increasing noise. At low noise the unconstrained fit always returns an ellipse, but the rate falls to 66 % at a noise of 2 and to 15 % at 5 (it rises again to 22 % at noise 8, but the guarantee is still absent). The rest are hyperbolas or parabolas. The right panel shows one such case: for the same points the Fitzgibbon fit is an ellipse and the unconstrained one a two-branch hyperbola.
 
-The method Fitzgibbon and colleagues published in 1996, and in journal form in 1999, imposes $4AC - B^2 = 1$. The left side is the discriminant with its sign flipped, so setting it to 1 is the same as demanding an ellipse. Introducing this constraint through a Lagrange multiplier reduces the problem to a single generalized eigenproblem, and **an ellipse comes out for any input whatsoever.** That is why the green curve sits at 100% across all noise levels.
+The method Fitzgibbon and colleagues published in 1996, and in journal form in 1999, imposes $4AC - B^2 = 1$. The left side is the discriminant with its sign flipped, so setting it to 1 is the same as demanding an ellipse. Introducing this constraint through a Lagrange multiplier reduces the problem to a single generalized eigenproblem, and **an ellipse comes out for any input whatsoever.** That is why the green curve sits at 100 % across all noise levels.
 
 The property cuts both ways. An ellipse is returned even when the points are not on one, so the fact that the result is an ellipse is no evidence that the fit is sound. The residual has to be checked separately.
 
@@ -146,13 +146,13 @@ Every point has so far been assumed to come from the same circle. Real images do
 Least squares sums squared residuals, so a few badly misplaced points outweigh hundreds of good ones. Such points are called outliers, and the standard way to screen them out is random sample consensus (RANSAC).
 
 <img src="/assets/img/posts/imgproc-geometric-fitting/en/fig5-ransac.png" alt="Least squares compared with RANSAC on a point set containing outliers" width="750">
-_Fig 7. Left: an example in which 30 of 120 points on a circle of radius 40 were turned into outliers, with the least-squares circle fitted to all points (red) and the RANSAC circle (green). Right: the mean radius error over 120 trials as the outlier fraction rises from 0 to 40%. Least squares is dragged into a larger radius by the outliers, while RANSAC holds the true value even at 40%._
+_Fig 7. Left: an example in which 30 of 120 points on a circle of radius 40 were turned into outliers, with the least-squares circle fitted to all points (red) and the RANSAC circle (green). Right: the mean radius error over 120 trials as the outlier fraction rises from 0 to 40 %. Least squares is dragged into a larger radius by the outliers, while RANSAC holds the true value even at 40 %._
 
-The radius error was measured as the outlier fraction rose from 0 to 40%. Least squares is already at $+0.47$ with 5% outliers and reaches $+3.66$ at 40%. The RANSAC result stays at $-0.006$ even at 40%.
+The radius error was measured as the outlier fraction rose from 0 to 40 %. Least squares is already at $+0.47$ with 5 % outliers and reaches $+3.66$ at 40 %. The RANSAC result stays at $-0.006$ even at 40 %.
 
 The logic is simple. Instead of using every point, draw the three points that minimally determine a circle, build the model, and count how many points, the inliers, fall within a set distance of it. Repeat a few hundred times, keep the model with the most agreement, then refit precisely using only those points.
 
-The knob that actually has to be chosen is the distance threshold. The number of iterations is a parameter too, but once the inlier fraction $w$ and the desired success probability $p$ are fixed it follows from $N = \log(1-p)/\log(1-w^3)$. Even with 60% inliers, 19 draws reach $p=0.99$, so a few hundred is generous. A threshold of about twice the inlier scatter is the starting point; for Gaussian noise, 1.96 times keeps 95% of the inliers. That scatter is exactly what Post 4 measured for subpixel edge points. Too tight and inliers are discarded; too loose and outliers are embraced.
+The knob that actually has to be chosen is the distance threshold. The number of iterations is a parameter too, but once the inlier fraction $w$ and the desired success probability $p$ are fixed it follows from $N = \log(1-p)/\log(1-w^3)$. Even with 60 % inliers, 19 draws reach $p=0.99$, so a few hundred is generous. A threshold of about twice the inlier scatter is the starting point; for Gaussian noise, 1.96 times keeps 95 % of the inliers. That scatter is exactly what Post 4 measured for subpixel edge points. Too tight and inliers are discarded; too loose and outliers are embraced.
 
 The computation behind Fig 7 sets a generous threshold of 1.5, or 3.75 times the noise of 0.4, because most outliers lie far from the circle. At this threshold practically no Gaussian inlier is discarded. In the example on the left, 30 outliers were planted and RANSAC classified 93 points as inliers. That is all 90 true inliers plus 3 outliers that happened to land within the threshold.
 
@@ -165,13 +165,13 @@ _Fig 8. The contour of one coin (blue points) found by a Canny detector in the s
 
 Using the whole contour gives a radius of 31.55 pixels, with the four methods agreeing to within 0.02 pixels. Keeping only the 32 points spanning 45 degrees gives 26.80 for Kåsa, 33.83 for Taubin and 33.85 for the geometric fit.
 
-One caution belongs here. The true value is unknown in this case. Taking the 31.55 from the full contour as a reference makes Kåsa 15% low and Taubin 7% high. The Taubin discrepancy, however, looks like the scatter of fitting a short arc with 32 points rather than a bias. Cutting eight different 45-degree pieces from the same contour, Taubin ranges from 23.5 to 45.6, while Kåsa comes out below 31.55 on all eight. This is why the synthetic experiment used a known truth and 400 repetitions. A single real image cannot separate a systematic bias from the shape error of that particular specimen.
+One caution belongs here. The true value is unknown in this case. Taking the 31.55 from the full contour as a reference makes Kåsa 15 % low and Taubin 7 % high. The Taubin discrepancy, however, looks like the scatter of fitting a short arc with 32 points rather than a bias. Cutting eight different 45-degree pieces from the same contour, Taubin ranges from 23.5 to 45.6, while Kåsa comes out below 31.55 on all eight. This is why the synthetic experiment used a known truth and 400 repetitions. A single real image cannot separate a systematic bias from the shape error of that particular specimen.
 
-## Summary and what comes next
+## Summary
 
 The practical prescription first. For a circle, one pass of Taubin or Pratt is enough. On a short arc, work out how many times the noise the sagitta is before choosing a method. Fit ellipses with the Fitzgibbon constraint and check the residual separately. When outliers are present, select the inliers with RANSAC and refit.
 
-Extracting one number from many points means choosing what to minimize. The algebraic distance is cheap to compute but is not a distance, so it systematically shrinks the radius as the arc gets shorter: by 47% at 30 degrees when the noise is 1% of the radius. Pratt and Taubin greatly reduce that bias by changing the constraint, and for circles they effectively reach the geometric optimum, so iteration is usually not required. For ellipses the constraint serves a different purpose, guaranteeing the kind of solution rather than removing a bias. And with 120 points and noise of about 1% of the radius, a radius from an arc shorter than 20 degrees is not a measurement, whichever method is used.
+Extracting one number from many points means choosing what to minimize. The algebraic distance is cheap to compute but is not a distance, so it systematically shrinks the radius as the arc gets shorter: by 47 % at 30 degrees when the noise is 1 % of the radius. Pratt and Taubin greatly reduce that bias by changing the constraint, and for circles they effectively reach the geometric optimum, so iteration is usually not required. For ellipses the constraint serves a different purpose, guaranteeing the kind of solution rather than removing a bias. And with 120 points and noise of about 1 % of the radius, a radius from an arc shorter than 20 degrees is not a measurement, whichever method is used.
 
 The next post turns to phase. All five posts so far have been about reading intensity. In interferometric and moiré images the information sits in the phase rather than the intensity, and phase is never measured directly. The Hilbert transform gets treated head-on, extending the frequency-domain filtering of Post 3, along with how phase shifting cancels background and modulation depth, and the unwrapping problem that arises when the phase is recovered.
 
