@@ -40,7 +40,7 @@ How clear the fringes are is measured by the visibility
 
 $$ V = \frac{I_{\max} - I_{\min}}{I_{\max} + I_{\min}} = \frac{2\sqrt{I_1 I_2}}{I_1 + I_2} $$
 
-Here $I_{\max}$ and $I_{\min}$ are the intensities at the brightest and darkest points of the pattern; in other words, the closer $V$ is to 1, the clearer the fringes. With equal intensities $V = 1$ and the dark fringes are completely black [1]. What stands out in Figure 2(c) is how gently the curve falls. Even when one beam is only 1/100 as intense as the other, the visibility is 0.2. The weak beam's amplitude is the square root of its intensity, 1/10, and as it alternately adds to and subtracts from the strong beam it swings the intensity by ±20%. Techniques that read a very weak signal by mixing it with a strong reference beam and amplifying it through interference exploit exactly this.
+Here $I_{\max}$ and $I_{\min}$ are the intensities at the brightest and darkest points of the pattern; in other words, the closer $V$ is to 1, the clearer the fringes. With equal intensities $V = 1$ and the dark fringes are completely black [1]. What stands out in Figure 2(c) is how gently the curve falls. Even when one beam is only 1/100 as intense as the other, the visibility is 0.2. The weak beam's amplitude is the square root of its intensity, 1/10, and as it alternately adds to and subtracts from the strong beam it swings the intensity by ±20 %. Techniques that read a very weak signal by mixing it with a strong reference beam and amplifying it through interference exploit exactly this.
 
 ## 2. Why do two lamps make no interference fringes?
 
@@ -83,7 +83,7 @@ One more thing enters. Reflection at a boundary from the low-index side and refl
 <img src="/assets/img/posts/wave-optics-interference/en/fig5-thin-film-newton.png" alt="Reflectance of a water film versus thickness, equal-thickness fringes of a wedge, and computed Newton's rings" width="780">
 _Figure 5. (a) Normal-incidence reflectance of a water film (n = 1.33) in air at 589 nm. Orange: only the reflections from the two surfaces added; black dashed: all multiple reflections inside the film added. (b) Reflected light from a wedge-shaped water film tilted by 0.1 mrad. Places of equal thickness form stripes of equal brightness. (c) Newton's rings formed by the air gap under a convex lens of 1 m radius of curvature resting on a flat. The orange dashed circles have radius $\sqrt{m\lambda R}$._
 
-In Figure 5(a) the calculation with only two reflections (orange) and the one with all the multiply reflected light (black dashed) are almost identical. A water–air boundary reflects only 2% of the light, so the third reflection onwards is negligible. Things change when the reflectance is high, as Section 6 shows. Reflection from a stack of many layers is computed with the transfer-matrix method of [Ellipsometry Foundations 3](/en/posts/ellipsometry-thin-film-multilayer-reflectance/).
+In Figure 5(a) the calculation with only two reflections (orange) and the one with all the multiply reflected light (black dashed) are almost identical. A water–air boundary reflects only 2 % of the light, so the third reflection onwards is negligible. Things change when the reflectance is high, as Section 6 shows. Reflection from a stack of many layers is computed with the transfer-matrix method of [Ellipsometry Foundations 3](/en/posts/ellipsometry-thin-film-multilayer-reflectance/).
 
 ### How does thickness become a pattern?
 
@@ -98,13 +98,13 @@ $$ r_m = \sqrt{m\lambda R} $$
 [1]. In other words, the ring radius grows as $\sqrt{m}$, so the rings crowd together towards the edge. With ideal contact the centre, where the thickness is zero, is dark (Figure 5(c)). A lens with a 1 m radius of curvature seen in sodium light (589 nm) has its first dark ring at a radius of 0.77 mm. Measuring the ring radii gives the curvature of the lens, and distorted rings mean the surface is uneven [1]. Laying a lens surface against a standard test plate is a check based on this principle.
 
 <img src="/assets/img/posts/wave-optics-interference/ext-newton-rings.jpg" alt="Newton's rings in sodium light" width="560">
-_Figure 6. Newton's rings formed in sodium light by the air gap between a 20 cm convex lens and a flat, seen through a microscope. In this photograph the centre appears as a bright disc rather than a dark spot. (Source: Warrencarpani, [20cm Air 1](https://commons.wikimedia.org/wiki/File:20cm_Air_1.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en))_
+_Figure 6. Newton's rings formed in sodium light by the air gap between a 20 cm convex lens and a flat, seen through a microscope. In this photograph the centre appears as a bright disc rather than a dark spot. (Source: Warrencarpani, [20 cm Air 1](https://commons.wikimedia.org/wiki/File:20cm_Air_1.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en))_
 
 The rings bear Newton's name, but Hooke and Newton each studied the colours of such thin films in detail, from soap bubbles to the air between lenses [1].
 
 ### How does a coating cancel reflection?
 
-Interference can remove reflection as well as create it. Coat a glass surface with a film whose index lies between those of air and glass, with a thickness of $\lambda/4n$: the two reflections from the top and bottom of the film then differ by half a wavelength and cancel. This is an antireflection coating. A bare surface of glass with index 1.52 reflects 4.3%; a quarter-wave coating of magnesium fluoride (MgF₂, index 1.38) reduces that to 1.3% at the design wavelength. The coating is usually tuned to suppress reflection most strongly near green, where the eye is most sensitive. What remains is reflected at the two ends of the spectrum, violet and red, which is why coated camera lenses and spectacle lenses show a purplish tint when viewed at an angle.
+Interference can remove reflection as well as create it. Coat a glass surface with a film whose index lies between those of air and glass, with a thickness of $\lambda/4n$: the two reflections from the top and bottom of the film then differ by half a wavelength and cancel. This is an antireflection coating. A bare surface of glass with index 1.52 reflects 4.3 %; a quarter-wave coating of magnesium fluoride (MgF₂, index 1.38) reduces that to 1.3 % at the design wavelength. The coating is usually tuned to suppress reflection most strongly near green, where the eye is most sensitive. What remains is reflected at the two ends of the spectrum, violet and red, which is why coated camera lenses and spectacle lenses show a purplish tint when viewed at an angle.
 
 ## 5. How does interference measure length?
 
@@ -161,7 +161,7 @@ The sharpness of the peaks is expressed by the finesse, the spacing between neig
 
 $$ \mathcal{F} \approx \frac{\pi\sqrt{R}}{1-R} $$
 
-[1, 3]. A reflectance of 0.9 gives a finesse of 30, and 0.98 gives 156 (Figure 11(b)). According to Hecht, ordinary Fabry–Pérot instruments have a finesse of about 30, and curved mirrors with dielectric multilayer coatings reach about 1000 [1]. Conversely, with the 4% reflectance of uncoated glass the finesse is below 1, and the pattern is no different from the gentle two-beam fringes of Figure 5(a). The higher the finesse, the more times light bounces between the mirrors, and the more sensitive the phase becomes to a given change in length. That is why LIGO puts Fabry–Pérot cavities in its arms.
+[1, 3]. A reflectance of 0.9 gives a finesse of 30, and 0.98 gives 156 (Figure 11(b)). According to Hecht, ordinary Fabry–Pérot instruments have a finesse of about 30, and curved mirrors with dielectric multilayer coatings reach about 1000 [1]. Conversely, with the 4 % reflectance of uncoated glass the finesse is below 1, and the pattern is no different from the gentle two-beam fringes of Figure 5(a). The higher the finesse, the more times light bounces between the mirrors, and the more sensitive the phase becomes to a given change in length. That is why LIGO puts Fabry–Pérot cavities in its arms.
 
 With its length fixed, a Fabry–Pérot becomes a filter that selects wavelengths. Peaks appear only at wavelengths for which the round-trip phase is a multiple of $2\pi$, so scanning the mirror spacing finely while measuring the transmitted light reveals the fine structure of spectral lines [1]. Inside a laser, the same principle lets only particular wavelengths survive and be amplified.
 
