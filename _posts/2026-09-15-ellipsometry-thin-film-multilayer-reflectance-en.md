@@ -47,7 +47,7 @@ Both $r_{total}$ and $t_{total}$ carry the thickness $d$ inside $\beta_{phase}$.
 The same fringes are visible in everyday life. A soap film or an oil film on water shows different colours from place to place because its thickness varies. A different thickness means a different phase thickness $\beta_{phase}$, and so a different wavelength interferes constructively. The colour of the film is a clue to its thickness. Ellipsometry reads the same interference wavelength by wavelength, and reads the phase as well. Figure 2 shows the same effect at a single wavelength.
 
 <img src="/assets/img/posts/ellipsometry-thin-film-multilayer-reflectance/ext-gasoline-film-589nm.jpg" alt="Bright and dark interference bands of a gasoline film on water under 589 nm light" width="640">
-_Fig 2. A gasoline film on water lit by a 589 nm laser. Each bright or dark band is a contour of equal thickness, and between neighbouring bands the thickness changes by $$\lambda/(2N_1)$$ when viewed near normal incidence. (Source: Zaereth, [Thin film interference gasoline on water @ 589nm](https://commons.wikimedia.org/wiki/File:Thin_film_interference_gasoline_on_water_%40_589nm.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))_
+_Fig 2. A gasoline film on water lit by a 589 nm laser. Each bright or dark band is a contour of equal thickness, and between neighbouring bands the thickness changes by $$\lambda/(2N_1)$$ when viewed near normal incidence. (Source: Zaereth, [Thin film interference gasoline on water @ 589 nm](https://commons.wikimedia.org/wiki/File:Thin_film_interference_gasoline_on_water_%40_589nm.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))_
 
 ## 2. What becomes hard once there are several layers?
 
@@ -181,7 +181,7 @@ $$ d \approx \frac{\lambda_1\lambda_2}{2N_1(\lambda_2-\lambda_1)} $$
 
 The $d=1000$ nm curve of Figure 5 has maxima at 417.2, 486.7, 584.1, 730.1 and 973.6 nm, and every neighbouring pair returns 1000 nm. For $d=300$ nm the two maxima at 438.2 and 876.6 nm return 300 nm. At $d=100$ nm, by contrast, the band holds no maximum at all, only one minimum near 585 nm, and the formula cannot be used. The estimate works only when at least two maxima are visible, which in this band means from about 300 nm up. Thinner films need the fitting of section 11.
 
-Thinner still, the reflectance becomes almost blind. A 1 nm SiO$_2$ layer on Si has a normal-incidence reflectance at 633 nm of 0.34825, against 0.34830 for bare Si: a relative difference of only 0.015%. Seen at 633 nm and 70°, the same 1 nm layer moves $\Delta$ from 179.19° to 176.32°, a shift of 2.87°, while $\Psi$ moves by only 0.014°. A film of a few ångströms is visible in $\Delta$ and nearly invisible in reflectance. That is why ellipsometry measures phase.
+Thinner still, the reflectance becomes almost blind. A 1 nm SiO$_2$ layer on Si has a normal-incidence reflectance at 633 nm of 0.34825, against 0.34830 for bare Si: a relative difference of only 0.015 %. Seen at 633 nm and 70°, the same 1 nm layer moves $\Delta$ from 179.19° to 176.32°, a shift of 2.87°, while $\Psi$ moves by only 0.014°. A film of a few ångströms is visible in $\Delta$ and nearly invisible in reflectance. That is why ellipsometry measures phase.
 
 ## 9. Why measure at more than one angle of incidence?
 
@@ -213,7 +213,7 @@ def smm_reflectance_tensor(n_list, d_list, theta0, wavelength, pol="s"):
 Figure 6 shows $\Psi$ and $\Delta$ computed in one pass over the full grid of 0–85° and 400–1000 nm for the same SiO$_2$(300 nm)/Si structure.
 
 <img src="/assets/img/posts/ellipsometry-thin-film-multilayer-reflectance/en/fig4-angle-wavelength-map.png" alt="Ellipsometric parameters Psi and Delta over angle and wavelength computed with an SMM tensor" width="760">
-_Fig 6. $\Psi$ (left) and $\Delta$ (right) of a SiO2(300nm)/Si structure, computed with SMM in one pass over the full angle × wavelength grid. The maximum on the bright band at 446 nm and 70.5° is where $$r_s\approx0$$, the dark spot at 657 nm and 75.6° is where $$r_p\approx0$$, and in the $\Delta$ map the colours wind once around each spot._
+_Fig 6. $\Psi$ (left) and $\Delta$ (right) of a SiO2(300 nm)/Si structure, computed with SMM in one pass over the full angle × wavelength grid. The maximum on the bright band at 446 nm and 70.5° is where $$r_s\approx0$$, the dark spot at 657 nm and 75.6° is where $$r_p\approx0$$, and in the $\Delta$ map the colours wind once around each spot._
 
 At low angles $\Psi$ varies only gently with wavelength, but around 70–80° two spots stand out. The maximum on the bright band near 446 nm and 70.5° ($\Psi \approx 89.5°$) is where interference drives $r_s$ almost to zero. The dark spot near 657 nm and 75.6° ($\Psi \approx 0.3°$) is where $r_p$ almost vanishes, the pseudo-Brewster angle. At 657 nm and 75.6° the round-trip phase $2\beta_{phase}$ is almost exactly $2\pi$. As section 1 showed, the film then behaves as if absent, and the pseudo-Brewster angle of the Si substrate itself (about 75.6°) shows through. This is the sensitive angular region of section 9.
 

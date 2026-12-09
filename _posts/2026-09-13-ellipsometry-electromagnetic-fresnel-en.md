@@ -131,7 +131,7 @@ Here $\tan\Psi$ is the amplitude ratio of the two coefficients and $\Delta$ thei
 
 This pair $\Psi, \Delta$ is what ellipsometry actually delivers. Recovering thickness and refractive index from it takes two steps. First, a thin-film reflection model is built that computes $\Psi, \Delta$ from a given thickness and index; that is done in [Post 3](/en/posts/ellipsometry-thin-film-multilayer-reflectance/). Second, the model is fitted to the measured values by nonlinear least squares, which is the subject of the Levenberg-Marquardt method in [Optimization 3](/en/posts/optimization-levenberg-marquardt/).
 
-## Summary and what comes next
+## Summary
 
 This post followed a single mathematical chain from Maxwell's equations in vacuum through the wave equation, the plane-wave solution and the Poynting vector, to Snell's law and the Fresnel equations at an interface. From a metrology standpoint the crucial link was the time average of the Poynting vector: intensity erases the phase of the electric field. The Fresnel coefficients $r_p$ and $r_s$ are complex and do carry phase. At an air-glass boundary the phase difference between the two reflected waves flips from 180° to 0° across the Brewster angle of 56.3°, and on Si it changes fastest near the pseudo-Brewster angle of 75.6°. Ellipsometry recovers this phase difference by measuring the ratio of the two polarization components instead of intensity.
 
