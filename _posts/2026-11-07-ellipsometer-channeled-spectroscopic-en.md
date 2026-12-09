@@ -45,9 +45,9 @@ The slope $L = B_{\rm eff}\,t$ is the optical path difference (OPD), and this si
 
 $$B_{\rm eff} = B(\bar\sigma) + \bar\sigma\,\frac{dB}{d\sigma}\Big\vert_{\bar\sigma}$$
 
-This matters because it is not the birefringence $B = n_e - n_o$ itself but that value plus a dispersion term. For quartz Hagen uses about $0.00998$ over 400–1045 nm, rather than the nominal $0.009$ of Post 2. Hagen notes that for common retarder materials the value runs **about 10% above** the nominal birefringence, and indeed $0.009 \times 1.1 = 0.0099$.
+This matters because it is not the birefringence $B = n_e - n_o$ itself but that value plus a dispersion term. For quartz Hagen uses about $0.00998$ over 400–1045 nm, rather than the nominal $0.009$ of Post 2. Hagen notes that for common retarder materials the value runs **about 10 % above** the nominal birefringence, and indeed $0.009 \times 1.1 = 0.0099$.
 
-Narrowing the band to 400–800 nm gives about $0.0102$ from the dispersion formula of quartz, and back-calculating from Hagen's own measured channel positions gives $0.0101$. The differences stay near 2% and do not change the scale of the thickness limits, so every calculation here uses $0.00998$. Hagen writes this coefficient $\beta$; since Posts 1 and 4 already use that symbol for the Fourier coefficients of a rotating-element instrument, it appears here as $B_{\rm eff}$.
+Narrowing the band to 400–800 nm gives about $0.0102$ from the dispersion formula of quartz, and back-calculating from Hagen's own measured channel positions gives $0.0101$. The differences stay near 2 % and do not change the scale of the thickness limits, so every calculation here uses $0.00998$. Hagen writes this coefficient $\beta$; since Posts 1 and 4 already use that symbol for the Fourier coefficients of a rotating-element instrument, it appears here as $B_{\rm eff}$.
 
 What happens when this spectrum is Fourier transformed along the wave-number axis?
 
@@ -159,7 +159,7 @@ One retarder measuring only $\Psi$ and $\Delta$ leaves 210 points per component.
 
 This is the exact price of a single shot. A rotating-element instrument can spend all 629 points on every Stokes component. A channeled instrument takes one frame and divides the points instead.
 
-One option Hagen offers shows the trade clearly. In a $1:2$ arrangement, **pushing the outermost channel beyond the resolvable region and using only the inner two** raises the resolution of the reconstructed spectra by 50%. In exchange, the redundant information that channel carried disappears, dynamic calibration is no longer available, and the instrument must be recalibrated periodically while thermal drift is suppressed.
+One option Hagen offers shows the trade clearly. In a $1:2$ arrangement, **pushing the outermost channel beyond the resolvable region and using only the inner two** raises the resolution of the reconstructed spectra by 50 %. In exchange, the redundant information that channel carried disappears, dynamic calibration is no longer available, and the instrument must be recalibrated periodically while thermal drift is suppressed.
 
 Discard the redundancy and gain resolution; keep it and gain self-calibration. This is a third fork after the "cancel by symmetry" and "measure by modelling" of Post 4.
 

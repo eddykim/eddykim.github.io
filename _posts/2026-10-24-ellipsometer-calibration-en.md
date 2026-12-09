@@ -74,7 +74,7 @@ An analyzer offset $A_s = 0.1°$ does the opposite: it barely touches $\Psi$, an
 
 The detector coefficient $\eta$ leaves $\Delta$ untouched at $\Delta = 90°$ and degrades sharply as $\Delta$ approaches $0°$ or $180°$. An attenuation of one part in a thousand, $\eta = 0.999$, produces a $2.5°$ error on a sample with $\Delta = 3°$. This is the region where Post 1 put the RAE amplification factor at $1/\lvert\sin\Delta\rvert$.
 
-A real instrument departs much further. In Table 1 of Johs's 1993 paper, $\eta$ is $0.9687$, about 3% from unity. Left uncorrected, an $\eta$ that far off shifts $\Psi$ by more than $1°$ even on a sample like SiO$_2$/Si ($\Psi = 16.8°$, $\Delta = 87°$). On samples with $\Delta$ below $10°$, the $\Delta$ error becomes as large as $\Delta$ itself, or larger.
+A real instrument departs much further. In Table 1 of Johs's 1993 paper, $\eta$ is $0.9687$, about 3 % from unity. Left uncorrected, an $\eta$ that far off shifts $\Psi$ by more than $1°$ even on a sample like SiO$_2$/Si ($\Psi = 16.8°$, $\Delta = 87°$). On samples with $\Delta$ below $10°$, the $\Delta$ error becomes as large as $\Delta$ itself, or larger.
 
 That the vulnerable region lies at the extremes of $\Delta$ follows from the structure of RAE. The instrument obtains only $\cos\Delta$ and inverts it. Since $\cos\Delta$ is not linear in $\Delta$, its slope vanishes where $\cos\Delta = \pm1$. Change the configuration and the region moves. PME with the modulator at $0°$ measures $S_2$ and $S_3$, so on the $\Psi$ side it obtains only $\sin 2\Psi$, and the error grows at $\Psi = 45°$. Measuring twice in two configurations resolves it, but that is a poor remedy for real-time work.
 
@@ -170,7 +170,7 @@ Measurement says the same. Table 1 of Johs's paper reports calibrations of an Si
 
 Regression calibration still returns $P_s$ to $\pm0.014°$ and $\eta = 0.9692 \pm 0.0004$, the same as the $0.9687$ from SiO$_2$/Si. Since $\eta$ belongs to the instrument rather than the sample, it should agree.
 
-The 90% confidence interval on $\Delta$, however, is $\pm0.984°$, 45 times wider than the $\pm0.022°$ for SiO$_2$/Si. The blind spot does not vanish; it moves into the confidence interval. A regression result must therefore be read together with its confidence intervals. Johs regards intervals below $0.01°$ on $\Psi$, $\Delta$, $P_s$, and $A_s$ as ideal.
+The 90 % confidence interval on $\Delta$, however, is $\pm0.984°$, 45 times wider than the $\pm0.022°$ for SiO$_2$/Si. The blind spot does not vanish; it moves into the confidence interval. A regression result must therefore be read together with its confidence intervals. Johs regards intervals below $0.01°$ on $\Psi$, $\Delta$, $P_s$, and $A_s$ as ideal.
 
 There is a price. Initial values are required, and when parameters are strongly correlated, their individual values cannot be separated. Above all, **a model cannot account for what is not in it.**
 
