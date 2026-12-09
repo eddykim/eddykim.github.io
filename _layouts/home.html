@@ -1,0 +1,106 @@
+---
+layout: default
+---
+
+{% comment %}
+  첫 화면. 도구를 먼저 보이고, 그다음에 최신 글, 마지막에 소개를 둔다.
+
+  파일 이름이 home 인 까닭: 테마는 page.layout 이 'home' 일 때만 그 쪽을 첫 화면으로
+  대접한다(탭 제목에 "| " 를 붙이지 않고, 맨 위 제목에 사이트 이름을 쓰고, 사이드바의
+  '홈'을 강조한다 — head.html, topbar.html, sidebar.html). 처음에는 landing 이라는 이름으로
+  두었다가 그 셋이 어긋나는 것을 브라우저에서 보고 바꿨다(2026-12-09).
+
+  그래서 이 파일은 테마 gem 의 home(글 목록) 레이아웃을 대신한다. gem 의 것을 복사해
+  고친 것이 아니라 default 레이아웃 위에 새로 쓴 것이라, 테마를 올려도 맞춰 고칠 것이 없다.
+
+  문구는 _data/landing.yml, 도구 목록은 _data/tools.yml 이 단일 출처다.
+  폴리글롯이 site.active_lang 을 세우고 relative_url 에 /en 접두어를 붙여 준다.
+{% endcomment %}
+
+{% include lang.html %}
+{% assign L = site.active_lang | default: site.default_lang %}
+{% assign txt = site.data.landing[L] | default: site.data.landing[site.default_lang] %}
+
+<link rel="stylesheet" href="{{ '/assets/css/landing.css' | relative_url }}">
+
+<article class="px-1 landing">
+  <header class="landing-hero">
+    <h1 class="landing-title">{{ site.title }}</h1>
+    <p class="landing-tagline">{{ site.tagline }}</p>
+    <p class="landing-intro">{{ txt.intro }}</p>
+  </header>
+
+  <section class="landing-section" aria-labelledby="landing-tools">
+    <div class="landing-head">
+      <h2 id="landing-tools">{{ txt.tools_heading }}</h2>
+      <a class="landing-more" href="{{ '/tools/' | relative_url }}">{{ txt.tools_all }} →</a>
+    </div>
+    <p class="landing-blurb">{{ txt.tools_blurb }}</p>
+
+    <ul class="tool-cards">
+      {%- for tool in site.data.tools -%}
+        {%- assign title = tool.title[L] | default: tool.title[site.default_lang] -%}
+        {%- assign blurb = tool.blurb[L] | default: tool.blurb[site.default_lang] -%}
+        <li class="tool-card{% if tool.status == 'planned' %} tool-card-planned{% endif %}">
+          <div class="tool-card-head">
+            {%- if tool.icon %}<i class="{{ tool.icon }}" aria-hidden="true"></i>{% endif -%}
+            <h3 class="tool-card-title">
+              {%- if tool.url -%}
+                <a href="{{ tool.url | relative_url }}">{{ title }}</a>
+              {%- else -%}
+                {{ title }}
+              {%- endif -%}
+            </h3>
+          </div>
+          <p class="tool-card-blurb">{{ blurb }}</p>
+          {%- if tool.url -%}
+            <a class="tool-card-cta" href="{{ tool.url | relative_url }}">{{ txt.tool_open }} →</a>
+          {%- else -%}
+            <span class="tool-card-tag">{{ txt.tool_planned }}</span>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+
+  <section class="landing-section" aria-labelledby="landing-posts">
+    <div class="landing-head">
+      <h2 id="landing-posts">{{ txt.posts_heading }}</h2>
+      <a class="landing-more" href="{{ '/posts/' | relative_url }}">{{ txt.posts_all }} →</a>
+    </div>
+
+    <ul class="landing-posts">
+      {%- for post in site.posts limit: 6 -%}
+        <li>
+          <a class="landing-post-title" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <div class="landing-post-meta">
+            <time datetime="{{ post.date | date_to_xmlschema }}">
+              {{ post.date | date: '%Y-%m-%d' }}
+            </time>
+            {%- if post.categories.size > 0 %}
+              <span class="landing-dot">·</span>
+              <span>{{ post.categories | join: ' / ' }}</span>
+            {%- endif -%}
+          </div>
+          {%- if post.description %}
+            <p class="landing-post-desc">{{ post.description }}</p>
+          {%- endif -%}
+        </li>
+      {%- endfor -%}
+    </ul>
+  </section>
+
+  <section class="landing-section landing-about" aria-labelledby="landing-about">
+    <h2 id="landing-about">{{ txt.about_heading }}</h2>
+    <p>{{ txt.about_body }}</p>
+    <p class="landing-links">
+      <a href="{{ '/about/' | relative_url }}">{{ txt.about_more }}</a>
+      <span class="landing-dot">·</span>
+      <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+      {%- for link in site.social.links %}
+        <span class="landing-dot">·</span>
+        <a href="{{ link }}" rel="me">{{ link | split: '//' | last | split: '/' | first }}</a>
+      {%- endfor %}
+    </p>
+  </section>
+</article>

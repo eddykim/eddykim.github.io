@@ -5,7 +5,7 @@ lang-exclusive: ["en"]
 page_id: privacy
 permalink: /privacy/
 icon: fas fa-shield-halved
-order: 5
+order: 7
 ---
 
 This page describes how this site (`https://eddykim.github.io`) handles visitor information, and the terms under which the writing and code published here may be used.

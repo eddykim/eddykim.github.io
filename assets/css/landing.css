@@ -1,0 +1,260 @@
+/* 첫 화면(landing)과 도구·글 목록 탭의 스타일.
+ *
+ * 테마 파일은 건드리지 않는다. 색은 Chirpy 가 이미 선언한 변수를 쓰고, 이 파일에서만
+ * 쓰는 값 몇 개를 따로 둔다. Chirpy 7.x 는 :root[data-bs-theme='light'|'dark'] 로
+ * 변수를 선언하고 모드를 고르지 않으면 어느 속성도 붙지 않으므로 세 경우를 다 적는다.
+ */
+
+:root[data-bs-theme='light'],
+:root:not([data-bs-theme]) {
+  --lp-panel: rgb(0 0 0 / 2.5%);
+  --lp-border: rgb(0 0 0 / 11%);
+  --lp-accent: #9b3a32;
+}
+
+:root[data-bs-theme='dark'] {
+  --lp-panel: rgb(255 255 255 / 4%);
+  --lp-border: rgb(255 255 255 / 13%);
+  --lp-accent: #b8564d;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) {
+    --lp-panel: rgb(255 255 255 / 4%);
+    --lp-border: rgb(255 255 255 / 13%);
+    --lp-accent: #b8564d;
+  }
+}
+
+/* ── 머리 ────────────────────────────────────────────────────────────── */
+
+.landing-hero {
+  padding-bottom: 1.4rem;
+  margin-bottom: 0.4rem;
+  border-bottom: 1px solid var(--lp-border);
+}
+
+.landing-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.landing-tagline {
+  margin: 0 0 0.7rem;
+  font-size: 1rem;
+  color: var(--lp-accent);
+}
+
+.landing-intro {
+  max-width: 40rem;
+  margin: 0;
+  line-height: 1.7;
+}
+
+/* ── 구역 ────────────────────────────────────────────────────────────── */
+
+.landing-section {
+  margin-top: 2.1rem;
+}
+
+.landing-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.landing-head h2 {
+  margin: 0;
+  font-size: 1.28rem;
+}
+
+.landing-more {
+  font-size: 0.86rem;
+  white-space: nowrap;
+}
+
+.landing-blurb {
+  margin: 0.35rem 0 0;
+  font-size: 0.88rem;
+  color: var(--text-muted-color, #777);
+}
+
+.landing-dot {
+  margin: 0 0.1rem;
+  color: var(--text-muted-color, #777);
+}
+
+/* ── 도구 카드 ───────────────────────────────────────────────────────── */
+
+.tool-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 0.8rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+
+.tool-card {
+  display: flex;
+  flex-direction: column;
+  padding: 0.9rem 1rem 1rem;
+  background: var(--lp-panel);
+  border: 1px solid var(--lp-border);
+  border-radius: 0.55rem;
+}
+
+.tool-card-planned {
+  opacity: 0.72;
+}
+
+.tool-card-head {
+  display: flex;
+  gap: 0.5rem;
+  align-items: baseline;
+}
+
+.tool-card-head i {
+  color: var(--lp-accent);
+}
+
+.tool-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.tool-card-blurb {
+  flex: 1 1 auto;
+  margin: 0.5rem 0 0.7rem;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: var(--text-muted-color, #777);
+}
+
+.tool-card-cta {
+  align-self: flex-start;
+  font-size: 0.87rem;
+  font-weight: 600;
+}
+
+.tool-card-tag {
+  align-self: flex-start;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.76rem;
+  color: var(--text-muted-color, #777);
+  border: 1px solid var(--lp-border);
+  border-radius: 0.6rem;
+}
+
+/* ── 최신 글 ─────────────────────────────────────────────────────────── */
+
+.landing-posts {
+  padding: 0;
+  margin: 0.9rem 0 0;
+  list-style: none;
+}
+
+.landing-posts > li {
+  padding-bottom: 0.85rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid var(--lp-border);
+}
+
+.landing-posts > li:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.landing-post-title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.landing-post-meta {
+  margin-top: 0.2rem;
+  font-size: 0.8rem;
+  color: var(--text-muted-color, #777);
+}
+
+.landing-post-desc {
+  margin: 0.35rem 0 0;
+  font-size: 0.87rem;
+  line-height: 1.6;
+  color: var(--text-muted-color, #777);
+}
+
+/* ── 소개 ────────────────────────────────────────────────────────────── */
+
+.landing-about p {
+  max-width: 40rem;
+  line-height: 1.7;
+}
+
+.landing-links {
+  font-size: 0.88rem;
+}
+
+/* ── 도구 목록 탭 · 글 목록 탭 ───────────────────────────────────────── */
+
+.tool-list {
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+
+.tool-list > li {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--lp-border);
+}
+
+.series-note {
+  font-size: 0.88rem;
+  color: var(--text-muted-color, #777);
+}
+
+.series-group {
+  margin-top: 1.6rem;
+}
+
+.series-group h3 {
+  margin: 0 0 0.1rem;
+  font-size: 1.05rem;
+}
+
+.series-count {
+  font-size: 0.82rem;
+  font-weight: 400;
+  color: var(--text-muted-color, #777);
+}
+
+.series-list {
+  margin: 0.45rem 0 0;
+  line-height: 1.75;
+}
+
+.series-list li + li {
+  margin-top: 0.1rem;
+}
+
+.series-date {
+  margin-left: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--text-muted-color, #777);
+}
+
+@media (width <= 576px) {
+  .landing-title {
+    font-size: 1.55rem;
+  }
+
+  .tool-cards {
+    grid-template-columns: 1fr;
+  }
+}

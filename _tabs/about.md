@@ -6,7 +6,7 @@ lang-exclusive: ["ko"]
 permalink: /about/
 page_id: about
 icon: fas fa-info-circle
-order: 4
+order: 6
 ---
 
 이 블로그는 광학·물리학, 최적화 및 프로그래밍, 이미지 프로세싱, 머신러닝과 관련한 글을 다룹니다.

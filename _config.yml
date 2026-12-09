@@ -175,7 +175,12 @@ pwa:
 # 급히 올려야 하면 Actions 탭에서 "Build and Deploy"를 수동 실행하면 된다.
 future: false
 
-paginate: 10
+# 페이지네이션은 쓰지 않는다. 첫 화면이 테마의 글 목록에서 이 저장소의 _layouts/home.html
+# (도구 -> 최신 글 -> 소개)로 바뀌었고, paginator 를 쓰던 곳은 테마의 글 목록뿐이었다.
+# 이 값을 남겨 두면 jekyll-paginate 가 /page2/ /page3/ ... 를 만들면서 첫 화면을 그대로
+# 복제해 중복 콘텐츠가 된다.
+# 글 전체 목록은 /posts/(시리즈 순서)와 /archives/(날짜순)가 맡는다.
+# paginate: 10
 
 # The base URL of your site
 baseurl: ""
@@ -213,6 +218,10 @@ collections:
   tabs:
     output: true
     sort_by: order
+  # 도구(계산기) 페이지. 목록은 _data/tools.yml 이 단일 출처이고, 각 도구의
+  # 본문·설명·검증 기록이 _tools/<slug>.md (영문판은 -en.md) 에 있다.
+  tools:
+    output: true
 
 defaults:
   - scope:

@@ -6,7 +6,7 @@ lang-exclusive: ["en"]
 permalink: /about/
 page_id: about
 icon: fas fa-info-circle
-order: 4
+order: 6
 ---
 
 Notes on optical metrology — thin-film and surface measurement, computational optics, and the numerical methods that turn raw signals into physical quantities.

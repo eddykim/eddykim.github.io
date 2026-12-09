@@ -19,7 +19,7 @@ lang-exclusive: ["ko"]
     - lang-exclusive 가 없는 문서(카테고리·태그·아카이브 등 레이아웃 생성 페이지)는
       polyglot 의 fallback 으로 /en/ 에도 렌더링되므로 함께 넣는다.
 {%- endcomment -%}
-{%- assign docs = site.posts | concat: site.tabs -%}
+{%- assign docs = site.posts | concat: site.tabs | concat: site.tools -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">

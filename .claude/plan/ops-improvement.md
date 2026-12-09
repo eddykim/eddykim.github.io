@@ -1,0 +1,236 @@
+# 블로그 운영 개선 계획 (2026-11-07 작성, 2026-11-08 승인)
+
+## 승인된 것 (2026-11-08)
+
+| 결정 | 값 |
+|---|---|
+| 도메인 | **edkim.dev** — Cloudflare Registrar에 등록, DNS도 Cloudflare. 지금 이전한다 |
+| 첫 화면 | landing 신설 (단계 B 전체) |
+| 첫 도구 | 박막 반사·타원계측 계산기 (단계 C) |
+| `_config.yml` | 이 계획 범위에서 수정 허락 — `url`, `collections`, 사이트맵 템플릿. 고칠 때마다 diff를 보이고, 커밋·푸시는 따로 승인받는다 |
+
+후보 12개를 RDAP로 확인했고 `eddykim.com`만 이미 등록돼 있었다. `edkim.dev`를 고른 이유는 짧고,
+블로그가 다루는 광학·XPS·영상처리·ML을 이름이 가두지 않으며, `.dev`가 HSTS로 HTTPS를 강제하는 것이
+이미 HTTPS인 이 사이트에 걸림돌이 아니기 때문이다.
+
+목표(메모리 `project-blog-goals-and-direction`): **프로그램이 본체, 글은 그 지원.**
+본보기 modu-print.com, teus.me. 개인 도메인으로 옮기고, 광고와 AI 피인용 수익을 노린다.
+
+승인 전에는 `_config.yml`과 테마 파일을 고치지 않는다. 이 파일은 사이트 빌드에서 제외되는
+`.claude/` 아래에 있고, 다른 채팅이 이어받을 수 있게 남겨 둔다.
+
+## 0. 확인한 현황 (2026-11-07)
+
+파일과 공개 사이트에서 직접 본 것만 적는다.
+
+| 항목 | 값 |
+|---|---|
+| 글 | 한국어 61편 (게시 35편, 예약 26편 — 마지막 슬롯 12-29). 영문판 61편 |
+| 시리즈 | 13개. ptycho 12 · ellipsometer 7 · electron 7 · wave 6 · imgproc 6 · xps 5 · optimization 5 · geometric 4 · raytracing 3 · ellipsometry 3 |
+| 공개 사이트맵 | 80 URL (ko 글 34 + en 글 34 + 페이지 12). 마지막 빌드 11-07 04:02 |
+| 테마 | `jekyll-theme-chirpy` 7.6 **gem** — `_layouts`·`_sass`가 로컬에 없다. 덮어쓴 것은 `_includes/metadata-hook.html`, `_includes/lang.html` 둘뿐 |
+| 통계 | GA4 `G-CL3K08SH7Q` + GoatCounter `eddykim` 둘 다 붙어 있다 |
+| 광고 | 애드센스 틀은 꺼진 채 준비됨 (`adsense.enabled: false`, `ads.txt.example`, metadata-hook의 조건부 스크립트) |
+| AI 이용 조건 | `/license.xml`에 RSL 선언 — 학습 $0.10/문서, 추론 $0.001/호출, 출처 표기 요구. robots.txt는 AI 크롤러를 막지 않는다 |
+| 도메인 | `CNAME` 없음 = 아직 `eddykim.github.io` |
+| 도구 | 없다. `/`는 Chirpy의 글 목록(home) 하나뿐이고 도구 페이지·컬렉션이 없다 |
+
+**숫자를 못 본 것:** GoatCounter 대시보드는 로그인이 필요하고(`eddykim.goatcounter.com`은 200이지만
+로그인 화면), Claude Chrome 확장이 연결되어 있지 않아 Search Console도 열지 못했다. 대신 공개 검색으로
+떠보니 사이트 이름을 섞은 질의와 글이 다루는 전문 질의 모두에서 이 사이트는 한 건도 나오지 않았다
+(그 검색 제공자의 색인 기준). "방문자가 없다"는 체감과 어긋나지 않는다.
+
+**그래서 한 줄:** 지금이 도메인을 옮길 가장 싼 때다. 들어오는 링크도 순위도 거의 없어 잃을 것이 없고,
+애드센스·AI 과금·장기 피인용 URL이 전부 최종 도메인에서 시작해야 한다.
+
+## 단계 A — 개인 도메인 이전
+
+| 단계 | 할 일 | 누가 |
+|---|---|---|
+| A1 | ~~도메인 이름 결정~~ → **edkim.dev** | 완료 2026-11-08 |
+| A2 | Cloudflare Registrar에서 `edkim.dev` 등록(연 $12선). DNS도 Cloudflare에 둔다 — 나중에 AI 크롤러 과금·차단을 DNS 층에서 할 수 있다 | 사용자 |
+| A3 | DNS: apex A 4개 `185.199.108.153` `.109.153` `.110.153` `.111.153` (+ AAAA 4개), `www` CNAME `eddykim.github.io`. Cloudflare 프록시는 **끄고**(DNS only) 시작 — GitHub Pages 인증서 발급이 먼저다 | 사용자 |
+| A4 | Search Console에 **새 도메인 속성**을 DNS TXT로 미리 추가 (사이트를 옮기기 전에) | 사용자 |
+| A5 | **A3의 DNS가 퍼진 뒤에** 레포에 `CNAME`(내용 `edkim.dev`) 추가 → GitHub Pages 설정에 도메인 입력 → 인증서 나온 뒤 Enforce HTTPS. 순서를 뒤집으면 사이트가 한동안 닫힌다 | 세션+사용자 |
+| A6 | `_config.yml`의 `url:`을 `https://edkim.dev`로, 로컬 빌드 + htmlproofer | 세션 |
+| A7 | 이전 직후: 새 속성에 사이트맵 제출, GA4 데이터 스트림 URL 수정, GoatCounter 설정 | 사용자 |
+| A8 | 점검: 구 URL 10개가 301로 새 URL에 닿는지, `/sitemap.xml`·`/license.xml`·`/robots.txt`·hreflang·giscus 댓글 | 세션 |
+
+- **주소 변경 도구(Change of Address)는 보조로만 쓴다.** 구글 문서상 경로 없는 도메인 수준 속성끼리만 쓸 수 있어
+  `https://eddykim.github.io/`는 자격이 되지만, 301이 깔린 뒤에는 구 속성의 메타태그 확인이 깨져 도구를
+  끝내지 못할 수 있다는 보고가 있다. 이전하는 날 바로 시도하고, 안 되면 그대로 간다 — 색인 34쪽 규모에서는
+  GitHub Pages가 자동으로 걸어 주는 301만으로 충분하다.
+- 위험: 1~2주 노출이 흔들린다. PWA 캐시 때문에 기존 방문자는 하드 리로드가 필요할 수 있다.
+- 애드센스: `*.github.io`로는 승인되지 않는다는 게 포럼·블로그 수준의 일관된 보고다(구글 공식 문서는 못 찾았다).
+  신청은 이전 뒤로 미룬다.
+
+## 단계 B — 첫 화면 (도구 · 글 · 소개)
+
+목표: 들어온 사람이 3초 안에 "도구 쓰는 곳"을 본다. 글은 도구를 설명하는 자료로 뒤에 선다.
+
+- **B0 제약**: 테마가 gem이라 `_layouts`가 로컬에 없다. gem 레이아웃을 복사해 덮어쓰면 테마를 올릴 때마다
+  손봐야 한다 → 복사하지 않고 새 레이아웃 하나만 더한다.
+- **B1** `_data/tools.yml`을 도구 목록의 단일 출처로 둔다 (이름, 한 줄 설명, 링크, 상태, 관련 글).
+- **B2** `_tools/` 컬렉션 신설, `/tools/:name/`. 글과 같은 ko/en 규약(`lang`, `lang-exclusive`, `permalink`, `page_id`).
+- **B3** `/`를 landing으로: 도구 카드 → 최신 글 6편 → 한 단락 소개 + RSS·GitHub. 새 `_layouts/landing.html`과
+  `index.html`의 front matter만 건드린다.
+- **B4** 글 전체 목록은 `/posts/`(시리즈별로 묶은 Liquid 페이지)를 새로 만들어 사이드바 탭에 넣는다.
+  기존 `/archives/`·`/categories/`·`/tags/`는 그대로 둔다.
+- **B5** URL 영향: 글 URL은 하나도 바뀌지 않는다. 없어지는 것은 `/page2/` 같은 목록 2페이지뿐이다(색인 가치 낮음).
+  사이트맵 템플릿에 `/tools/`를 넣는다.
+- **B6** 번역: landing과 `/tools/` 문구는 `_data/landing.yml`에 ko/en 키로 두고 한 템플릿에서 꺼내 쓴다.
+- **B7** 검증: 로컬 빌드 + htmlproofer, `/en/`에서도 같은 화면이 나오는지, 수식·그림이 깨지지 않는지.
+
+## 단계 C — 첫 계산기 도구
+
+- **C1 무엇**: 박막 반사·타원계측 계산기. 단층(공기/박막/기판)에서 `R_s`, `R_p`, `tanΨ`, `cosΔ`, `Ψ`, `Δ`.
+  입력은 두께·입사각·파장(단일 또는 범위)·n·k(상수 또는 Cauchy/Sellmeier 계수). 출력은 그래프 + 표 + CSV.
+  계산은 전부 브라우저에서 한다(서버 없음). 입력 상태를 쿼리 문자열에 담아 결과 화면을 그대로 공유·인용할 수 있게 한다.
+- **C2 왜 이것부터**: 사이트의 중심 주제이고 열 편 넘는 글이 이 식을 쓴다. 뒤에 올 도구(두께 피팅, ARXPS 두께,
+  EUV 반사율, 타이코그래피 중첩율)가 전부 이 커널 위에 올라간다.
+- **C3 교차검증**: `_code/ellipsometry-thin-film-multilayer-reflectance/`에 TMM·로아드·SMM 세 구현이 이미 있고
+  서로 1e-10 안에서 일치한다. JS 결과를 이 세 코드와 (두께 × 입사각 × 파장) 격자에서 맞춰 보고, 비교 스크립트와
+  기준표를 `_code/tools/thin-film-calculator/`에 남긴다. 상대오차 한계는 1e-9로 잡는다.
+- **C4 n·k 데이터는 v1에 넣지 않는다.** 표 데이터는 재배포 권한이 걸린다. 분산식(용융실리카 Malitson Sellmeier,
+  Cauchy)만 계수와 출처를 달아 넣고, 나머지는 사용자가 직접 넣는다. Si 같은 표 데이터는 라이선스를 확인한 뒤 v2에서.
+- **C5 도구 페이지에 함께**: 쓰는 법, 쓰는 식과 부호 규약(Ψ·Δ 정의, 시간 규약), 한계(등방·평행 평면·산란 없음),
+  관련 글 링크, 결과를 인용하는 방법. 한·영 둘 다.
+- **C6**: 그래프는 inline SVG로 그려 외부 의존성을 두지 않는다. 광고는 도구 화면 위쪽에 넣지 않는다.
+
+## 순서
+
+**A → C → B**를 권한다. A가 먼저인 이유는 위에 적었고, C를 B보다 앞에 두는 이유는 첫 화면에 걸 실물 도구가
+하나는 있어야 한다는 것이다. 빈 도구 칸을 먼저 만들면 공개 상태가 어정쩡해진다.
+
+## 관문 (루트 CLAUDE.md)
+
+단계마다 `.audit/<단계>.md` 신청서를 쓴다(양식 `hub/templates/audit_request.md`). 단계 A는 되돌리기 어렵고
+공개 배포를 건드리므로 이정표로 보고 `감사 대기`로 올린다 — 이 저장소는 아직 감사를 받은 적이 없다.
+단계 C·B는 신청서만 쌓고 다음으로 간다.
+
+## 승인이 필요한 것
+
+1. 도메인 이름과 등록 기관
+2. 첫 화면 범위 — landing 신설(권장)인지, `/tools/` 탭만 더하는 최소안인지
+3. 첫 도구 — 박막 반사·타원계측 계산기(권장)인지 다른 것인지
+4. `_config.yml` 수정 허락 (A6의 `url`, B2의 `collections`)
+
+## 지금 막힌 것
+
+Search Console·GoatCounter 숫자를 못 봤다. 둘 중 하나가 필요하다.
+
+- Chrome에 Claude 확장을 연결해 두면 내가 직접 읽는다, 또는
+- 숫자 네 개만: 색인된 페이지 수 · 28일 노출 · 28일 클릭 · GoatCounter 28일 방문
+
+숫자로 바뀌는 결정은 둘뿐이다. 주소 변경 도구에 공을 들일지(색인이 많으면 들인다), 애드센스를 언제
+신청할지(월 방문이 수백 밑이면 미룬다). 나머지 계획은 숫자와 무관하게 그대로 간다.
+
+---
+
+# 진행 상황 (2026-11-08)
+
+## 끝난 것
+
+**단계 C — 첫 계산기 (박막 반사·타원계측 계산기).** 신청서 `.audit/C-first-tool.md`.
+`/tools/thin-film-calculator/`와 `/en/…`. 계산 커널은 로아드와 TMM 두 경로로 돌고, 파이썬 세
+구현(로아드·TMM·SMM)의 합의값 87점과 맞춰 복소 반사계수 최대 오차 `7.0e-11`, Ψ·Δ `2.2e-9`도다.
+자동 점검은 `node _code/tools/thin-film-calculator/test_kernel.mjs`와 `test_ui.mjs` 둘이다.
+
+**단계 B — 첫 화면.** 신청서 `.audit/B-landing.md`.
+`/`가 "도구 → 최신 글 6편 → 소개"로 바뀌었고, 글 전체 목록은 소분류별·날짜 오름차순인 `/posts/`가
+맡는다. 사이드바는 홈·도구·글·카테고리·태그·아카이브·정보·개인정보 순이다. **기존 글 URL 35편은
+하나도 바뀌지 않았다.** 빌드와 htmlproofer가 384쪽·링크 1,300개에서 깨끗하다.
+
+계획에 없던 것 하나를 잡았다. `paginate: 10`을 그대로 두면 jekyll-paginate가 `/page2/`~`/page4/`에
+**landing을 그대로 복제**한다. 설정을 껐고, 그 세 URL은 이제 404다.
+
+**아직 커밋하지 않았다.** 절대 규칙 1에 따라 사용자 지시를 기다린다. 커밋할 때
+`.audit/*.md`의 `commits:` 줄에 끝 해시를 적어야 한다. 다른 세션이 작업 중인
+`.claude/skills/fact-check-post/` 두 파일은 커밋에 넣지 않는다 — `git commit -- <경로>`로 거른다.
+
+## 남은 것 — 단계 A (도메인 이전 edkim.dev)
+
+사람이 먼저 할 일이 있어 여기서 멈춘다.
+
+### A2. 사용자: Cloudflare Registrar에서 `edkim.dev` 등록
+
+RDAP로 12개 후보를 확인했을 때 비어 있었다(2026-11-08). 최종 확인은 등록 화면에서 한다.
+
+### A3. 사용자: Cloudflare DNS에 레코드를 넣는다
+
+프록시는 **끈다**(DNS only, 회색 구름). GitHub Pages가 인증서를 받기 전에 프록시를 켜면 발급이 막힌다.
+
+| 종류 | 이름 | 값 |
+|---|---|---|
+| A | `@` | `185.199.108.153` |
+| A | `@` | `185.199.109.153` |
+| A | `@` | `185.199.110.153` |
+| A | `@` | `185.199.111.153` |
+| AAAA | `@` | `2606:50c0:8000::153` |
+| AAAA | `@` | `2606:50c0:8001::153` |
+| AAAA | `@` | `2606:50c0:8002::153` |
+| AAAA | `@` | `2606:50c0:8003::153` |
+| CNAME | `www` | `eddykim.github.io` |
+
+### A4. 사용자: Search Console에 새 도메인 속성을 미리 추가
+
+`edkim.dev`를 **도메인 속성**으로 추가하고 Cloudflare에 TXT 레코드를 넣어 확인한다.
+사이트를 옮기기 전에 해 두는 편이 낫다.
+
+### A5~A8. 세션이 할 일 (DNS가 퍼진 뒤)
+
+1. `CNAME` 파일 추가(내용 `edkim.dev` 한 줄) → 사용자가 GitHub Pages 설정에 도메인 입력 →
+   인증서 발급 뒤 Enforce HTTPS
+2. `_config.yml`의 `url:`을 `https://edkim.dev`로
+3. 로컬 빌드 + htmlproofer
+4. 점검: 구 URL 10개가 301로 새 URL에 닿는지, `/sitemap.xml`·`/license.xml`·`/robots.txt`,
+   hreflang, giscus 댓글(`mapping: pathname`이라 경로만 같으면 유지)
+5. 사용자: 새 속성에 사이트맵 제출, GA4 데이터 스트림 URL 수정, GoatCounter 설정
+6. 단계 A는 되돌리기 어려운 공개 배포라 **이정표**다. `.audit/A-domain.md`를 쓰고 NEXT.md의
+   이 저장소 줄을 `감사 대기(이정표)`로 바꾼다. 그 사이 신청서 셋(C·B·A)을 묶어 받는다.
+
+## 여전히 못 본 것
+
+Search Console·GoatCounter 숫자. Chrome 확장이 이 세션에 연결되어 있지 않다
+(`Browser extension is not connected`). 연결해 주면 직접 읽고, 아니면 네 개만 알려 주면 된다:
+색인된 페이지 수 · 28일 노출 · 28일 클릭 · GoatCounter 28일 방문.
+
+이 숫자로 바뀌는 결정은 둘뿐이다. 주소 변경 도구에 공을 들일지, 애드센스를 언제 신청할지.
+
+## 브라우저로 눈으로 봐야 할 것 (두 신청서 D절에 적은 것)
+
+Chrome 확장이 없어 렌더링을 확인하지 못했다. `bash tools/run.sh` 뒤
+`http://127.0.0.1:4000/`·`/en/`·`/tools/thin-film-calculator/`를 열어 볼 것:
+
+- 계산기 그래프가 그려지는지, MathJax가 식을 그리는지
+- 어두운 모드에서 선·눈금·카드 테두리의 대비
+- 폰 너비에서 가로 스크롤이 생기지 않는지, 도구 카드가 한 줄로 접히는지
+- CSV 내려받기와 링크 복사가 브라우저 정책에 걸리지 않는지
+
+## 단계 A 진행 (2026-11-11)
+
+**A2 끝났다.** 사용자가 `edkim.dev`를 Cloudflare Registrar에 등록했다. 만료 2027-11-10, 자동 갱신 켬.
+증거 `.claude/plan/cloudflare-edkim.dev.png`.
+
+**A3은 아직이다.** 2026-11-11 확인:
+
+| 물은 것 | 답 |
+|---|---|
+| `NS edkim.dev` | `chip.ns.cloudflare.com` · `jillian.ns.cloudflare.com` — 존이 Cloudflare에 있다 |
+| `SOA edkim.dev` (권위 서버에 직접) | 응답함 — 존이 살아 있다 |
+| `A`·`AAAA` `edkim.dev` (권위 서버·1.1.1.1·8.8.8.8) | **0건** |
+| `CNAME www.edkim.dev` | **0건** |
+| `TXT edkim.dev` | 0건 — Search Console 도메인 속성(A4)도 아직 |
+
+권위 서버에 직접 물어도 비어 있으니 리졸버 캐시가 아니라 레코드를 아직 넣지 않은 것이다.
+
+**그래서 A5를 시작하지 않았다.** `CNAME` 파일을 레포에 넣는 순간 GitHub Pages가
+`eddykim.github.io`로 오는 요청을 `edkim.dev`로 301 돌리는데, 그 이름이 아직 아무 주소에도 닿지
+않으므로 사이트가 통째로 닫힌다. 되돌리려면 커밋을 또 밀고 Pages 설정을 되돌리고 캐시가 빠지기를
+기다려야 한다. **DNS가 퍼진 것을 확인한 뒤에만 A5로 간다.**
+
+다음 세션이 가장 먼저 할 일 — 이 한 줄이 네 줄(A 넷)을 뱉으면 A5로 간다:
+
+```
+dig +short A edkim.dev @1.1.1.1; dig +short AAAA edkim.dev @1.1.1.1; dig +short CNAME www.edkim.dev @1.1.1.1
+```

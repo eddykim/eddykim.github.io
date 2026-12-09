@@ -6,7 +6,7 @@ page_id: privacy
 # 기본 permalink 는 /:title/ 이라 한국어 제목이 슬러그가 될 수 있어 명시적으로 고정합니다.
 permalink: /privacy/
 icon: fas fa-shield-halved
-order: 5
+order: 7
 ---
 
 이 문서는 본 블로그(`https://eddykim.github.io`)가 방문자의 정보를 어떻게 다루는지, 그리고 이곳에 실린

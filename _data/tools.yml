@@ -1,0 +1,43 @@
+# 도구 목록의 단일 출처. 첫 화면(landing)과 /tools/ 목록이 이 파일을 읽는다.
+#
+# status: public(공개) | beta(시험) | planned(준비 중)
+# 준비 중인 항목은 링크 없이 이름과 설명만 보인다.
+
+- id: thin-film-calculator
+  status: public
+  url: /tools/thin-film-calculator/
+  icon: fas fa-layer-group
+  title:
+    ko: 박막 반사·타원계측 계산기
+    en: Thin-film reflectance & ellipsometry calculator
+  blurb:
+    ko: 다층 박막의 반사율 R과 타원계측량 Ψ·Δ를 파장·입사각·두께에 따라 계산한다. 브라우저에서 돌고, 결과는 CSV로 받거나 링크로 공유할 수 있다.
+    en: Reflectance R and the ellipsometric angles Ψ·Δ of a multilayer stack, as a function of wavelength, incidence angle, and thickness. Runs in the browser; results export to CSV or a shareable link.
+  related:
+    - /posts/ellipsometry-electromagnetic-fresnel/
+    - /posts/ellipsometry-thin-film-multilayer-reflectance/
+    - /posts/ellipsometry-polarization-mueller-matrix/
+
+- id: arxps-thickness
+  status: planned
+  title:
+    ko: ARXPS 산화막 두께 계산기
+    en: ARXPS oxide thickness calculator
+  blurb:
+    ko: 각분해 XPS의 피크 면적비에서 산화막 두께를 구한다. IMFP 모형과 각도 보정의 선택이 결과를 얼마나 흔드는지 함께 보인다.
+    en: Oxide thickness from angle-resolved XPS peak-area ratios, showing how much the choice of IMFP model and angular correction moves the answer.
+  related:
+    - /posts/xps-thickness-arxps-pitfalls/
+    - /posts/xps-surface-sensitivity-imfp/
+
+- id: ptycho-overlap
+  status: planned
+  title:
+    ko: 타이코그래피 중첩율·샘플링 점검기
+    en: Ptychography overlap & sampling checker
+  blurb:
+    ko: 스캔 간격, 프로브 크기, 검출기 화소에서 중첩율과 샘플링 조건을 따져 복원이 가능한 설정인지 미리 본다.
+    en: Checks overlap ratio and sampling conditions from scan step, probe size, and detector pixel pitch, before the measurement is taken.
+  related:
+    - /posts/ptycho-overlap-pie-epie/
+    - /posts/ptycho-probe-ambiguity-raster-rpie/

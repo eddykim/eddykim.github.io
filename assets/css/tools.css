@@ -1,0 +1,276 @@
+/* 도구(계산기) 화면 스타일.
+ *
+ * 테마 파일은 건드리지 않는다. 색은 되도록 Chirpy 가 이미 선언한 변수를 그대로 쓰고,
+ * 그래프 선 색 넷만 따로 둔다. Chirpy 7.x 는 :root[data-bs-theme='light'|'dark'] 로
+ * 변수를 선언하고, 모드를 고르지 않으면 어느 속성도 붙지 않으므로 세 경우를 다 적는다.
+ */
+
+:root[data-bs-theme='light'],
+:root:not([data-bs-theme]) {
+  --tfc-c1: #9b3a32;
+  --tfc-c2: #2a6f97;
+  --tfc-c3: #4c956c;
+  --tfc-c4: #b07d2a;
+  --tfc-grid: rgb(0 0 0 / 10%);
+  --tfc-axis: rgb(0 0 0 / 45%);
+  --tfc-panel: rgb(0 0 0 / 2.5%);
+  --tfc-border: rgb(0 0 0 / 12%);
+}
+
+:root[data-bs-theme='dark'] {
+  --tfc-c1: #b8564d;
+  --tfc-c2: #5fa8d3;
+  --tfc-c3: #70b58c;
+  --tfc-c4: #d4a24a;
+  --tfc-grid: rgb(255 255 255 / 12%);
+  --tfc-axis: rgb(255 255 255 / 45%);
+  --tfc-panel: rgb(255 255 255 / 4%);
+  --tfc-border: rgb(255 255 255 / 14%);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-bs-theme]) {
+    --tfc-c1: #b8564d;
+    --tfc-c2: #5fa8d3;
+    --tfc-c3: #70b58c;
+    --tfc-c4: #d4a24a;
+    --tfc-grid: rgb(255 255 255 / 12%);
+    --tfc-axis: rgb(255 255 255 / 45%);
+    --tfc-panel: rgb(255 255 255 / 4%);
+    --tfc-border: rgb(255 255 255 / 14%);
+  }
+}
+
+/* ── 폼 ──────────────────────────────────────────────────────────────── */
+
+.tfc-form {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 1.75rem;
+}
+
+.tfc-layer,
+.tfc-sweep {
+  padding: 0.7rem 0.85rem 0.85rem;
+  background: var(--tfc-panel);
+  border: 1px solid var(--tfc-border);
+  border-radius: 0.5rem;
+}
+
+.tfc-row-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.tfc-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+}
+
+.tfc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 7.5rem;
+}
+
+.tfc-label {
+  font-size: 0.8rem;
+  color: var(--text-muted-color, #777);
+}
+
+.tfc-hint {
+  font-size: 0.75rem;
+  color: var(--text-muted-color, #777);
+}
+
+.tfc-input {
+  padding: 0.3rem 0.45rem;
+  font-size: 0.92rem;
+  font-family: inherit;
+  color: inherit;
+  background: var(--main-bg, #fff);
+  border: 1px solid var(--tfc-border);
+  border-radius: 0.3rem;
+}
+
+.tfc-input:focus-visible {
+  outline: 2px solid var(--tfc-c1);
+  outline-offset: 1px;
+}
+
+.tfc-pair {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.tfc-pair .tfc-input {
+  width: 5.5rem;
+}
+
+.tfc-src {
+  margin: 0.55rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted-color, #777);
+}
+
+.tfc-add,
+.tfc-btn,
+.tfc-mini {
+  font-family: inherit;
+  color: inherit;
+  cursor: pointer;
+  background: var(--main-bg, #fff);
+  border: 1px solid var(--tfc-border);
+  border-radius: 0.35rem;
+}
+
+.tfc-add {
+  justify-self: start;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.88rem;
+}
+
+.tfc-mini {
+  width: 1.6rem;
+  height: 1.6rem;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.tfc-add:hover,
+.tfc-btn:hover,
+.tfc-mini:hover {
+  border-color: var(--tfc-c1);
+}
+
+/* ── 결과 ────────────────────────────────────────────────────────────── */
+
+.tfc-out h3 {
+  margin: 1.4rem 0 0.4rem;
+  font-size: 1.02rem;
+}
+
+.tfc-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 44rem;
+}
+
+.tfc-grid {
+  stroke: var(--tfc-grid);
+  stroke-width: 1;
+}
+
+.tfc-axis {
+  stroke: var(--tfc-axis);
+  stroke-width: 1;
+}
+
+.tfc-tick {
+  font-size: 11px;
+  fill: var(--text-muted-color, #777);
+}
+
+.tfc-tick-y {
+  text-anchor: end;
+}
+
+.tfc-tick-x {
+  text-anchor: middle;
+}
+
+.tfc-axis-label {
+  font-size: 12px;
+  text-anchor: middle;
+  fill: var(--text-muted-color, #777);
+}
+
+.tfc-line {
+  stroke-linejoin: round;
+}
+
+.tfc-legend {
+  display: flex;
+  gap: 0.9rem;
+  margin: 0.1rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-muted-color, #777);
+}
+
+.tfc-legend-item {
+  display: inline-flex;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.tfc-swatch {
+  width: 0.85rem;
+  height: 0.2rem;
+  border-radius: 1px;
+}
+
+.tfc-table {
+  width: auto;
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+.tfc-table th {
+  padding-right: 1rem;
+  font-weight: 600;
+  text-align: left;
+  white-space: nowrap;
+}
+
+.tfc-table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.tfc-selfcheck {
+  margin: 0.9rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted-color, #777);
+}
+
+.tfc-err {
+  color: var(--tfc-c1);
+}
+
+.tfc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+}
+
+.tfc-btn {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.88rem;
+}
+
+@media (width <= 576px) {
+  .tfc-field {
+    min-width: 6.5rem;
+  }
+
+  .tfc-pair .tfc-input {
+    width: 4.6rem;
+  }
+}
+
+/* 넓은 별행 수식이 폰 너비에서 페이지 전체를 옆으로 밀지 않게, 수식 상자 안에서만
+   옆으로 스크롤한다. 테마에는 이 처리가 없어서, 너비 375px 에서 로아드 재귀식(481px)이
+   문서 너비를 499px 로 늘리는 것을 브라우저에서 보고 넣었다(2026-12-09).
+   이 파일은 도구 페이지에서만 불리므로 글에는 영향이 없다. */
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}

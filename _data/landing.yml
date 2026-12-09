@@ -1,0 +1,45 @@
+# 첫 화면(landing)과 도구·글 목록 탭의 문구. 언어별로 키를 둔다.
+# 한 템플릿이 site.active_lang 으로 골라 쓰므로, 문구를 고칠 곳은 이 파일뿐이다.
+
+ko:
+  intro: >-
+    광학 계측을 연구하고 만드는 과정을 적는 곳이다. 쓰는 도구를 먼저 공개하고,
+    그 도구가 무엇을 어떻게 계산하는지 글로 남긴다.
+  tools_heading: 도구
+  tools_blurb: 브라우저에서 바로 돌아간다. 설치할 것이 없고, 넣은 값은 서버로 가지 않는다.
+  tools_all: 도구 전체 보기
+  tool_open: 열기
+  tool_planned: 준비 중
+  posts_heading: 최신 글
+  posts_all: 글 전체 보기
+  about_heading: 쓰는 사람
+  about_body: >-
+    광학 계측 장비를 8년 동안 하드웨어부터 정렬·교정, 해석 소프트웨어까지 통째로 만들었다.
+    그 일의 대부분은 논문과 특허, 그리고 아무도 읽을 수 없는 랩 코드로 남았다. 이 사이트는
+    그것을 제대로 적어 두려는 시도다.
+  about_more: 자세한 소개
+  related_label: '관련 글:'
+  series_note: 시리즈는 1편부터 순서대로 놓았다. 번호가 있는 글은 앞 글을 먼저 읽는 것이 낫다.
+  count_suffix: 편
+
+en:
+  intro: >-
+    Notes from building and researching optical metrology instruments. The tools come first, and
+    the writing explains what they compute and why.
+  tools_heading: Tools
+  tools_blurb: They run in the browser. Nothing to install, and nothing you type leaves the page.
+  tools_all: See all tools
+  tool_open: Open
+  tool_planned: Planned
+  posts_heading: Latest posts
+  posts_all: See all posts
+  about_heading: About the author
+  about_body: >-
+    Eight years spent building optical metrology instruments end to end: hardware, alignment and
+    calibration, and the analysis software that goes with them. Most of that work ended up in
+    papers, patents, and lab code nobody else could read. This site is an attempt to write it
+    down properly.
+  about_more: More about this site
+  related_label: 'Related posts:'
+  series_note: Series are listed from part 1 onward. Numbered posts read best in order.
+  count_suffix: " posts"
