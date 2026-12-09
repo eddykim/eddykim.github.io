@@ -218,11 +218,16 @@ def fix():
         new = fix_body(body, lang)
         new = fix_units(new)
         if lang == "ko":
-            new = re.sub(r"^## (?:\d+\. )?(?:정리 및 다음 편 예고|정리와 한계|정리: .*|시리즈를 닫으며)$", "## 정리", new, flags=re.M)
+            new = re.sub(r"^## (?:\d+\. )?(?:정리 및 다음 편 예고|정리와 한계|정리: .*)$", "## 정리", new, flags=re.M)
+            # 시리즈 회고 절은 정리 절이 따로 없을 때만 정리로 바꾼다(2026-12-10 예외 결정)
+            if not re.search(r"^## 정리$", new, flags=re.M):
+                new = re.sub(r"^## (?:\d+\. )?시리즈를 닫으며$", "## 정리", new, flags=re.M)
             new = re.sub(r"^## (?:다음 편 예고|다음 편)\n\n", "", new, flags=re.M)
         else:
-            new = re.sub(r"^## (?:\d+\. )?(?:Summary and what comes next|Summary and Next Part|Summary and limitations|Summary: .*|Closing the series)$",
+            new = re.sub(r"^## (?:\d+\. )?(?:Summary and what comes next|Summary and Next Part|Summary and limitations|Summary: .*)$",
                          "## Summary", new, flags=re.M)
+            if not re.search(r"^## Summary$", new, flags=re.M):
+                new = re.sub(r"^## (?:\d+\. )?Closing the series$", "## Summary", new, flags=re.M)
             new = re.sub(r"^## (?:Next [Pp]ost|Next)\n\n", "", new, flags=re.M)
         fm2 = fm
         for key in ("description", "title"):
