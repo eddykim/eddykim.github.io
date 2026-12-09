@@ -149,7 +149,7 @@ Does removing aberration altogether, then, make atoms easier to see? Drive $C_s$
 
 The goal has shifted from eliminating aberration to leaving exactly as much as wanted, with the sign chosen deliberately. Scherzer's theorem in post 2 forbade negative aberration in a rotationally symmetric lens; once correctors circumvented that prohibition, aberration became a design variable.
 
-## Summary and what comes next
+## Summary
 
 A thin specimen alters the phase of the electron wave rather than its amplitude, so a perfectly formed image carries nothing in its intensity. What converts phase into intensity is lens aberration, and the contrast transfer function $\sin\chi(k)$ describes that conversion frequency by frequency.
 

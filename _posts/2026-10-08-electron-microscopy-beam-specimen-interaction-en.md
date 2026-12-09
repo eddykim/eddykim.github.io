@@ -129,7 +129,7 @@ Fig 5 also holds a discrepancy worth naming. At high atomic number the Monte Car
 
 Leaving the discrepancy visible seems the more honest choice. A Monte Carlo of this kind demonstrates trends, not measurements. It is enough to understand why the interaction volume takes the shape it does and which depth each signal comes from, but using it as a correction factor for quantitative analysis would mean validating each piece of the model, starting with the cross section.
 
-## Summary and what comes next
+## Summary
 
 What happens to an electron inside a specimen splits two ways. Elastic scattering off nuclei changes direction; inelastic scattering off orbital electrons removes energy. Almost every property of the interaction volume's shape follows from the fact that elastic scattering, large-angle scattering in particular, goes as $Z^2/E^2$. Raising the accelerating voltage enlarges the volume; elements of high atomic number are usually dense as well, which shrinks it, and the atomic number itself turns the teardrop into a hemisphere.
 

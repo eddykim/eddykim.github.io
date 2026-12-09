@@ -102,7 +102,7 @@ _Fig 4. Diffracted intensity in the two-beam approximation (extinction distance 
 
 In the left panel the red curve at $s = 0$ oscillates periodically with thickness, and the period is exactly the extinction distance of 60 nm. Energy passes back and forth between the transmitted and diffracted beams as the electron crosses the specimen, and the length of one round trip is the extinction distance. It resembles two pendulums joined by a string trading their swing, which is why Ewald called this solution the Pendellösung (pendulum solution).
 
-Seen in an image, that oscillation is a thickness fringe. Where the specimen tapers to a wedge, as at its edge, the contrast repeats each time the thickness grows by $\xi_g$, producing stripes. Counting the stripes reads off the thickness in units of $\xi_g$. Because $\xi_g$ depends on the accelerating voltage, the value for the instrument's own voltage must be used: for silicon 111, the 60 nm at 100 kV and the 76 nm at 200 kV differ by a little over 25%.
+Seen in an image, that oscillation is a thickness fringe. Where the specimen tapers to a wedge, as at its edge, the contrast repeats each time the thickness grows by $\xi_g$, producing stripes. Counting the stripes reads off the thickness in units of $\xi_g$. Because $\xi_g$ depends on the accelerating voltage, the value for the instrument's own voltage must be used: for silicon 111, the 60 nm at 100 kV and the 76 nm at 200 kV differ by a little over 25 %.
 
 Departing from $s = 0$ shortens the period and lowers the amplitude, as the blue dashed ($s$ = 0.01 nm$^{-1}$) and green dotted (0.02 nm$^{-1}$) curves show. The right panel fixes the thickness at 90 nm and sweeps $s$ instead. The intensity peaks at $s = 0$ and falls away sharply on both sides, with small subsidiary maxima beyond.
 
@@ -123,7 +123,7 @@ Grain boundaries are simpler. Crystal orientation differs across the boundary, s
 
 Diffraction contrast, then, is a map of $s$. How far atomic planes have bent inside the specimen, and where the crystal orientation changes, become differences in diffracted intensity on the screen.
 
-## Summary and what comes next
+## Summary
 
 Most of this post followed from the single fact that electrons have a wavelength sixty times shorter than X-rays. The Bragg angle shrinks to $0.36°$, so the diffracted beams travel nearly parallel to the transmitted one and a single objective aperture separates them. The Ewald sphere radius reaches eighty times the reciprocal lattice spacing, flattening the sphere so that many reflections switch on together.
 
