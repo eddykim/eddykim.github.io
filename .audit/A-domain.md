@@ -1,7 +1,7 @@
 ---
 repo:          eddykim.github.io
 stage:         A — 개인 도메인 이전 (edkim.dev)
-commits:       6036ed2^..<신청서 커밋>   # 주소 변경 6036ed2 + 이 신청서를 넣는 커밋. 넣은 직후 끝 해시로 고친다
+commits:       6036ed2^..14f9867   # 이 단계의 커밋은 6036ed2(주소)·14f9867(신청서)과 이 줄을 고친 다음 커밋. 사이의 fix(post)·chore 열 개는 다른 세션(글 재정비) 것이라 범위 밖
 intent:        .claude/plan/ops-improvement.md "단계 A — 개인 도메인 이전"
 date:          2026-12-09
 written_by:    Fable 5.2
@@ -45,6 +45,9 @@ written_by:    Fable 5.2
   `index.html`, `sitemap.xml`. 그리고 저장소 밖의 Cloudflare `edkim.dev` 존 레코드와 GitHub Pages 설정.
   - 같은 작업 트리에서 다른 세션이 **글**(`_posts/`)을 고치고 있다(`.claude/plan/post-revision.md`).
     글은 이 단계의 범위가 아니고 이 약속에 들지 않는다. 예약 발행 글은 매일 cron 배포로 계속 나간다.
+  - **`commits:` 범위 안에 다른 세션의 커밋 열 개가 끼어 있다**(`7b15755`~`3985557`, 시리즈별 글 형식
+    통일과 재정비 계획서). 이 단계와 무관하다. 이 단계의 것만 보려면
+    `git show 6036ed2 14f9867`과 그 다음의 `commits:` 고침 커밋을 본다.
 
 ## B. 재현 안내
 
