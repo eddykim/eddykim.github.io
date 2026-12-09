@@ -11,9 +11,11 @@ description: What separates ellipsometer designs is not what they measure but wh
 math: true
 ---
 
+An ellipsometer does not shine its light straight down onto the sample. It sends the beam in at a slant, tilted so far that it nearly grazes the surface. In many instruments, one polarizing component also sits on a motor and turns without pause. The detector reads only a single intensity, so why is the instrument built this way?
+
 The three posts of "Ellipsometry Foundations" were all forward calculations. [Post 1](/en/posts/ellipsometry-electromagnetic-fresnel/) set up the Fresnel reflection coefficients as complex numbers, [post 2](/en/posts/ellipsometry-polarization-mueller-matrix/) wrote polarization states as Stokes vectors and Mueller matrices, and [post 3](/en/posts/ellipsometry-thin-film-multilayer-reflectance/) computed $r_p$ and $r_s$ for a multilayer stack to obtain $\Psi$ and $\Delta$. Give it a thickness and a refractive index, and out come $\Psi$ and $\Delta$.
 
-A real instrument runs the other way. You put a sample in and you have to measure $\Psi$ and $\Delta$. But a photodetector hands you a single real number, an intensity proportional to a current. How do you extract one complex number's worth of information, $\rho$, or two real numbers, $\Psi$ and $\Delta$, from intensity measurements alone? The answers branched over more than a century, and those branches are today's ellipsometer designs.
+A real instrument runs the other way. You put a sample in and you have to measure $\Psi$ and $\Delta$. But a photodetector hands you a single real number, an intensity proportional to a current. What we need is one complex number, $\rho$, which is two real numbers' worth of information. How do you extract that from intensity measurements alone? The answers branched over more than a century, and those branches are today's ellipsometer designs.
 
 This series follows the questions an instrument user is likely to ask.
 
@@ -33,7 +35,7 @@ What happens if you send the beam in along the surface normal? On an isotropic s
 
 This is why ellipsometry insists on oblique incidence. An angle of incidence $\theta$ defines the plane of incidence, gives p and s different Fresnel coefficients, and loads that difference onto $\rho$. The difference is largest near the Brewster angle. For an absorbing sample such as Si, the relevant angle is the pseudo-Brewster angle of [Ellipsometry Foundations post 1](/en/posts/ellipsometry-electromagnetic-fresnel/), near 75.6° for Si at 632.8 nm.
 
-How large is the effect? Take 2 nm of SiO$_2$ on Si and ask how much $\Delta$ changes when the film grows by 1 nm (632.8 nm, SiO$_2$ index 1.457, Si $3.882 - 0.019j$). The change is $-0.017°$ at 10°, $-0.42°$ at 45° and $-2.84°$ at 70°. The sensitivity at 70° is about 170 times that at 10°. Near normal incidence the sample tells you almost nothing. This is also why Fujiwara gives 70–80° as the usual angle of incidence for semiconductors (section 2.3.4).
+How large is the effect? Take 2 nm of SiO$_2$ on Si and ask how much $\Delta$ changes when the film grows by 1 nm, at a range of incidence angles. The wavelength is 632.8 nm, the index of SiO$_2$ is 1.457, and the complex index of Si is $3.882 - 0.019j$. The change in $\Delta$ is $-0.017°$ at 10° and $-0.42°$ at 45°. At 70° it is $-2.84°$, about 170 times the value at 10°. Near normal incidence, then, the sample tells you almost nothing. This is also why Fujiwara gives 70–80° as the usual angle of incidence for semiconductors (section 2.3.4).
 
 That does not mean one should insist on the pseudo-Brewster angle itself. On bare Si, $\Psi$ falls to 0.15° at 75.55°. With $\Psi$ that close to zero, almost no p-polarized light is reflected and $\Delta$ becomes hard to read. The thickness sensitivity above also changes sign, from $-13.1°$/nm at 75° to $+11.7°$/nm at 76°. Right next to the angle of greatest sensitivity, a small angle error moves the result a lot.
 
@@ -44,7 +46,7 @@ The instrument splits into three blocks: the polarization state generator (PSG) 
 
 $$I = \left[ M_{PSA} \, M_{sample} \, M_{PSG} \, \mathbf{S}_{in} \right]_0$$
 
-The subscript 0 denotes the first component of the Stokes vector, the total intensity. Every waveform and Fourier coefficient in this post was obtained by evaluating this product with the component Mueller matrices; only figure 6 is drawn from a closed-form expression. The results were checked separately against Fujiwara's closed forms (4.18, 4.28, 4.32, 4.41, 4.44), sign conventions included.
+The subscript 0 denotes the first component of the Stokes vector, the total intensity. Every waveform and Fourier coefficient in this post was obtained by evaluating this product with the component Mueller matrices. Only figure 6 is drawn from a closed-form expression. The results were checked separately against Fujiwara's closed forms (4.18, 4.28, 4.32, 4.41, 4.44), sign conventions included.
 
 <img src="/assets/img/posts/ellipsometer-oblique-rotating-element/ext-ellipsometer-laas.jpg" alt="A variable-angle ellipsometer with two arms on a circular rail" width="720">
 _Figure 2. A variable-angle ellipsometer (PEM-based instrument). Two arms face each other across the sample stage, mounted on a circular rail. One arm is the polarization state generator and the other the polarization state analyzer; moving them along the rail changes the angle of incidence. (Source: Guillaume Paumier (user:guillom), [Ellipsometer at LAAS](https://commons.wikimedia.org/wiki/File:Ellipsometer_at_LAAS.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0))_
@@ -61,14 +63,14 @@ The minus sign on $S_3$ is a matter of convention. $\Delta$ is defined as $\phi_
 
 Knowing all three fixes $\Psi$ and $\Delta$ over their full ranges. With only two, the range shrinks; as we will see, $S_1$ and $S_2$ alone leave the sign of $\Delta$ undetermined. But the detector reads only $S_0$. It has no direct access to $S_1$, $S_2$ or $S_3$.
 
-This is where modulation enters. Vary one component of the PSA in time and it brings different Stokes components of the reflected beam into the $S_0$ slot in turn. The detected intensity then oscillates, and $S_1$, $S_2$ and $S_3$ appear in the Fourier coefficients of that oscillation. With one detector at one wavelength, spending time to separate the unknowns one by one is the basic route. Spending wavelength instead of time is also possible; post 5 of this series (channeled spectroscopy) covers it.
+How, then, do you read components the detector cannot see? With modulation. Vary one component of the PSA in time and it brings different Stokes components of the reflected beam into the $S_0$ slot in turn. The detected intensity then oscillates, and $S_1$, $S_2$ and $S_3$ appear in the Fourier coefficients of that oscillation. With one detector at one wavelength, spending time to separate the unknowns one by one is the basic route. Spending wavelength instead of time is also possible; post 5 of this series (channeled spectroscopy) covers it.
 
 What you vary, and how, is what separates the designs. A common notation writes the initials of the optical elements in order and attaches a subscript $R$ to the one that rotates: polarizer $P$, sample $S$, analyzer $A$, compensator $C$, photoelastic modulator $M$. A compensator is the same component as the retarder of Ellipsometry Foundations post 2. Here its job is to insert a deliberate phase difference between p and s.
 
 <img src="/assets/img/posts/ellipsometer-oblique-rotating-element/en/fig2-instrument-configurations.png" alt="Four optical configurations" width="720">
 _Figure 3. The four configurations. RAE with a compensator and RCE have identical optics; only the choice of which element turns differs._
 
-The second and third rows deserve attention. $PSCA_R$ and $PSC_RA$ contain exactly the same components. The only difference is whether the compensator is fixed and the analyzer turns, or the analyzer is fixed and the compensator turns. Yet, as shown below, they do not measure the same things.
+Set the second and third rows of figure 3 side by side. $PSCA_R$ and $PSC_RA$ contain exactly the same components. The only difference is whether the compensator is fixed and the analyzer turns, or the analyzer is fixed and the compensator turns. Yet, as shown below, they do not measure the same things.
 
 ## 3. Null Ellipsometry
 
@@ -76,7 +78,7 @@ Can $\Psi$ and $\Delta$ be measured with nothing rotating at all? The earliest m
 
 $$\Psi = -A, \qquad \Delta = -2P + 90°$$
 
-Here $P$ and $A$ are the polarizer and analyzer azimuths read at extinction. Several $(P, A)$ combinations give extinction, and they are sorted into zones; the equation above holds in the zone with $-A > 0$. In other words, $\Psi$ and $\Delta$ come straight off the dials. No Fourier analysis, no intensity calibration, no detector linearity is required. Judging darkness is something the human eye can do unaided, which is how Drude was able to build an ellipsometer some 130 years ago.
+Here $P$ and $A$ are the polarizer and analyzer azimuths read at extinction. Several $(P, A)$ combinations give extinction, and they are sorted into zones; the equation above holds in the zone with $-A > 0$. By this equation, $\Psi$ and $\Delta$ come straight off the dials. No Fourier analysis, no intensity calibration, no detector linearity is required. Judging darkness is something the human eye can do unaided, which is how Drude was able to build an ellipsometer some 130 years ago.
 
 <img src="/assets/img/posts/ellipsometer-oblique-rotating-element/ext-nbs1963-null-ellipsometer.jpg" alt="Layout of a PCSA null ellipsometer from a 1963 NBS paper" width="720">
 _Figure 4. Layout of a PCSA null ellipsometer from a 1963 paper of the US National Bureau of Standards (NBS). Light from the source passes a monochromatic filter, and a polarizer and compensator make it elliptically polarized before it reaches the sample. When the reflected light is linearly polarized, the analyzer extinguishes it, and a photometer connected to a photocell shows whether the intensity is essentially zero. (Source: F. L. McCrackin et al., J. Res. NBS 67A, 363 (1963), Figure 5, public domain, [NIST original](https://nvlpubs.nist.gov/nistpubs/jres/67A/jresv67An4p363_A1b.pdf), cropped and border trimmed)_
@@ -97,7 +99,7 @@ With the polarizer at $P = 45°$ and the analyzer azimuth written as $A$, the de
 
 $$I = I_0 \left[ 1 + S_1 \cos 2A + S_2 \sin 2A \right]$$
 
-There is a reason $2A$ appears rather than $A$. A transmission axis has no distinguishable up and down, so rotating it by $180°$ returns the original state. A $180°$ rotation of the analyzer is therefore one optical cycle. Spinning the analyzer at angular frequency $\omega$ so that $A = \omega t$ gives
+Why does $2A$ appear rather than $A$? A transmission axis has no distinguishable up and down, so rotating it by $180°$ returns the original state. A $180°$ rotation of the analyzer is therefore one optical cycle. Spinning the analyzer at angular frequency $\omega$ so that $A = \omega t$ gives
 
 $$I(t) = I_0 \left[ 1 + \alpha \cos 2\omega t + \beta \sin 2\omega t \right]$$
 
@@ -105,7 +107,7 @@ Extracting $\alpha$ and $\beta$ from the measured waveform and converting back t
 
 $$\tan\Psi = \sqrt{\frac{1+\alpha}{1-\alpha}} \, \lvert \tan P \rvert, \qquad \cos\Delta = \frac{\beta}{\sqrt{1-\alpha^2}}$$
 
-So $\alpha$ mainly carries $\Psi$, and $\beta$ carries $\Delta$. One component on a motor is the whole instrument. With no compensator there is no part whose behavior drifts with wavelength. As section 8 shows, this is RAE's main strength in spectroscopic measurement.
+$\alpha$ mainly carries $\Psi$, and $\beta$ carries $\Delta$. One component on a motor is the whole instrument. With no compensator there is no part whose behavior drifts with wavelength. As section 8 shows, this is RAE's main strength in spectroscopic measurement.
 
 ### Why Does the Sign of the Phase Difference Disappear?
 
@@ -122,7 +124,7 @@ The left panel of figure 5 confirms the ambiguity numerically. The RAE waveforms
 
 The ambiguity is not the only problem. Differentiating $\beta$ with respect to $\Delta$ gives $\partial \beta / \partial \Delta \propto \sin\Delta$. The factor by which measurement noise is amplified into $\Delta$ is therefore $1/(\sin 2\Psi \, \lvert \sin\Delta \rvert)$, which as a function of $\Delta$ alone goes as $1/\lvert \sin\Delta \rvert$. It diverges for samples whose $\Delta$ lies near $0°$ or $180°$.
 
-Such samples are common. At 70° incidence, bare Si has $\Delta = 179.2°$, so $1/\lvert \sin\Delta \rvert$ is 74; Si under 2 nm of SiO$_2$ has $\Delta = 173.5°$ and a factor of 8.9. The same 100 nm oxide sample (the sample of figure 7), by contrast, has $\Delta = 79.8°$ at 70° and a factor of only 1.02. Thin films and bare substrates sit squarely in RAE's weak region. That is the practical reason for adding a compensator to RAE, or for rotating the compensator instead.
+Such samples are common. At 70° incidence, bare Si has $\Delta = 179.2°$, so $1/\lvert \sin\Delta \rvert$ is 74. Si under 2 nm of SiO$_2$ has $\Delta = 173.5°$ and a factor of 8.9. The 100 nm oxide sample of figure 7, by contrast, has $\Delta = 79.8°$ at 70° and a factor of only 1.02. Thin films and bare substrates sit squarely in RAE's weak region. That is the practical reason for adding a compensator to RAE, or for rotating the compensator instead.
 
 <img src="/assets/img/posts/ellipsometer-oblique-rotating-element/en/fig4-rae-sensitivity.png" alt="Error amplification in Delta" width="760">
 _Figure 6. (a) Without a compensator, the RAE error amplification diverges at $\Delta \cong 0°, 180°$. (b) Taking, at each point, the best of four measurements whose operating points are shifted by $0°, 45°, 90°$ and $135°$ keeps the amplification at most 1.08 across the whole range._
@@ -135,7 +137,9 @@ $$I = I_0 \left[ 1 + S_1 \cos 2A + \left( S_2 \cos\delta - S_3 \sin\delta \right
 
 $S_3$ has finally appeared. It is bundled together with $S_2$, however, so a single measurement cannot separate them. At least two measurements at different retardances are needed, for example $\delta = 0°$ for $S_2$ and $\delta = 90°$ for $S_3$. This is why the measurement takes longer than plain RAE.
 
-But the ability to move $\Delta$ is useful in its own right. RAE is accurate near $\Delta \cong 90°$ and poor at $0°$ and $180°$. If the operating point can be shifted, one can measure at several values of $\delta$ and stitch together only the portions where $$\Delta' \sim \pm 90°$$. The right panel of figure 6 shows this computed. Four measurements at $\delta = 0°, 45°, 90°, 135°$ each have their own divergence, but taking the best measurement at every point keeps the amplification at most 1.08 ($= 1/\cos 22.5°$) across the whole range. One extra component changes the measurement strategy itself.
+But the ability to move $\Delta$ is useful in its own right. RAE is accurate near $\Delta \cong 90°$ and poor at $0°$ and $180°$. If the operating point can be shifted, the weak regions can be avoided. One measures at several values of $\delta$ and stitches together only the portions where $$\Delta' \sim \pm 90°$$.
+
+The right panel of figure 6 shows this computed. Four measurements at $\delta = 0°, 45°, 90°, 135°$ each have their own divergence. Taking the best measurement at every point keeps the amplification at most 1.08 ($= 1/\cos 22.5°$) across the whole range. One extra component changes the measurement strategy itself.
 
 ## 5. RCE (Rotating-Compensator Ellipsometry)
 
@@ -202,9 +206,9 @@ Why, then, can PME handle only about ten wavelengths at once? Collecting the pro
 | RCE | $-180°$ to $180°$ | about 10 ms | about 200 | chromatic |
 | PME | restricted, depending on configuration (errors grow in specific ranges) | 20 μs | about 10 | chromatic |
 
-The answer lies not in the last column but in how the retardance is obtained. RAE uses only a polarizer and an analyzer, and those components barely change their behavior across a wide spectral band. Such an instrument is called achromatic, and that is why it can measure as many wavelengths simultaneously as a photodiode array has pixels. A compensator is chromatic, and its retardance differs with wavelength, but once the values are known an array detector can still measure all wavelengths at once (about 200 for RCE as well). PME must change the drive voltage at every wavelength to hold the retardance amplitude constant, so it handles only about ten wavelengths at a time. This is the fundamental reason the number of wavelengths PME handles in real time is more than an order of magnitude smaller than for RAE.
+The answer lies not in the last column but in how the retardance is obtained. RAE uses only a polarizer and an analyzer, and those components barely change their behavior across a wide spectral band. Such an instrument is called achromatic, and that is why it can measure as many wavelengths simultaneously as a photodiode array has pixels. A compensator is chromatic, so its retardance differs with wavelength. Once those values are known, though, an array detector can still measure all wavelengths at once, and RCE too handles about 200 wavelengths simultaneously. PME must change the drive voltage at every wavelength to hold the retardance amplitude constant, so it handles only about ten wavelengths at a time. This is the fundamental reason the number of wavelengths PME handles in real time is more than an order of magnitude smaller than for RAE.
 
-The wavelength dependence of a single component thus sets the spectral capability of the whole instrument. That is the subject of [post 2](/en/posts/ellipsometer-components/).
+In the end, the wavelength dependence of a single component sets the spectral capability of the whole instrument. That is the subject of [post 2](/en/posts/ellipsometer-components/).
 
 ## Summary
 

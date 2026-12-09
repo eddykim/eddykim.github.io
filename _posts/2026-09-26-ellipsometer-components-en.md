@@ -11,7 +11,9 @@ description: Which wavelengths an ellipsometer can work at is decided by whether
 math: true
 ---
 
-[Post 1](/en/posts/ellipsometer-oblique-rotating-element/) sorted the methods by what they cannot measure. RAE (rotating-analyzer ellipsometry) misses $S_3$ and so loses the sign of $\Delta$; adding a compensator recovers it but costs a second measurement; rotating the compensator settles it in one. Near its end, that post claimed that the wavelength dependence of a single component decides the spectral capability of the whole instrument.
+What decides the range of wavelengths a single ellipsometer can measure? It is not only a matter of the light source or the detector. The first question is whether a polarizing component exists that works properly at those wavelengths.
+
+[Post 1](/en/posts/ellipsometer-oblique-rotating-element/) sorted the methods by what they cannot measure. RAE (rotating-analyzer ellipsometry) misses $S_3$ and so loses the sign of $\Delta$. Adding a compensator recovers it but costs a second measurement, and rotating the compensator settles it in one. Near its end, post 1 claimed that the wavelength dependence of a single component decides the spectral capability of the whole instrument.
 
 This post takes that claim from the component side. The idea is not new. Azzam and Bashara stated it as the first constraint back in 1977.
 
@@ -25,14 +27,14 @@ Why should one crystal plate of fixed thickness behave differently from one wave
 
 $$\delta = \frac{2\pi d\,(n_e - n_o)}{\lambda}$$
 
-where $d$ is the thickness and $n_e - n_o$ is the birefringence. The sign of that difference depends on the material, but only the magnitude of the retardance matters. In other words, the retardance is the path difference $d(n_e - n_o)$ counted in wavelengths. For the same path difference, a shorter wavelength fits more cycles into it, so the retardance is larger. Almost the whole of this post follows from this one line, because the retardance goes as $1/\lambda$.
+where $d$ is the thickness and $n_e - n_o$ is the birefringence. The sign of that difference depends on the material, but only the magnitude of the retardance matters. The retardance is the path difference $d(n_e - n_o)$ counted in wavelengths. For the same path difference, a shorter wavelength fits more cycles into it, so the retardance is larger. Almost the whole of this post follows from this one line, because the retardance goes as $1/\lambda$.
 
 For a single-wavelength instrument there is no difficulty. Pick a thickness that gives $\delta = 90°$ at that wavelength and you are done. Spectroscopic ellipsometry, however, has to cover a whole band at once. A part that is a quarter-wave plate at 550 nm becomes a half-wave plate when the wavelength halves, and an eighth-wave plate when it doubles. The same part becomes a different part at every wavelength.
 
 <img src="/assets/img/posts/ellipsometer-components/en/fig1-wavelength-coverage.png" alt="Usable spectral range of each component" width="740">
 _Figure 1. The spectral range each component can serve. The red band marks the 0.2–1 μm range a spectroscopic ellipsometer commonly covers, and an arrow means the source gives no upper limit. How far you push that band is what narrows the available materials._
 
-Figure 1 is the summary of this post. Push toward the ultraviolet and calcite stops at 0.21 μm, so you switch to MgF$_2$. Push beyond the near-infrared edge (about 5–7 μm) and prism polarizers do not transmit, so you need a component built on an entirely different principle. The wire-grid bar at the bottom (2.5–100 μm) does not overlap the red band at all. Now take the parts one at a time.
+Figure 1 is the summary of this post. Push toward the ultraviolet and calcite stops at 0.21 μm, so you switch to MgF$_2$. Push beyond the near-infrared edge, at about 5–7 μm, and prism polarizers do not transmit, so you need a component built on an entirely different principle. The wire-grid bar at the bottom covers 2.5–100 μm and does not overlap the red band at all. Now take the parts one at a time.
 
 ## 2. How Far in Wavelength Can a Polarizer Go?
 
@@ -49,18 +51,18 @@ Most polarizers exploit the anisotropy of a birefringent crystal. Calcite at 2.1
 <img src="/assets/img/posts/ellipsometer-components/en/fig2-polarizer-types.png" alt="Structure of three polarizers" width="760">
 _Figure 2. A Glan-type prism is a rectangular block cut along a diagonal with a thin layer between the halves. Whether that layer is air or glue decides whether the part survives in the ultraviolet. In the Rochon prism on the right the transmitted component is not deviated, so rotating the prism does not move the beam._
 
-The Glan-Taylor prism is built that way. Separate two calcite prisms with an air gap and the condition for total internal reflection becomes $1/n_o < \sin\theta < 1/n_e$, which works out to $37.1° < \theta < 42.3°$; in that range the ordinary ray is removed by total internal reflection and only the extraordinary ray gets through. The extinction ratio reaches $10^5$ and the full calcite transmission window of 0.21–5 μm is available, which makes it the workhorse of spectroscopic ellipsometry.
+The Glan-Taylor prism is built that way. Separate two calcite prisms with an air gap and the condition for total internal reflection becomes $1/n_o < \sin\theta < 1/n_e$. Working this out gives $37.1° < \theta < 42.3°$, and in that range the ordinary ray is removed by total internal reflection and only the extraordinary ray gets through. The extinction ratio reaches $10^5$ and the full calcite transmission window of 0.21–5 μm is available, which makes it the workhorse of spectroscopic ellipsometry.
 
-The Glan-Thompson prism has almost the same structure but the halves are cemented. It accepts a much wider cone of incidence angles, a field of view of roughly 30° against about 10° for the air-spaced Glan types (Hecht), yet it is not used in spectroscopic ellipsometry, because the cement absorbs the ultraviolet. What cuts the band short is not the component but the glue holding it together.
+The Glan-Thompson prism has almost the same structure but the halves are cemented. The range of incidence angles it accepts, its field of view, is roughly 30°. That is much wider than the roughly 10° of the air-spaced Glan types (Hecht). Even so, it is not used in spectroscopic ellipsometry, because the cement absorbs the ultraviolet. What cuts the band short is not the component but the glue holding it together.
 
-The Rochon prism joins two prisms whose optic axes are perpendicular. The transmitted component sees the same refractive index in both halves, so the beam passes straight through without deviation. For an instrument that rotates a component, such as the $PSA_R$ of post 1, this matters a great deal, because turning the element does not shake the beam. Quartz, however, is optically active and needs a separate correction for it, while MgF$_2$ has no optical activity and transmits well enough in the ultraviolet to reach the deep UV around 6 eV.
+The Rochon prism joins two prisms whose optic axes are perpendicular. The transmitted component sees the same refractive index in both halves, so the beam passes straight through without deviation. For an instrument that rotates a component, such as the $PSA_R$ of post 1, this matters a great deal, because turning the element does not shake the beam. Quartz, however, is optically active and needs a separate correction for it. MgF$_2$ has no optical activity and transmits well enough in the ultraviolet to reach the deep UV around 6 eV.
 
 Figure 3 shows a real Rochon prism splitting light. Rotate the prism and the deviated beam sweeps around the axis, while the straight beam stays put.
 
 <img src="/assets/img/posts/ellipsometer-components/ext-rochon-prism-split.jpg" alt="A Rochon prism splitting a white laser beam into a straight beam and a deviated rainbow beam" width="680">
 _Figure 3. A Rochon prism in a rotation mount with a white laser beam passing through it. One polarization goes straight through, while the orthogonal one leaves at an angle and is spread by wavelength into a rainbow. (Source: Peeter Piksarv, [Rochoni polarisaator](https://commons.wikimedia.org/wiki/File:Rochoni_polarisaator.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0))_
 
-Beyond about 5–7 μm, in the infrared, all of these prisms drop out. Over roughly 100–4000 cm$^{-1}$ a wire-grid polarizer is used instead: fine metal lines on a substrate. The field parallel to the wires drives electrons and is absorbed as heat or reflected, and only the perpendicular component gets through. This exploits anisotropy in absorption, which is dichroism rather than birefringence. The extinction ratio is about $10^3$, two orders below a Glan-Taylor, but in that band there is no alternative.
+Beyond about 5–7 μm, in the infrared, all of these prisms drop out. Over roughly 100–4000 cm$^{-1}$ a wire-grid polarizer is used instead. It consists of fine metal lines patterned on a substrate. The field parallel to the wires drives electrons and is absorbed as heat or reflected, and only the perpendicular component gets through. This exploits anisotropy in absorption, which is dichroism rather than birefringence. The extinction ratio is about $10^3$, two orders below a Glan-Taylor, but in that band there is no alternative.
 
 So the choice goes like this. A spectroscopic instrument that reaches the ultraviolet uses an air-spaced Glan-Taylor, with an extinction ratio of $10^5$ over 0.21–5 μm. An instrument that stays out of the ultraviolet and takes light in over a wide cone is better served by the wider field of a Glan-Thompson. A component that has to rotate calls for a Rochon, which does not move the beam, and beyond 2.5 μm in the infrared the wire grid is the answer, at an extinction ratio of $10^3$.
 
@@ -80,7 +82,7 @@ The practical answer is the pseudo zero-order plate. Bond two thick crystals wit
 
 ### Why Does It Break Down Once the Band Gets Wide?
 
-The most important fact in this post follows from this. The retardance does not have to be exactly 90°. It is enough that the analysis software knows the retardance at every wavelength.
+Does the retardance, then, have to be exactly 90°? In ellipsometry it does not. This is the most important fact in this post. It is enough that the analysis software knows the retardance at every wavelength.
 
 There is an exception. If the retardance is zero or a multiple of 360°, no data can be obtained at all; if it is 180°, or 180° plus a multiple of 360°, $\Delta$ cannot be measured accurately. At 0° or 360° the part behaves like a sheet of plain glass, and at 180° it merely flips the polarization without producing any circular component.
 
@@ -91,13 +93,15 @@ _Figure 4. Even with the thickness set for a quarter wave at 550 nm, the retarda
 
 The blue curve in the upper panel of Figure 4 is that situation. A zero-order plate cut for 90° at 550 nm passes 180° at 275 nm. If the plan is visible light only, nothing is wrong; widen the band into the ultraviolet and the part becomes unusable.
 
-This calculation holds the birefringence of quartz fixed at 0.009. The value is the same whether taken for red light (the Handbook) or for 400–700 nm (the author's dissertation), but in the ultraviolet the birefringence grows, reaching 0.013 at 200 nm (Ghosh 1999). With the real dispersion the 180° crossing moves up to about 306 nm. A real plate fails earlier than the approximation suggests.
+This calculation holds the birefringence of quartz fixed at 0.009. The value is the same whether taken for red light (the Handbook) or for 400–700 nm (the author's dissertation), but in the ultraviolet the birefringence grows, reaching 0.013 at 200 nm (Ghosh 1999). With the real dispersion the 180° crossing moves up to about 306 nm. So a real plate fails earlier than the approximation suggests.
 
 ### How Is a Wide-Band Retarder Designed?
 
 So what is done over a wide band? There are three routes.
 
-The first is to stack two plates with their axes offset. Overlapping plates designed for different wavelengths at an angle changes the shape of the combined retardance curve itself. Stacking quarter-wave plates cut for different wavelengths with their fast axes offset is an idea due to Johs and colleagues. The red curve in Figure 4 applies the same idea to a 300 nm plate and a 550 nm plate offset by 67.5°. These design values are not a reproduction of any published device; they were chosen here under the same approximation, and the curve was computed twice, once as a product of Jones matrices and once as a rotation on the Poincaré sphere, with the two agreeing. Across the whole 200–1000 nm range the retardance stays between 35.6° and 141.4°, reaching neither 0° nor 180°. With the real dispersion, though, the retardance near 200 nm climbs to 163–183° depending on how the thicknesses are chosen, so the margin all but vanishes at the ultraviolet end.
+The first is to stack two plates with their axes offset. Overlapping plates designed for different wavelengths at an angle changes the shape of the combined retardance curve itself. Stacking quarter-wave plates cut for different wavelengths with their fast axes offset is an idea due to Johs and colleagues.
+
+The red curve in Figure 4 applies the same idea to a 300 nm plate and a 550 nm plate offset by 67.5°. These design values are not a reproduction of any published device. They were chosen here under the same approximation. The curve was computed twice, once as a product of Jones matrices and once as a rotation on the Poincaré sphere, with the two agreeing. Across the whole 200–1000 nm range the retardance stays between 35.6° and 141.4°, reaching neither 0° nor 180°. With the real dispersion, though, the retardance near 200 nm climbs to 163–183° depending on how the thicknesses are chosen. The margin all but vanishes at the ultraviolet end.
 
 It is not free. The lower panel of Figure 4 shows the price. Stack two plates with offset axes and the effective fast axis of the combination is no longer fixed; it moves with wavelength, by 29° in this calculation. Both the retardance and the axis have to be known at every wavelength, so calibration becomes correspondingly harder. The idea of making up for imperfect components in calibration connects to Johs's regression calibration (1993), and that story belongs to post 4.
 
@@ -113,7 +117,7 @@ _Figure 6. The p–s phase difference from a single total internal reflection. A
 
 Figure 6 is the calculation. In glass of index 1.51 the critical angle is 41.5°, and the phase difference rises to a maximum of 45.9° at 51.3°. Two angles give 22.5°: 42.3° and 74.7°. The double Fresnel rhomb uses the 74.7° branch, with four reflections summing to 90°, arranged so the exit beam lies on the same axis as the entrance beam. These angles were computed both from the phase difference of the Fresnel coefficients and from the closed-form expression, and the two agree.
 
-What is gained? In Figure 6 the three curves for indices from 1.50 to 1.52 nearly coincide around 74.7° (four bounces give 89.5–90.5°); near the critical angle, at 42.3°, the same change swings the total from 70° to 106°, which is why that branch is not used. The refractive index depends only weakly on wavelength, so the retardance is nearly wavelength-independent as well, unlike a wave plate, which goes as $1/\lambda$. This is why an old method is still in use when a wide-band achromatic retarder is needed.
+What is gained? In Figure 6 the three curves for indices from 1.50 to 1.52 nearly coincide around 74.7°, and the sum over four bounces stays within 89.5–90.5°. Near the critical angle, at 42.3°, the same change swings the total from 70° to 106°, which is why that branch is not used. The refractive index depends only weakly on wavelength, so the retardance is nearly wavelength-independent as well. A wave plate, by contrast, goes as $1/\lambda$. This is why an old method is still in use when a wide-band achromatic retarder is needed.
 
 The third route is to make the retardance adjustable rather than fixed. The Babinet-Soleil compensator drives a wedge of birefringent material with a micrometer screw to change the thickness, so it can be set to 90° at whatever wavelength is wanted. It was used mainly in manual instruments before lasers.
 
@@ -121,7 +125,7 @@ The Berek compensator works differently. In an ordinary wave plate the optic axi
 
 Its use connects directly back to post 1. In rotating-analyzer instruments it serves to shift the operating point so that $\Delta$ does not sit near 0° or 180°. Section 4 of post 1 described measuring at several values of $\delta$ and stitching together only the stretches where $$\Delta' \sim \pm 90°$$. This is the hardware that carries out that strategy.
 
-Choosing by material goes like this. Calcite, the workhorse of polarizers, is rarely used for compensators: its birefringence is so large that the required thickness becomes impractically small. A compensator that has to work in the ultraviolet is made of MgF$_2$ (transmitting above 0.12 μm); if nothing shorter than 0.29 μm is needed, mica will do. MgF$_2$ dominates now because of its ultraviolet transmission. Polarizers, too, must turn to MgF$_2$ Rochon prisms once they go below 0.21 μm.
+Choosing by material goes like this. Calcite, the workhorse of polarizers, is rarely used for compensators: its birefringence is so large that the required thickness becomes impractically small. A compensator that has to work in the ultraviolet is made of MgF$_2$, which transmits above 0.12 μm. If nothing shorter than 0.29 μm is needed, mica will do. MgF$_2$ dominates now because of its ultraviolet transmission. Polarizers, too, must turn to MgF$_2$ Rochon prisms once they go below 0.21 μm.
 
 ## 4. Can the Retardance Change Without Moving Anything?
 
@@ -137,7 +141,7 @@ Here $F$ is the amplitude of the retardance and $\omega$ the drive angular frequ
 
 $$F \propto \frac{V}{\lambda}$$
 
-At a fixed voltage, then, the retardance swings harder at shorter wavelengths.
+At a fixed voltage, the retardance swings harder at shorter wavelengths.
 
 Post 1 noted that PME handles an order of magnitude fewer wavelengths in real time, and this is the reason. Holding the retardance amplitude constant across wavelengths means re-setting the voltage at every wavelength. A rotating instrument is the opposite case: turning a single element serves all wavelengths at once. A photoelastic modulator is also highly sensitive to temperature, so accurate control of the retardance requires careful thermal regulation.
 
@@ -168,14 +172,14 @@ Spectrometers moved from prisms to diffraction gratings. The $m$-th order of a g
 
 $$\sin\phi + \sin\theta = m\lambda G$$
 
-where $G$ is the number of grooves per unit length and $\phi$ and $\theta$ are the incidence and diffraction angles. What sets the angle is not the wavelength alone but the product $m\lambda$. A practical problem falls straight out of this: 800 nm in first order emerges at the same angle as 400 nm in second order. For a spectroscopic ellipsometer trying to cover the ultraviolet through the near infrared in one shot, this order overlap is a real constraint, and filters are needed to separate them.
+where $G$ is the number of grooves per unit length and $\phi$ and $\theta$ are the incidence and diffraction angles. What sets the diffraction angle is not the wavelength alone but the product $m\lambda$. A practical problem falls straight out of this: 800 nm in first order emerges at the same angle as 400 nm in second order. For a spectroscopic ellipsometer trying to cover the ultraviolet through the near infrared in one shot, this order overlap is a real constraint, and filters are needed to separate them.
 
 Figure 8 shows the inside of a simple spectrometer built around a reflection grating.
 
 <img src="/assets/img/posts/ellipsometer-components/ext-grating-spectrometer-inside.jpg" alt="White light split into colour bands inside an opened grating spectrometer" width="600">
 _Figure 8. The inside of a simple grating spectrometer with its lid off. White light from the source on the left passes the mirrors and grating in the box and is split by wavelength, landing as colour bands on a part near the top and on the right-hand wall. The grating equation's message, that the same white light leaves in a different direction for each wavelength, is plain to see. (Source: Tigerzeng, [Simple grating spectrometer inside](https://commons.wikimedia.org/wiki/File:Simple_grating_spectrometer_inside.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))_
 
-What choosing components actually involves is clearest in a concrete design. In the author's dissertation, a line-scan spectrometer was designed specifically to capture angle-resolved data from a back focal plane (BFP) in a single shot. With a 6.144 mm detector, a 400–700 nm band and a grating of 830 grooves per millimetre, the ideal focal lengths work out to 22.1 mm for the focusing lens and 24.6 mm for the collimating lens, and the spread of diffraction angles calls for a minimum numerical aperture (NA) of about 0.12–0.14. The nearest available lenses, 22.5 mm and 25 mm, were chosen as achromatic doublets to suppress chromatic and geometric aberration. The word achromatic, which sorted the methods in post 1, reappears here as the name of a lens.
+What choosing components actually involves is clearest in a concrete design. In the author's dissertation, a line-scan spectrometer was designed specifically to capture angle-resolved data from a back focal plane (BFP) in a single shot. The conditions were a 6.144 mm effective detector length, a 400–700 nm band and a grating of 830 grooves per millimetre. Under these conditions the ideal focal lengths work out to 22.1 mm for the focusing lens and 24.6 mm for the collimating lens. The spread of diffraction angles calls for a minimum numerical aperture (NA) of about 0.12–0.14. The nearest available lenses, 22.5 mm and 25 mm, were chosen as achromatic doublets to suppress chromatic and geometric aberration. The word achromatic, which sorted the methods in post 1, reappears here as the name of a lens.
 
 At the slit the trade-off becomes numerical. A slit width of 40 μm gives a spectral resolution of about 1.9 nm. Narrowing it improves the resolution but admits less light. Meanwhile the slit must be longer than 3.8 mm to capture the full back focal plane of a 100× objective. Resolution, throughput and field of view are all settled by one slit.
 
@@ -197,9 +201,9 @@ What links the components is a component too. An optical fibre lets the spectrom
 
 ## 8. Components Do Not Arrive as Specified
 
-One last point. Everything above assumed the retardance and axis orientation of each component are known. In practice they are not.
+Everything above assumed that the retardance and axis orientation of each component are known. Are they known in practice? They are not.
 
-The birefringence quoted by a manufacturer carries an error. Precise work therefore starts by measuring the Mueller matrix of the component itself. In the author's dissertation, a separate dual-rotating-compensator ellipsometer was assembled to measure the Mueller matrices of the polarizer, the multi-order retarder and the beam splitter. Each matrix was decomposed by the Lu–Chipman (polar) decomposition into retarder, diattenuation and depolarization matrices, and the depolarization term, which is awkward to carry in the model, was dropped. What comes out is the actual retardance as a function of wavenumber, measured rather than assumed.
+The birefringence quoted by a manufacturer carries an error. Precise work therefore starts by measuring the Mueller matrix of the component itself. In the author's dissertation, a separate dual-rotating-compensator ellipsometer was assembled to measure the Mueller matrices of the polarizer, the multi-order retarder and the beam splitter. Each matrix was decomposed by the Lu–Chipman (polar) decomposition into retarder, diattenuation and depolarization matrices. The depolarization term, which is awkward to carry in the model, was then dropped. What comes out is the actual retardance as a function of wavenumber, measured rather than assumed.
 
 The component azimuths are not arbitrary either. There is an orientation that minimizes the condition number of the system of equations built from the measured quantities, and setting the components there makes the measurement less sensitive to noise. In the author's setup, with the polarizer at 0°, the compensator at 45° and the analyzer at 45°, the signals reduce to
 
@@ -226,8 +230,8 @@ In the language of post 1, then: an ellipsometer creates a variety of polarizati
 - H. Fujiwara, *Spectroscopic Ellipsometry: Principles and Applications*, Wiley, 2007, section 3.2 (polarizers, compensators, photoelastic modulators and depolarizers).
 - H. G. Tompkins and E. A. Irene (eds.), *Handbook of Ellipsometry*, William Andrew, 2005, chapter 4 (optical components and the simple PCSA ellipsometer).
 - R. M. A. Azzam and N. M. Bashara, *Ellipsometry and Polarized Light*, North-Holland, 1977, section 5.2 (polarizing elements, light sources and detectors).
-- B. Johs, J. Hale, N. J. Ianno, C. M. Herzinger, T. Tiwald, J. A. Woollam, "Recent developments in spectroscopic ellipsometry for in-situ applications," *Proc. SPIE* **4449**, 41–57 (2001), [doi:10.1117/12.450108](https://doi.org/10.1117/12.450108) — source of the two-element compensator.
+- B. Johs, J. Hale, N. J. Ianno, C. M. Herzinger, T. Tiwald, J. A. Woollam, "Recent developments in spectroscopic ellipsometry for in-situ applications," *Proc. SPIE* **4449**, 41–57 (2001), [doi:10.1117/12.450108](https://doi.org/10.1117/12.450108). Source of the two-element compensator.
 - E. Hecht, *Optics*, 5th ed. (Pearson, 2017), section 8.4.3 (field of view of Glan-type polarizers).
-- G. Ghosh, "Dispersion-equation coefficients for the refractive index and birefringence of calcite and quartz crystals," *Opt. Commun.* **163**, 95–102 (1999) — wavelength dispersion of the birefringence of quartz.
-- B. Johs, "Regression calibration method for rotating element ellipsometers," *Thin Solid Films* **234**, 395–398 (1993) — making up for non-ideal components in calibration.
+- G. Ghosh, "Dispersion-equation coefficients for the refractive index and birefringence of calcite and quartz crystals," *Opt. Commun.* **163**, 95–102 (1999). Wavelength dispersion of the birefringence of quartz.
+- B. Johs, "Regression calibration method for rotating element ellipsometers," *Thin Solid Films* **234**, 395–398 (1993). Making up for non-ideal components in calibration.
 - Youngjoon Kim, "Snapshot Angle-Resolved Spectroscopic Ellipsometry Using Line-Scan Spectrometer and Back Focal Plane Spectral Interference," PhD thesis, Seoul National University, 2025, sections 4.4–4.5.
