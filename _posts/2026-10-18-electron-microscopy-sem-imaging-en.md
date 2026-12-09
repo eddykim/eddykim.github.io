@@ -11,7 +11,9 @@ description: An SEM has no lens that forms the image. What you end up seeing is 
 math: true
 ---
 
-[Post 3](/en/posts/electron-microscopy-beam-specimen-interaction/) established that one beam striking one point yields signals from very different depths. Characteristic X-rays came from nearly the whole interaction volume, backscattered electrons (BSE) from the upper third, and secondary electrons (SE) from within 5 nm of the surface (a value for metals). So how are those signals actually collected and turned into an image?
+Electron micrographs are black and white, yet they look three-dimensional. The outlines of particles stand out in white, and structures with large height differences stay sharp from top to bottom. Without any colour, where does this sense of depth come from?
+
+[Post 3](/en/posts/electron-microscopy-beam-specimen-interaction/) established that one beam striking one point yields signals from very different depths. Characteristic X-rays came from nearly the whole interaction volume, backscattered electrons (BSE) from the upper third, and secondary electrons (SE) from within 5 nm of the surface. The 5 nm is a value for metals. So how are those signals actually collected and turned into an image?
 
 Here the scanning electron microscope (SEM) parts ways with the optical microscope and the transmission electron microscope (TEM). An optical microscope has a lens that maps each point of the specimen onto a point of the image plane. An SEM has no such lens. Its objective only converges the beam to a point; it does not spatially resolve the signal leaving that point. The detector amounts to a current meter with no sense of direction.
 
@@ -27,7 +29,11 @@ Several things follow from this arrangement.
 
 No lens sets the magnification. Magnification is the screen size divided by the scanned width on the specimen. Shrinking the scan from 100 µm to 10 µm multiplies it by ten. Lens current only focuses, so the image rotation seen in [post 2](/en/posts/electron-microscopy-electron-optics/) stays decoupled from changing magnification in an SEM.
 
-Depth of field is large. The aperture semi-angle is a few milliradians, so the beam diverges slowly on either side of focus. A Korean SEM textbook gives the estimate $D \approx 0.2/(\alpha M)$ mm, where $\alpha$ is the aperture semi-angle in radians and $M$ the magnification. With a 50 µm aperture radius and a 10 mm working distance, $\alpha$ = 5 mrad, and the depth of field is 40 µm at 1,000× and 4 µm at 10,000×. For an optical objective of numerical aperture 0.9, the wave-optical term $\lambda/\mathrm{NA}^2$ alone is about 0.7 µm at 550 nm. At the same 1,000×, then, the SEM's depth of field is tens of times greater, and structures with large height differences stay sharp throughout. That is half of why a black-and-white SEM image looks three-dimensional. The other half, the shading, is the subject of section 3.
+Depth of field is large. The aperture semi-angle is a few milliradians, so the beam diverges slowly on either side of focus.
+
+How large is it? A Korean SEM textbook gives the estimate $D \approx 0.2/(\alpha M)$ mm, where $\alpha$ is the aperture semi-angle in radians and $M$ the magnification. With a 50 µm aperture radius and a 10 mm working distance, $\alpha$ = 5 mrad, and the depth of field is 40 µm at 1,000× and 4 µm at 10,000×. For an optical objective of numerical aperture 0.9, the wave-optical term $\lambda/\mathrm{NA}^2$ alone is about 0.7 µm at 550 nm. At the same 1,000×, therefore, the SEM's depth of field is tens of times greater.
+
+As a result, structures with large height differences stay sharp throughout. That is half of why a black-and-white SEM image looks three-dimensional. The other half, the shading, is the subject of section 3.
 
 Time builds the image. The brightness of one pixel is the number of electrons gathered during the dwell time the beam spent there. A 1024×768 frame takes 7.9 s at 10 µs per pixel and 0.8 s at 1 µs. Longer dwell improves the signal-to-noise ratio (SNR) but stretches the exposure, and specimen drift over that period smears the result. Noise, exposure time and drift trade against one another, and negotiating them is the daily work of running an SEM.
 
@@ -40,9 +46,11 @@ _Fig 1. Schematic of three detector types in an SEM chamber (not to scale). Seco
 
 Energy is what separates them. As post 3 showed, secondary electrons sit below 50 eV, while most backscattered electrons keep an energy close to the incident one. A few tens of eV bends easily in a field of a few hundred volts; a few tens of keV barely notices the same field.
 
-The Everhart–Thornley (ET) detector exploits that difference. Mounted off to the side with a grid held near $+200$ V, it draws in secondary electrons regardless of the direction they left the specimen, as the orange curves in Figure 1 show. Collection efficiency is high as a result, and even electrons emitted away from the detector are captured. Backscattered electrons travel straight, so only those heading toward the detector reach it, a small share. Secondaries generated where backscattered electrons leave the specimen or strike the pole piece and chamber walls are drawn in too, however, so an ET signal is a mixture carrying substantial backscatter information.
+The Everhart–Thornley (ET) detector exploits that difference. Mounted off to the side with a grid held near $+200$ V, it draws in secondary electrons regardless of the direction they left the specimen, as the orange curves in Figure 1 show. Collection efficiency is high as a result, and even electrons emitted away from the detector are captured.
 
-How do the collected electrons become a current signal? A few electrons of a few eV are far too weak to measure directly, so the ET detector converts them to light and amplifies that. The front grid, a Faraday cage, can be biased anywhere from −50 to +250 V. Electrons passing it are accelerated again by the +10 to 12 kV on the scintillator and strike it, producing light. The light travels down a light guide to a photomultiplier tube (PMT), where it becomes a large current (Figure 2). The ET detector, in short, amplifies the signal by turning electrons into light and light back into electrons.
+Backscattered electrons, by contrast, travel straight, so only those heading toward the ET detector enter it. The share they deliver directly is small. Secondaries generated where backscattered electrons leave the specimen surface, or where they strike the pole piece and chamber walls, are drawn in as well, however. An ET signal is a mixture carrying substantial backscatter information.
+
+How do the collected electrons become a current signal? A few electrons of a few eV are far too weak to measure directly. The ET detector converts them to light and amplifies that. The front grid, a Faraday cage, can be biased anywhere from −50 to +250 V. Electrons passing it are accelerated again by the +10 to 12 kV on the scintillator and strike it, producing light. The light travels down a light guide to a photomultiplier tube (PMT), where it becomes a large current (Figure 2). In the end, the ET detector amplifies the signal by turning electrons into light and light back into electrons.
 
 <img src="/assets/img/posts/electron-microscopy-sem-imaging/ext-everhart-thornley-detector.jpg" alt="Cross-section schematic of an ET detector with Faraday cage, scintillator, light guide and photomultiplier" width="700">
 _Fig 2. Cross-section schematic of an ET detector. Secondary electrons from the sample at lower right pass the Faraday cage (+200 V) and strike the scintillator (+10 kV); the light (hν) runs along the optical waveguide to the photocathode and dynodes of the photomultiplier at left, where it becomes a current. (Source: Emmanuel de Chambost (France), [Everhart-Thornley detector](https://commons.wikimedia.org/wiki/File:Everhart-Thornley_detector.JPG), public domain)_
@@ -63,7 +71,7 @@ Post 3 established that only secondary electrons generated within about 5 nm of 
 
 $$ \frac{\delta(\theta)}{\delta(0)} = \sec\theta $$
 
-Here $\delta(\theta)$ is the secondary electron yield of a face tilted by $\theta$, the number of secondaries emitted per incident electron, and $\delta(0)$ is the value for a flat face. The steeper the face, the more energy lands in the escape layer and the brighter that face appears.
+Here $\delta(\theta)$ is the secondary electron yield of a face tilted by $\theta$, the number of secondaries emitted per incident electron, and $\delta(0)$ is the value for a flat face. The steeper the face, the more energy lands in the escape layer, and the brighter that face appears by the same factor.
 
 <img src="/assets/img/posts/electron-microscopy-sem-imaging/en/fig2-edge-effect.png" alt="Secondary electron yield against tilt, and the tilt contrast appearing in a line scan across a trapezoidal feature" width="820">
 _Fig 3. Left: the $\sec\theta$ law from the path length through the escape layer (capped at six above 80°). Right: the signal from scanning a 200 nm high trapezoid with that law alone; it peaks at 2.44 times the flat level at the middle of each sidewall (±300 nm, tilt 65.8°). The edge effect at corners is not included._
@@ -76,7 +84,7 @@ The right panel reproduces a line scan from this law alone. Sweeping across a 20
 
 The edge effect proper appears at thin protrusions and sharp corners. There the interaction volume overlaps two or more free surfaces, so escape routes open in several directions at once. Particle edges burning out white in SEM photographs are this. It flatters the eye but troubles anyone measuring a linewidth, since the boundary becomes hard to place. That is why critical-dimension SEMs (CD-SEM) in semiconductor metrology carry dedicated algorithms for deciding a linewidth from the waveform.
 
-Most of the shading that makes a black-and-white micrograph look solid, then, comes from tilt contrast and the edge effect.
+Most of the shading that makes a black-and-white micrograph look solid comes from tilt contrast and the edge effect.
 
 ## 4. Why do heavy elements look bright, and how are topography and composition separated?
 
@@ -97,7 +105,7 @@ _Fig 4. Secondary electron (left) and backscattered electron (right) images of t
 
 The preceding sections covered what becomes visible. Sitting down at the instrument means choosing a few numbers. They interlock, so improving one degrades another. On what basis are they chosen?
 
-Raising the accelerating voltage shrinks the beam diameter, since resolution scales as $\lambda^{3/4}$ as post 2 showed and the wavelength falls. Gun brightness also rises in proportion to the voltage, putting more current into the same spot, and the relative energy spread $\Delta E/E$ falls, reducing chromatic aberration; both contribute substantially. But the interaction volume grows, as post 3 showed, so signal emerges from a wider region and fine surface detail is buried instead. Seeing the surface argues for lowering the voltage.
+Raising the accelerating voltage shrinks the beam diameter, since resolution scales as $\lambda^{3/4}$ as post 2 showed and the wavelength falls. Gun brightness also rises in proportion to the voltage, so the same spot carries more current. The relative energy spread $\Delta E/E$ falls as well, and the resulting drop in chromatic aberration is a large part of the gain. But the interaction volume grows, as post 3 showed, so signal emerges from a wider region and fine surface detail is buried instead. Seeing the surface argues for lowering the voltage.
 
 Shortening the working distance shortens the objective's focal length, lowering the spherical aberration coefficient and improving resolution. In-lens collection efficiency improves too. In exchange the aperture semi-angle grows, so depth of field suffers, and the specimen sits close enough to risk striking the lens.
 
@@ -122,28 +130,34 @@ _Fig 5. SEM image of an uncoated gemma of the red alga Hildenbrandia rivularis. 
 
 The traditional answer is a few nanometres of sputtered gold or platinum to provide a conductive path. It is simple, but it covers the surface irreversibly and can harm heat-sensitive specimens during deposition, and a thick or island-forming coating such as pure gold hides nanometre-scale structure. High-resolution work therefore uses only 1–2 nm of platinum, chromium or iridium.
 
-Another route exists. Balance the number of electrons arriving against the number leaving. The outgoing side is the sum of the secondary electron yield $\delta$ and the backscatter coefficient $\eta$. Call that sum the total yield $\sigma_T = \delta + \eta$, the number of electrons leaving per incident electron. Each incident electron then leaves a charge of $1-\sigma_T$ behind, and a total yield of exactly one leaves no net charge.
+Another route exists. Balance the number of electrons arriving against the number leaving. The outgoing side is the sum of the secondary electron yield $\delta$ and the backscatter coefficient $\eta$. Call that sum the total yield $\sigma_T = \delta + \eta$, the number of electrons leaving per incident electron. Each incident electron then leaves a charge of $1-\sigma_T$ behind. A total yield of exactly one leaves no net charge.
 
 <img src="/assets/img/posts/electron-microscopy-sem-imaging/en/fig3-charging-crossover.png" alt="Total electron yield against accelerating voltage and the two crossover points where charging vanishes" width="800">
 _Fig 6. Total yield of SiO₂ (solid) and PMMA (dashed) from the universal yield curve model with representative parameters. SiO₂ crosses one at 72 eV and 2.72 kV, PMMA at 66 eV and 1.54 kV. The shading marks where SiO₂ charges positive._
 
 The total yield rises at low voltage, peaks at a few hundred eV, and falls again. At low voltage the electron dumps its energy just below the surface and generates many escapable secondaries. At high voltage it penetrates deep, and the secondaries generated there cannot reach the surface. The escape-depth argument of post 3 carries straight over.
 
-The curve therefore crosses one twice, at a lower crossover $E_1$ and an upper crossover $E_2$. Between them $\sigma_T > 1$, more electrons leave than arrive, and the specimen charges positive (the shading in Figure 6); outside them $\sigma_T < 1$ and it charges negative. In the model curves of Figure 6 (the Lin–Joy universal yield curve with representative parameters), the upper crossover comes out at 2.72 kV for $\mathrm{SiO_2}$ and 1.54 kV for PMMA. Reported measurements are about 3.0 kV for quartz and about 1.6 kV for PMMA, with wide scatter between methods and specimens.
+The curve therefore crosses one twice, at a lower crossover $E_1$ and an upper crossover $E_2$. Between them $\sigma_T > 1$, more electrons leave than arrive, and the specimen charges positive. This is the shaded band in Figure 6. Outside them $\sigma_T < 1$ and the specimen charges negative.
+
+The model curves of Figure 6 are the Lin–Joy universal yield curve with representative parameters. In this model the upper crossover comes out at 2.72 kV for $\mathrm{SiO_2}$ and 1.54 kV for PMMA. Reported measurements are about 3.0 kV for quartz and about 1.6 kV for PMMA, with wide scatter between methods and specimens.
 
 Where does the usual 30 kV fall? At the arrow in Figure 6. For the $\mathrm{SiO_2}$ model, $\sigma_T$ is 0.32 there, so 68 % of the incoming electrons stay in the specimen. Even at 5 kV, 28 % stay. At 2 kV, by contrast, $\sigma_T$ is 1.20 and the specimen charges positive. That is why an insulator viewed at 30 kV blooms so quickly.
 
 What makes $E_2$ special is that it is stable. Drop slightly below it and the specimen charges positive, raising the surface potential, which recaptures secondary electrons and reduces the outgoing count until $\sigma_T$ returns to one. Rise slightly above and negative charging decelerates the incoming electrons, pulling their effective landing energy back toward $E_2$. Feedback acts in both directions, converging on $E_2$.
 
-This is what low-voltage SEM does. Working in the 1–2 kV range images insulators without any coating, which opens the way to viewing biological specimens, polymers and semiconductor photoresist in their original state. The cost is real. The electron wavelength lengthens and the diffraction limit worsens, chromatic aberration grows at low energy, and beam current falls with it. Chromatic aberration grows at low voltage, which is why the chromatic-aberration correctors of post 2 and the narrow energy spread of the cold field emission gun in [post 1](/en/posts/electron-microscopy-why-electrons/) pay off most in low-voltage SEM.
+This is what low-voltage SEM does. Working in the 1–2 kV range images insulators without any coating. This opens the way to viewing biological specimens, polymers and semiconductor photoresist in their original state.
+
+The cost is real. The electron wavelength lengthens and the diffraction limit worsens, chromatic aberration grows at low energy, and beam current falls, leaving the signal short. That is why the chromatic-aberration correctors of post 2 and the narrow energy spread of the cold field emission gun in [post 1](/en/posts/electron-microscopy-why-electrons/) pay off most in low-voltage SEM.
 
 ## Summary
 
 An SEM has no lens mapping specimen points onto image points. A scan circuit pairs time with position, and the detector gives each pixel a single brightness. The image is therefore black and white, and its magnification follows the scanned width. With an aperture semi-angle of a few milliradians, depth of field reaches tens of micrometres even at 1,000×.
 
-What becomes visible is decided by where the detector sits and how it is biased. An ET detector to the side with a positive grid draws in low-energy secondary electrons and shows topography; an annular detector around the axis takes only straight-travelling, high-energy backscattered electrons. The sum of its ring shows composition, and the difference between its two halves shows topography. Topographic contrast rests on the path through the escape layer lengthening as $\sec\theta$. That alone makes the sidewalls of a 200 nm trapezoid 2.44 times brighter than the flat, and the edge effect at corners adds on top. The solid look of a black-and-white micrograph comes from this deep focus and this shading.
+What becomes visible is decided by where the detector sits and how it is biased. An ET detector to the side with a positive grid draws in low-energy secondary electrons and shows topography; an annular detector around the axis takes only straight-travelling, high-energy backscattered electrons. The sum of its ring shows composition, and the difference between its two halves shows topography.
 
-On insulators the assumption that charge drains away fails. In the $\mathrm{SiO_2}$ model, 68 % of the incoming electrons stay at 30 kV. Lowering the voltage to near $E_2$ (2.72 kV in the model, about 3.0 kV measured), where the total yield passes one, balances electrons arriving against electrons leaving and permits imaging without a coating. That point is also stable under feedback. The detector chooses the contrast, and on an insulator the balance of charge chooses the voltage.
+Topographic contrast rests on the path through the escape layer lengthening as $\sec\theta$. That alone makes the sidewalls of a 200 nm trapezoid 2.44 times brighter than the flat, and the edge effect at corners adds on top. The solid look of a black-and-white micrograph comes from this deep focus and this shading.
+
+On insulators the assumption that charge drains away fails. In the $\mathrm{SiO_2}$ model, 68 % of the incoming electrons stay at 30 kV. The upper crossover $E_2$, where the total yield passes one, is 2.72 kV in the model and about 3.0 kV measured. Lower the voltage to near it, and electrons arriving balance electrons leaving, so the specimen can be imaged without a coating. That point is also stable under feedback. In the end, the detector chooses the contrast, and on an insulator the balance of charge chooses the voltage.
 
 That covers reading signals emitted from a specimen surface. From the next post onward the specimen is thinned until electrons pass through it. Post 5 constructs the diffraction pattern a thin crystal produces using the Ewald sphere, and shows how selecting the transmitted beam or a diffracted beam with the objective aperture separates bright field from dark field. How defects such as dislocations and grain boundaries appear in a TEM image is decided there.
 
