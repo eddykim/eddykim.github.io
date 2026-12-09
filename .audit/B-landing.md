@@ -33,7 +33,7 @@ written_by:    Opus 5
     되므로 설정을 주석 처리했다. 그 결과 그 세 URL은 이제 404다.
   - `/posts/`의 묶음 기준을 **카테고리 소분류**로 삼았다. 포스트에 "시리즈" 항목이 따로 없어
     이미 손으로 분류해 둔 소분류를 쓰고, 그 안에서 날짜 오름차순으로 세웠다.
-- 감사 동안 바꾸지 않을 파일: `_layouts/landing.html`, `index.html`, `assets/css/landing.css`,
+- 감사 동안 바꾸지 않을 파일: `_layouts/home.html`(11-08에는 landing.html), `index.html`, `assets/css/landing.css`,
   `_data/landing.yml`, `_tabs/tools.md`, `_tabs/tools-en.md`, `_tabs/posts.md`, `_tabs/posts-en.md`,
   `_tabs/`의 order만 고친 다섯 쌍, `_config.yml`의 `paginate` 주석.
 
