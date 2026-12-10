@@ -12,7 +12,7 @@ description: "Switching settings off one at a time on experimental data to find 
 math: true
 ---
 
-Reconstruct an experimental data set with the example settings of a public toolbox as they are, and it solves well. Yet if we change only the seed of the random order in which patterns are processed, roughly one run in four gives a completely different result. Why does the same data with the same settings collapse for some seeds? And how do we find the cause in experimental data, where there is no ground truth? These are the two questions of this post.
+Reconstruct an experimental data set with the real-space example settings of a public toolbox, PtyLab, and it solves well. Yet if we change only the seed of the random order in which patterns are processed, roughly one run in four gives a completely different result. Why does the same data with the same settings collapse for some seeds? And how do we find the cause in experimental data, where there is no ground truth? These are the two questions of this post.
 
 [Post 11](/posts/ptycho-experimental-fpm/) dealt with experimental data for Fourier ptychography. The main job there was to pin down the illumination geometry. We asked the data where the LEDs were, how much their brightness differed, and how much aberration the pupil carried.
 
@@ -22,7 +22,7 @@ At the end of post 11 we anticipated solutions in which the sample and the probe
 
 ## 1. What Does the Data Tell Us?
 
-Before the reconstruction, we first look at what the data tell us. The data come from the ptychographic optical coherence tomography experiment of Du et al. They are distributed as PtyLab example data. Du et al. illuminated a two-layer sample with 708.8 nm light and recorded 202 diffraction patterns with a camera 38.6 mm from the sample. The patterns are binned 4×4 to 364×364, and one binned pixel is 18.16 µm wide. The light passes through a 0.6 mm circular aperture before reaching the sample.
+Before the reconstruction, we first look at what the data tell us. The data come from the ptychographic optical coherence tomography experiment of Du et al. They are distributed as PtyLab example data. Du et al. illuminated a two-layer sample with 51 wavelengths from 708.8 to 802.8 nm in turn and recorded diffraction patterns with a camera 38.6 mm from the sample. The published data are the 202 patterns at the shortest wavelength, 708.8 nm. The patterns are binned 4×4 to 364×364, and one binned pixel is 18.16 µm wide. The data file gives an illumination diameter of 0.6 mm. According to the supplement of Du et al., the actual illumination was a beam of about 0.7 mm formed by imaging an iris onto the sample, deliberately made speckled by covering the iris with tape.
 
 What do these numbers give first? The pixel size in the sample plane. If propagation from the sample to the camera is treated as far-field (Fraunhofer), a camera position $$x_d$$ corresponds to the spatial frequency $$x_d/(\lambda z)$$. Here $\lambda$ is the wavelength and $z$ is the distance between the sample and the camera. The inverse of the frequency range covered by the full camera width $$N\Delta_d$$ is the width of the computational window in the sample plane. $N$ is the number of pixels along one side, and $$\Delta_d$$ is the camera pixel size. Dividing the window width by $N$ gives
 
@@ -32,7 +32,7 @@ $$
 
 One window is 1.51 mm wide, and the 0.6 mm probe occupies 145 pixels of it. More than half of the window around the probe is empty, so the sampling has room to spare.
 
-The 202 scan positions are spread in concentric rings within a circle of about 1.5 mm. The median distance to the nearest neighbour is 92.7 µm. The scan steps by 15 % of the probe diameter, so neighbouring positions overlap by 85 % in diameter and 80 % in area. The overlap condition from post 3 was around 60 % in diameter. These data exceed it comfortably.
+The 202 scan positions fill a circle of about 1.5 mm evenly in a sunflower-like Fermat spiral. The first and last positions coincide. The median distance to the nearest neighbour is 92.7 µm. The scan steps by 15 % of the probe diameter, so neighbouring positions overlap by 85 % in diameter and 80 % in area. The overlap condition from post 3 was 60–70 % in diameter, and a little over 70 % when the probe is also retrieved. These data exceed it comfortably.
 
 <img src="/assets/img/posts/ptycho-experimental-cpm/en/fig1-data-scan.png" alt="Log intensity of one diffraction pattern, the 202 scan positions with the 0.6 mm probe circle, and the distribution of total intensity per pattern with its median and the fixed value" width="950">
 _Fig 1. One diffraction pattern (left, log intensity), the scan positions and probe diameter (middle), and the distribution of total intensity per pattern (right), normalized by the brightest pattern._
@@ -45,17 +45,17 @@ $$
 
 For far-field conditions this should be much smaller than 1. So the experiment is not in the far field.
 
-Why, then, does the far-field model still work? Expanding the Fresnel diffraction integral, it becomes a Fourier transform of the exit wave multiplied by a quadratic phase $$\exp(i\pi r^2/\lambda z)$$. Here $r$ is the distance from the optical axis in the sample plane. The exit wave is the product of the sample and the probe, so if this quadratic phase is attached to the probe, the expression is identical to the far-field one. So the probe the algorithm finds is not the actual beam but the beam multiplied by the quadratic phase. We checked this identity against a direct sum of the Fresnel integral. The relative difference was $$10^{-14}$$. This is also why PtyLab puts a curvature phase into the initial probe.
+Why, then, does the far-field model still work? Expanding the Fresnel diffraction integral, it becomes a Fourier transform of the exit wave multiplied by a quadratic phase $$\exp(i\pi r^2/\lambda z)$$. Here $r$ is the distance from the optical axis in the sample plane. The exit wave is the product of the sample and the probe, so if this quadratic phase is attached to the probe, the expression is identical to the far-field one. So the probe the algorithm finds is not the actual beam but the beam multiplied by the quadratic phase. We checked this identity against a direct sum of the Fresnel integral. The relative difference was $$10^{-14}$$. PtyLab's examples likewise start from an initial probe with a curvature phase, because the probe to be recovered carries this quadratic phase together with the beam's own curvature.
 
-The right panel of Fig 1 shows the total intensity measured in each pattern. The darkest pattern is 16 % of the brightest, and the median is 50 %. The sample absorbs light differently at each position. This distribution returns in section 4.
+The right panel of Fig 1 shows the total intensity measured in each pattern. The darkest pattern is 16 % of the brightest, and the median is 50 %. This is because the sample reflects a different amount of light at each position. This distribution returns in section 4.
 
 ## 2. Why Do the Same Settings Give Different Results?
 
-First, we look at what PtyLab's example setting does. Its engine is mPIE. At each position it applies the rPIE update of [post 4](/posts/ptycho-probe-ambiguity-raster-rpie/), with $\alpha$ = 0.1 on the sample side and a step of 0.25. Then, with 5 % probability per position, it adds the momentum step of [post 5](/posts/ptycho-momentum-difference-map/). The momentum has a friction of 0.7 and a feedback of 0.3.
+First, we look at what PtyLab's example setting does. This setting is taken from PtyLab's general real-space example script. That script runs seven rounds of 50 iterations, switching on a distance-searching autofocus (TV autofocus) in odd rounds and l2 regularization in even rounds. Here the autofocus is off and only two rounds are run. PtyLab's reflection tutorial that comes with these data uses different settings. Its engine is mPIE. At each position it applies the rPIE update of [post 4](/posts/ptycho-probe-ambiguity-raster-rpie/), with $\alpha$ = 0.1 on the sample side and a step of 0.25. Then, with 5 % probability per position, it adds the momentum step of [post 5](/posts/ptycho-momentum-difference-map/). The momentum has a friction of 0.7 and a feedback of 0.3.
 
-The patterns are taken in order for the first two iterations and shuffled every iteration afterwards. Several constraints are applied at the end of each iteration. The probe amplitude is smoothed slightly, and the probe's centre of mass is moved to the window centre every 10 iterations. The total probe power $$\sum \lvert P \rvert^2$$ is also fixed to the total intensity of the brightest pattern. Here $P$ is the probe. Two rounds of 50 iterations are run, and the second round adds l2 regularization. This regularization multiplies the sample and the probe by 0.99 every iteration.
+The patterns are taken in order for the first two iterations of the first round and shuffled every iteration afterwards. Several constraints are applied at the end of each iteration. The probe amplitude is smoothed slightly, and the probe's centre of mass is moved to the window centre every 10 iterations. The total probe power $$\sum \lvert P \rvert^2$$ is also fixed to the total intensity of the brightest pattern. Here $P$ is the probe. Here, two rounds of 50 iterations are run, and the second round adds l2 regularization. This regularization multiplies the sample and the probe by 0.99 every iteration.
 
-We ran this setting with only the random seed changed, from 0 to 19. The shuffled order and the moments at which momentum is applied follow the seed. How is the result judged? As in post 11, the measure available without ground truth is the data error. Here we follow PtyLab's definition. For each pattern, the difference between the measured and modelled intensities is divided by the measured total intensity, and the result is summed over the 202 patterns.
+We ran this setting with only the random seed changed, from 0 to 19. The shuffled order and the moments at which momentum is applied follow the seed. How is the result judged? As in post 11, the first measure to rely on without ground truth is the data error. Here we follow PtyLab's definition. For each pattern, the difference between the measured and modelled intensities is divided by the measured total intensity, and the result is summed over the 202 patterns.
 
 $$
 E = \sum_{j=1}^{202} \frac{\sum_{\mathbf{q}} \lvert I_j(\mathbf{q}) - \lvert \Psi_j(\mathbf{q}) \rvert^2 \rvert}{\sum_{\mathbf{q}} I_j(\mathbf{q})}
@@ -70,26 +70,26 @@ The red dots in the left panel of Fig 2 are the default setting. Fifteen of the 
 
 What does a failed solution look like? In the right panels of Fig 2, the successful sample shows the bars of the test target clearly, and the probe is a mottled disc. In the failed reconstruction the probe has shrunk to a thin arc along the aperture edge or a few points. The sample is filled with a pattern resembling the scan grid. This is not a solution in which the sample and probe swap roles. It is one in which the probe has collapsed and the sample has been forced to take over its share.
 
-Does another implementation behave the same way? Our own mPIE does. With the same default setting, seeds 0–11 give seven successes and five collapses of the same form. The collapsing seeds differ from PtyLab's because the random sequences differ. The failure is therefore a property of the setting, not a bug in one implementation.
+Does another implementation behave the same way? Our own mPIE does. With the same default setting, seeds 0–11 give seven successes and five collapses of the same form. The collapsing seeds differ from PtyLab's because the random numbers are drawn in a different order and the details of the implementation differ. The failure is therefore a property of the setting, not a bug in one implementation.
 
 ## 3. What Can Be Switched Off to Prevent the Collapse?
 
 How do we find the cause? The simplest way is to switch settings off one at a time. We changed one thing at a time, ran it with seeds 0–2, and compared with the default. Using several seeds matters. The default setting also succeeds with seed 1. So a variant that succeeds on a single seed cannot be said to have fixed the cause.
 
-<img src="/assets/img/posts/ptycho-experimental-cpm/en/fig3-ablation.png" alt="Matrix of twelve variants, each with one setting switched off or changed, run with seeds 0, 1 and 2 and coloured by correlation with the reference reconstruction" width="600">
-_Fig 3. Variants with one setting changed (rows) against seeds (columns). The colour and number in each cell are the correlation with the reference reconstruction. Green is success, red is failure._
+<img src="/assets/img/posts/ptycho-experimental-cpm/en/fig3-ablation.png" alt="Matrix of the default setting and ten variants with settings switched off or changed, run with seeds 0, 1 and 2 and coloured by correlation with the reference reconstruction" width="600">
+_Fig 3. Variants with settings changed (rows; the bottom three also switch off power correction) against seeds (columns). The colour and number in each cell are the correlation with the reference reconstruction. Green is success, red is failure._
 
 Fig 3 shows the result. Switching off probe smoothing, centre-of-mass alignment or l2 regularization leaves the collapse in place, on the same seeds and in the same form as the default. An initial probe without curvature, or a sequential order, makes all three seeds collapse. Only one switch changed the outcome: the one that fixes the total probe power. Turning it off alone makes all three seeds succeed. With 20 seeds, all twenty succeed (blue squares in Fig 2).
 
 Do the variants affect one another? With power correction off, removing the curvature or using a sequential order now succeeds. Curvature and random order were not needed in themselves. They lowered the chance of collapse while power correction was on. Experiments that switch off one thing at a time easily miss interactions like this. Once a suspicious knob is found, the other settings should be switched off again with that knob off.
 
-There is one exception. Switching the engine to ePIE, which has no momentum, leaves the error near 100 regardless of power correction. The target is visible in the sample, but round ring marks overlap it. The probe in this data set is mottled like the diffuser probe that rPIE could not solve in post 4. In post 5 it was the small early steps that solved such a probe. Here the bundle of mPIE settings plays that role. We do not pursue this branch further in this post.
+There is one exception. Switching the engine to ePIE, which has no momentum, leaves the error near 100 regardless of power correction. The target is visible in the sample, but round ring marks overlap it. The probe in this data set is mottled like the diffuser probe that rPIE could not solve in post 4. In post 5 it was the small early steps that solved such a probe. Here the bundle of mPIE settings appears to play that role. We do not pursue this branch further in this post.
 
 ## 4. What Does Power Correction Do Twice?
 
 Why does power correction exist? It is the guard against the scale exchange of post 4. Multiplying the sample by $c$ and dividing the probe by $c$ leaves the product unchanged. So the data cannot fix the scale of either. That is why the total probe power is tied to a single value.
 
-Which value? PtyLab uses the total intensity of the brightest pattern. Far-field propagation conserves energy, so the total intensity of a pattern equals the total intensity of the exit wave, $$\sum \lvert O P \rvert^2$$. Here $O$ is the sample. If the sample does not add light ($$\lvert O \rvert \le 1$$), this cannot exceed $$\sum \lvert P \rvert^2$$. So the brightest pattern is a position where the sample lost almost no light, and it is a natural estimate of the probe power. For this data set the value is $$1.77\times 10^7$$.
+Which value? PtyLab uses the total intensity of the brightest pattern. Far-field propagation conserves energy, so the total intensity of a pattern equals the total intensity of the exit wave, $$\sum \lvert O P \rvert^2$$. Here $O$ is the sample. If the sample does not add light ($$\lvert O \rvert \le 1$$), this cannot exceed $$\sum \lvert P \rvert^2$$. So, taking the largest $$\lvert O \rvert$$ as 1, the brightest pattern is where the sample returned the most light, and it is a natural estimate of the probe power. For this data set the value is $$1.77\times 10^7$$.
 
 This switch, however, acts in two places. It sets the probe power to that value at the start of a round, and it sets it again at the end of every iteration. The initial probe is a circle of amplitude 1, so its total power is $$1.64\times 10^4$$. That is 0.00093 times the fixed value. Turning the switch on fixes the power every iteration, and it also starts the reconstruction a thousand times brighter. Which of the two is the problem?
 
@@ -102,7 +102,7 @@ What if we vary the starting power more finely? The left panel of Fig 4 shows th
 
 Our own mPIE shows the same trend. Starting dim with per-iteration fixing, all twelve runs succeed. Starting dim without fixing, all six succeed. Starting at 3 times, only one of six succeeds.
 
-What about fixing the power every iteration? It did no harm. With fixing switched off entirely, the total probe power drifts to a little over 30 times the fixed value during the two rounds. The sample darkens accordingly. Even so, the data error stays at 64–65. The scale exchange that post 4 called harmless actually happens here. The problem was not tying down the scale but where the reconstruction started.
+What about fixing the power every iteration? It did no harm. With fixing switched off entirely, the total probe power drifts to around 30 times (27–35 times) the fixed value during the two rounds. The sample darkens accordingly. Even so, the data error stays around 64 (63.5–65.5). The scale exchange that post 4 called harmless actually happens here. The problem was not tying down the scale but where the reconstruction started.
 
 ## 5. Why Does a Bright Start Collapse?
 
@@ -135,7 +135,7 @@ From here on is interpretation. If the sample stays nearly flat after a bright s
 
 Confirming this interpretation would require matching, over many more seeds, the moment the rings double with the moment momentum is applied. What is certain is the observation itself. On the same seed, with only the starting power of the first sweep differing, the outcomes diverged.
 
-In post 5, too, it was the first few small steps that solved the diffuser probe. Here again, the first sweep decided the result. In a reconstruction with an unknown probe, the first few iterations decide which valley the solution enters. The iterations after that only descend it.
+In post 5, too, it was the first few small steps that solved the diffuser probe. Here again, the first sweep decided the result. In a reconstruction with an unknown probe, the first few iterations largely decide which valley the solution enters.
 
 ## 6. What Had to Be Matched in Our Own Implementation?
 
@@ -146,9 +146,9 @@ The setting this post recommends is to start dim from the plain circle probe and
 <img src="/assets/img/posts/ptycho-experimental-cpm/en/fig6-own-final.png" alt="Sample amplitude, sample phase, probe amplitude and probe phase reconstructed by our own implementation from a dim start" width="950">
 _Fig 6. Reconstruction from our own implementation (dim start, power fixed every iteration, seed 0): sample amplitude and phase, probe amplitude and phase._
 
-The sample amplitude in Fig 6 shows the bars of the test target, with thin crack-like lines overlaid behind them. The two-layer sample was approximated by a single transmission function, so structure from the other layer may have leaked in.
+Besides the bars and the cross of the test target, the sample amplitude in Fig 6 shows oblique striped pieces and a long rectangular frame overlaid on them. In the layer-resolved reconstruction of Du et al., these belong to the other layer. The two-layer sample was approximated by a single (reflection) function, so the two layers appear together in one image. The thin crack-like lines in the background also appear in their reconstruction of the top layer.
 
-The sample phase carries a large tilt. This comes from the phase-ramp ambiguity of post 4. The measurements cannot decide whether this tilt belongs to the sample or the probe. The probe is a mottled disc, and its phase shows concentric fringes. This is the quadratic phase from section 1, taken on by the probe.
+The sample phase carries a large tilt. This comes from the phase-ramp ambiguity of post 4. The measurements cannot decide whether this tilt belongs to the sample or the probe. The probe is a mottled disc, and its phase shows concentric fringes. This is the quadratic phase of section 1 together with the beam's own curvature, taken on by the probe.
 
 There was one trap along the way. Centre-of-mass alignment is the constraint that moves the probe to the window centre. At first we moved only the probe and its momentum. But moving only the probe changes its position relative to the sample. That is the same as deliberately adding a position error to every pattern. For the product to stay unchanged, the sample, its momentum, and the previous values that the momentum refers to must all be moved by the same amount. On synthetic data, moving them together leaves the error unchanged, while moving only the probe raises the error by 29 over 169 patterns.
 
@@ -160,18 +160,18 @@ Fixing the power can thus hide other defects. Running once with the binding cons
 
 With the same data and the same settings, changing only the seed made the reconstruction collapse about one time in four. The collapsed solutions had data errors near 120, clearly separated from the 64 of the successful ones. Even without ground truth, judging them was easy.
 
-Switching settings off one at a time showed that a single switch, the one that fixes the probe power, decided the outcome. Splitting that switch in two showed that the cause was not the per-iteration fixing but the starting power. Starting at 0.3 times the fixed value or below, every run on seeds 0–5 succeeded. At 1 and 3 times, close to half collapsed.
+Switching settings off one at a time showed that a single switch, the one that fixes the probe power, decided the outcome. Splitting that switch in two showed that the cause was not the per-iteration fixing but the starting power. Starting at 0.3 times the fixed value or below, every run on seeds 0–5 succeeded. At 1 times one run in three collapsed, and at 3 times half did.
 
 The reason lies in the update rule. The product of sample and probe does not know the scale. But the rPIE update uses the measured amplitude directly, so changing the probe scale $s$ changes its form. With a dim start, the first sweep redraws the sample from the measurements. With a bright start, the sample is left almost as it is and the probe absorbs the mismatch. On the same seed, this one difference made the probe either a disc or a collapsed arc along the edge.
 
 The scale ambiguity is harmless to the solution but not to the path toward it. When an experimental reconstruction wavers with the seed, the starting point is worth suspecting before the update rule.
 
-Post 13 reconstructs the two layers of this data set separately. It applies the multislice model of post 9 to experimental data and also covers data taken at several wavelengths and finding the distance to the sample from the data.
+Post 13 asks how well the distance to the sample and the spacing of the two layers in these data are determined by the data. It tests the multislice model of post 9 on experimental data.
 
 ## References
 
 - M. Du, L. Loetgering, K. S. E. Eikema, S. Witte, "[Ptychographic optical coherence tomography](https://doi.org/10.1364/OL.416144)," *Optics Letters* 46(6), 1337 (2021). The experiment that recorded the data used here.
-- L. Loetgering et al., "[PtyLab.m/py/jl: a cross-platform, open-source inverse modeling toolbox for conventional and Fourier ptychography](https://doi.org/10.1364/OE.485370)," *Optics Express* 31(9), 13763 (2023). The toolbox and example settings used as the reference implementation, including absorbing the Fresnel quadratic phase into the probe.
+- L. Loetgering et al., "[PtyLab.m/py/jl: a cross-platform, open-source inverse modeling toolbox for conventional and Fourier ptychography](https://doi.org/10.1364/OE.485370)," *Optics Express* 31(9), 13763 (2023). The toolbox used as the reference implementation, and absorbing the Fresnel quadratic phase into the probe (Sec. 3.1). The example settings are in example_scripts/exampleReconstructionCPM.py of PtyLab.py 0.3.7.
 - A. M. Maiden, J. M. Rodenburg, "[An improved ptychographical phase retrieval algorithm for diffractive imaging](https://doi.org/10.1016/j.ultramic.2009.05.012)," *Ultramicroscopy* 109(10), 1256–1262 (2009). ePIE.
 - A. Maiden, D. Johnson, P. Li, "[Further improvements to the ptychographical iterative engine](https://doi.org/10.1364/OPTICA.4.000736)," *Optica* 4(7), 736–745 (2017). rPIE and mPIE.
 - Data: M. Du, [ptyLab example data](https://doi.org/10.6084/m9.figshare.14915628) (figshare, CC BY 4.0), TwoLayer_bin4.hdf5.

@@ -1,9 +1,9 @@
-"""12편의 참고 실행: PtyLab(Loetgering 등 2023, pip install ptylab, 0.3.7 에서 확인)의 예제 설정으로 TwoLayer 를 복원한다.
+"""12편의 참고 실행: PtyLab(Loetgering 등 2023, pip install ptylab, 0.3.7 에서 확인)의 일반 실공간 예제(example_scripts/exampleReconstructionCPM.py) 설정을 바탕으로 TwoLayer 를 복원한다.
 본문 2–4절의 PtyLab 결과(시드 20개, 소거 행렬, 출발 세기 훑기)가 이 스크립트에서 나왔다. 한 번에 10분 안팎(CPU).
 
   python run_ptylab.py <변형> <시드> [라운드 = 2]        → data/runs/ptylab_<변형>_s<시드>.npz
 변형은 + 로 잇는다(파일 이름에서는 _ 로 바뀐다).
-  base        예제 설정 그대로 (mPIE 50 반복 × 라운드, 짝수 라운드에 l2, 세기 맞춤 켬)
+  base        예제 설정 바탕 (mPIE 50 반복 × 라운드, 짝수 라운드에 l2, 세기 맞춤 켬; 예제의 7라운드·TV 자동초점은 쓰지 않음)
   nosmooth    프로브 진폭 매끄럽게 하기 끔
   nocom       무게중심 맞춤 끔
   nol2        l2 정규화 끔
