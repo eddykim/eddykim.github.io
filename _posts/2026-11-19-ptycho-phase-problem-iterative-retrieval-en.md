@@ -13,7 +13,7 @@ math: true
 
 Light and electron waves carry both an amplitude and a phase. Yet every camera and detector records only intensity, the squared amplitude. From a record that keeps only brightness, can the lost phase be recovered?
 
-[Post 1](/en/posts/ptycho-computational-imaging-inverse-problem/) dealt with measurements that are linear in the unknowns, $y = Ax$. Here $x$ is the unknown, $y$ is the measurement, and $A$ is the matrix describing the measurement process. Noise wrecked the naive inversion, but every component of the unknown was at least present in the measurement at some strength. This post is about what happens when that premise fails.
+[Post 1](/en/posts/ptycho-computational-imaging-inverse-problem/) dealt with measurements that are linear in the unknowns, $y = Ax$. Here $x$ is the unknown, $y$ is the measurement, and $A$ is the matrix describing the measurement process. Noise wrecked the naive inversion, but every singular component of the unknown was at least present in the measurement at some strength. This post is about what happens when that premise fails.
 
 Visible light oscillates more than $10^{14}$ times per second. No detector can follow the phase of that oscillation. So the measurement becomes $y = \lvert Ax \rvert^2$, and the phase disappears from it entirely.
 
@@ -60,7 +60,7 @@ A unique answer requires enough measurements. How finely must the diffraction pa
 
 Start by counting. If the object fits inside $s \times s$ pixels and is complex, there are $2s^2$ unknowns. The diffraction pattern supplies $N \times N$ intensities, that is, $N^2$ real numbers. So at least $N^2 \ge 2s^2$ is needed. The area of the computational box divided by the area of the support the object occupies is called the oversampling ratio $\sigma$. In terms of this ratio, $\sigma \ge 2$ is a necessary condition. A real object has half as many unknowns, but its intensity is also centrosymmetric, which halves the independent measurements. So the conclusion is the same.
 
-Sampling theory gives a stricter criterion. Rodenburg and Maiden put it this way. Intensity is amplitude squared, so the fastest fringe in the amplitude becomes a fringe twice as fast in the intensity. In real space it is the same statement. As the left of Fig. 4 shows, the autocorrelation is twice as wide as the object in each direction. To sample the intensity at the Nyquist rate (see [Metrology Image Processing 1](/en/posts/imgproc-sampling-noise-model/)), the object must fit within half the computational box along each axis, which is $\sigma \ge 4$ in area. The uniqueness result summarized by Shechtman and colleagues likewise says that $2N-1$ samples per axis suffice.
+Sampling theory gives a stricter criterion. Rodenburg and Maiden put it this way. Intensity is amplitude squared, so the fastest fringe in the amplitude becomes a fringe twice as fast in the intensity. In real space it is the same statement. As the left of Fig. 4 shows, the autocorrelation is twice as wide as the object in each direction. To sample the intensity at the Nyquist rate (see [Metrology Image Processing 1](/en/posts/imgproc-sampling-noise-model/)), the object must fit within half the computational box along each axis, which is $\sigma \ge 4$ in area. The uniqueness result summarized by Shechtman and colleagues likewise says that $2s-1$ samples per axis suffice.
 
 What happens in between, for $2 < \sigma < 4$? The object size was varied, with eight random starts for each size.
 

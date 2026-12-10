@@ -44,7 +44,7 @@ Fig 1 is a toy that shows how momentum behaves in general. It is not the mPIE up
 
 Does Maiden's prescription solve the diffuser? The first step was to follow it as given. Maiden's values are $\alpha = 0.05$, $\beta = 1$, $T = 30$, $\eta = 0.9$ and $\gamma_{\text{obj}} = 0.2$. Here $\alpha$ is the weighting constant in the rPIE denominator from Post 4, Section 3, and $\beta$ is the same kind of constant for the probe update. With these values mPIE reaches an error of 0.018–0.023 on the diffuser in all five runs. Against rPIE's 0.99, the remedy works.
 
-But mPIE changes two things relative to rPIE. It adds momentum, and it reduces the specimen step from 1 to 0.2. Which one did the work? Removing momentum and changing only the steps answers this. Three things were varied: the specimen step $\gamma_{\text{obj}}$, the probe step $\gamma_{\text{prb}}$, and the form of the probe update $\beta$. A $\beta$ of 1 gives the ePIE-form update, and 0.1 the rPIE form. Each of the three was set to two values, and the eight combinations were run with three pattern orders.
+But mPIE changes two things relative to rPIE. It adds momentum, and it reduces the specimen step from 1 to 0.2. Which one did the work? Removing momentum and changing only the steps answers this. Three things were varied: the specimen step $\gamma_{\text{obj}}$, the probe step $\gamma_{\text{prb}}$, and the form of the probe update $\beta$. A $\beta$ of 1 gives the ePIE-form update, and 0.1 the rPIE form (Post 4's rPIE used $\beta = 1$, the ePIE form, for the probe). Each of the three was set to two values, and the eight combinations were run with three pattern orders.
 
 | Specimen step $\gamma_{\text{obj}}$ | Probe step $\gamma_{\text{prb}}$ | Probe update $\beta$ | Specimen error after 300 it. |
 |---|---|---|---|
@@ -114,7 +114,7 @@ Here the numerator takes every exit wave that illuminated the pixel, undoes the 
 
 $$ \Psi \leftarrow \Psi + P_F\!\left(2P_O\Psi - \Psi\right) - P_O\Psi $$
 
-How does this step relate to the algorithms of Post 2? In terms of reflections $R = 2P - I$, this equals $\tfrac{1}{2}(R_F R_O + I)\Psi$. Here $I$ is the identity operation, which changes nothing. Computing one step both ways agrees to $10^{-16}$. It has the same form as RAAR with $\beta = 1$, written $\tfrac{1}{2}(R_s R_m + I)$ in Post 2. The order of the two sets, however, is swapped, so the measurement (Fourier) reflection comes last. DM is Post 2's HIO-family algorithm applied to the two sets of ptychography.
+How does this step relate to the algorithms of Post 2? In terms of reflections $$R_F = 2P_F - I$$ and $$R_O = 2P_O - I$$, this equals $\tfrac{1}{2}(R_F R_O + I)\Psi$. Here $I$ is the identity operation, which changes nothing. Computing one step both ways agrees to $10^{-16}$. It has the same form as RAAR with $\beta = 1$, written $\tfrac{1}{2}(R_s R_m + I)$ in Post 2. The order of the two sets, however, is swapped, so the measurement (Fourier) reflection comes last. DM is Post 2's HIO-family algorithm applied to the two sets of ptychography.
 
 A few things follow from this structure. There is no step size and no momentum. In the form above, $\beta$ is fixed at 1. There is no position order either, so the same input always gives the same answer.
 

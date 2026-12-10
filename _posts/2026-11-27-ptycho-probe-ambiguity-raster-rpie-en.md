@@ -61,7 +61,7 @@ _Fig 2. From the top, the regular grid, the grid jittered by ±1 pixel and the F
 
 The error image of the regular grid shows a clear dot pattern at 8-pixel spacing. In the error spectrum, the bins at the grid frequency and its harmonics make up only 1 % of all bins. Yet they hold 34 % of the error power. For the jittered grid and the Fermat spiral that share is 1 %, the same as the bin fraction, so nothing is concentrated there.
 
-The size of the error also differs by a factor of a hundred. When the probe is given, all three scans reach the same error of 0.0004–0.0006. This shows that the pattern comes from the freedom in the probe.
+The size of the error also differs by a factor of a hundred. When the probe is given, all three scans reach the same error of 0.00035–0.00062. This shows that the pattern comes from the freedom in the probe.
 
 The data residual column is the relative difference between the measured diffraction amplitudes and those recomputed from the reconstructed specimen and probe. The regular grid's residual is at the same level as the other two scans. The reconstruction explains the data as well as the others do, yet the specimen is a hundred times more wrong. Nothing in the measurement reveals that this reconstruction is wrong, and that is exactly what an ambiguity is. Indeed, two runs with different orders stopped at different answers, with errors of 0.045 and 0.057. Since the data cannot choose between them, the starting point and the path of the updates decide the answer.
 
@@ -73,7 +73,7 @@ The jittered grid did show a different kind of failure, though. In about four of
 
 This kind of stagnation differs in nature from an ambiguity. The residual is large, so the data does report the failure. In these calculations, rerunning with a different order got out of it. The Fermat spiral never stagnated over twelve orders. These calculations do not explain why stagnation is frequent on the jittered grid alone.
 
-Which scan, then, is used in practice? The scan used by Odstrčil and colleagues and by PtyLab is the Fermat spiral. They cite Huang and colleagues. The points on the spiral have nearly uniform spacing to their neighbours, yet do not repeat in any direction. It removes periodicity while keeping the overlap as even as a grid. In a simulation by Kandel and colleagues, a reconstruction from a regular-grid scan degraded when photons were very few ($$10^3$$). They attributed the cause to this raster grid artifact.
+Which scan, then, is used in practice? The scan used by Odstrčil and colleagues and by PtyLab is the Fermat spiral. They cite Huang and colleagues. The points on the spiral have nearly uniform spacing to their neighbours, yet do not repeat in any direction. It removes periodicity while keeping the overlap as even as a grid. In a simulation by Kandel and colleagues, a reconstruction from a regular-grid scan degraded when the total probe intensity was only $$10^3$$ photons. They attributed the cause to this raster grid artifact.
 
 ## 3. Why Is ePIE Slow?
 

@@ -13,7 +13,7 @@ math: true
 
 9편까지 이 시리즈는 시편을 보았다. 위상 영상이 참 시편과 얼마나 닮았는지를 오차 하나로 쟀고, 그 오차가 0.01이면 좋은 복원이라고 했다. 이번 편은 그 영상에서 숫자를 읽는다.
 
-타이코그래피는 이 질문에 답할 재료를 이미 갖고 있다. 복원 결과가 세기가 아니라 복소수, 곧 진폭과 위상이기 때문이다. Tanksalvala 등은 2021년에 이 점을 극자외선(extreme ultraviolet, EUV) 반사 측정에 썼다. 그들은 시편을 여러 각도로 기울여 가며 반사 타이코그래피로 복소 반사율 영상을 얻었다. 그리고 그 영상에서 패턴마다 층 두께와 도핑 농도를 풀었다. 이름은 위상 민감 이미징 반사계(phase-sensitive imaging reflectometer)다.
+타이코그래피는 이 질문에 답할 재료를 이미 갖고 있다. 복원 결과가 세기가 아니라 복소수, 곧 진폭과 위상이기 때문이다. Tanksalvala 등은 2021년에 이 점을 극자외선(extreme ultraviolet, EUV) 반사 측정에 썼다. 그들은 시편을 여러 각도로 기울여 가며 반사 타이코그래피로 복소 반사율 영상을 얻었다. 그리고 그 영상에서 패턴마다 층 두께를 풀고 도핑 농도의 상한을 정했다(분포 모양은 SIMS에서 빌렸다). 이름은 위상 민감 이미징 반사계(phase-sensitive imaging reflectometer)다.
 
 이번 편의 질문은 넷이다. 왜 극자외선이고, 왜 반사인가? 시편을 기울이면 회절 무늬는 어떻게 일그러지고, 그것을 어떻게 펴는가? 위상을 알면 진폭만 알 때보다 무엇을 더 잴 수 있는가? 그리고 투과에서는 복소 투과율 하나로 물질을 가를 수 있는가? 계산은 Tanksalvala 등의 조건을 본떠 파장 29.3 nm, 입사각 21–25도에서 했다. 광학 상수는 CXRO의 Henke 표를 썼다.
 
@@ -41,7 +41,7 @@ _그림2. 29.3 nm에서 계산한 s 편광 반사율과 반사 위상. 21–25�
 
 Si는 스침각 15도에서 반사율이 77 %이지만 25도에서 9 %, 40도에서 1 %로 떨어진다. 자연 산화막 1.5 nm만 얹어도 21도의 반사율이 35 %에서 23 %로 바뀐다. 막 두께 1.5 nm가 반사율을 12 %포인트 움직이는 것이다. 극자외선 반사가 얇은 막에 예민한 이유다. 그림1(E, F)의 곡선과 견주면 자릿수와 모양이 맞는다.
 
-다만 이 계산값을 그대로 믿을 수는 없다. Henke 표는 50–30,000 eV용으로 만들어졌고, 29.3 nm(42 eV)는 그 아래라 정확도가 떨어진다. Si와 Al은 이 구간을 실측으로 대체했다. 하지만 산화물과 질화물은 원소별 값의 합성이라 더 부정확하다. 실제 측정은 Tanksalvala 등처럼 측정값 자체를 기준으로 삼는다. 이 글의 수치는 경향을 보이는 계산이다.
+다만 이 계산값을 그대로 믿을 수는 없다. Henke 표는 50–30,000 eV용으로 만들어졌고, 29.3 nm(42 eV)는 그 아래라 정확도가 떨어진다. CXRO 데이터베이스는 이후 Si와 Al의 이 구간 값을 실측으로 바꿨다. 하지만 산화물과 질화물은 원소별 값의 합성이라 더 부정확하다. 실제 측정은 Tanksalvala 등처럼 측정값 자체를 기준으로 삼는다. 이 글의 수치는 경향을 보이는 계산이다.
 
 오른쪽 위상 곡선도 보자. 스침각 0도에서는 모든 물질이 180도에서 출발한다. 아주 비스듬한 빛은 무엇에 닿든 거의 완전히 반사되며 부호가 뒤집힌다. 각을 세울수록 물질마다 위상이 갈라진다. 23도에서 Si는 17도, SiO$_2$ 는 90도, Si$_3$N$_4$ 는 98도다. Tanksalvala 등이 21–25도를 고른 것은 이 갈라짐 때문이다. 이 구간에서는 반사율이 아직 몇 %는 남아 광자를 모을 수 있으면서, 물질 사이의 차이는 크다.
 
@@ -213,4 +213,5 @@ Eschen 등은 프로브가 측정 중에 조금씩 변하는 것까지 모형에
 - M. Tanksalvala, C. L. Porter, Y. Esashi, B. Wang, N. W. Jenkins, Z. Zhang, G. P. Miley, J. L. Knobloch, B. McBennett, N. Horiguchi, S. Yazdi, J. Zhou, M. N. Jacobs, C. S. Bevis, R. M. Karl Jr., P. Johnsen, D. Ren, L. Waller, D. E. Adams, S. L. Cousin, C.-T. Liao, J. Miao, M. Gerrity, H. C. Kapteyn, M. M. Murnane, "[Nondestructive, high-resolution, chemically specific 3D nanostructure characterization using phase-sensitive EUV imaging reflectometry](https://doi.org/10.1126/sciadv.abd9667)," *Science Advances* 7(5), eabd9667 (2021). 위상 민감 이미징 반사계, 기울어진 평면 보정, 각도별 위상 차의 맞춤, 64×172 nm 화소와 2 Å 축 방향 정밀도.
 - W. Eschen, L. Loetgering, V. Schuster, R. Klas, A. Kirsche, L. Berthold, M. Steinert, T. Pertsch, H. Gross, M. Krause, J. Limpert, J. Rothhardt, "[Material-specific high-resolution table-top extreme ultraviolet microscopy](https://doi.org/10.1038/s41377-022-00797-6)," *Light: Science & Applications* 11, 117 (2022). 13.5 nm 투과 타이코그래피, 산란 지수 δ/β로 물질 가르기, 혼합 상태 직교 프로브 이완.
 - L. G. Parratt, "[Surface studies of solids by total reflection of X-rays](https://doi.org/10.1103/PhysRev.95.359)," *Physical Review* 95(2), 359–369 (1954). 다층 반사의 재귀 계산.
+- S. Bajt, J. B. Alameda, T. W. Barbee Jr., W. M. Clift, J. A. Folta, B. B. Kaufmann, E. A. Spiller, "[Improved reflectance and stability of Mo/Si multilayers](https://doi.org/10.1117/12.450946)," *Proc. SPIE* 4506, 65–75 (2001). 계면을 다듬은 Mo/Si 다층 거울, 13.5 nm에서 반사율 70 %.
 - B. L. Henke, E. M. Gullikson, J. C. Davis, "[X-ray interactions: photoabsorption, scattering, transmission, and reflection at E = 50–30,000 eV, Z = 1–92](https://doi.org/10.1006/adnd.1993.1013)," *Atomic Data and Nuclear Data Tables* 54(2), 181–342 (1993). 광학 상수 표. 값은 [CXRO](https://henke.lbl.gov/optical_constants/)에서 받았다.

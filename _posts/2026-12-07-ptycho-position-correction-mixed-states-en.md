@@ -96,7 +96,7 @@ What happens when data from mixed modes are reconstructed with a single coherent
 
 How should such data be reconstructed, then? The cure is to fix the model. Thibault and Menzel represented the probe with several modes and reconstructed them together. This is called mixed-state ptychography.
 
-Only the Fourier projection changes. Since the measurement is the sum of the mode intensities, every mode is multiplied by the same factor so that the sum matches the measurement. Here $n$ is the measured photon count and $\Psi_k$ is the exit wave of mode $k$.
+Only the Fourier projection changes. Since the measurement is the sum of the mode intensities, every mode is multiplied by the same factor so that the sum matches the measurement. Here $n$ is the measured photon count and $\Psi_k$ is the detector-plane wave of mode $k$ (the Fourier transform of its exit wave).
 
 $$ \Psi'_k = \Psi_k \, \frac{\sqrt{n}}{\sqrt{\sum_{l} \lvert \Psi_l \rvert^2}} $$
 
@@ -126,7 +126,7 @@ Comparing the modes at the bottom of Fig 6, the first mode is nearly identical. 
 
 ## 5. Why Does Error Remain Even with the Right Number of Modes?
 
-Even with the right number of modes, the specimen error is 0.025–0.04, far above the 0.0006 for coherent data. Where does this error come from? As in Posts 4 and 5, the data residual separates the possibilities.
+Even with the right number of modes, the specimen error is 0.025–0.04, far above the 0.0006 for coherent data (integer-pixel positions; the 0.0023 of Section 1 has sub-pixel positions). Where does this error come from? As in Posts 4 and 5, the data residual separates the possibilities.
 
 The dashed lines on the right of Fig 5 are the residuals of the true state truncated to its first $K$ modes. At 72 % occupancy, truncating to three modes gives a residual of $3.7\times10^{-2}$, and to five modes $1.1\times10^{-2}$. The reconstruction's residual is lower at three modes, $2.3\times10^{-2}$, and slightly higher at five, $1.6\times10^{-2}$. Both are of the same size.
 

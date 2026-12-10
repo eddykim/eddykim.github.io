@@ -95,7 +95,7 @@ _Fig 4. For a strongly aberrated lens (1.27 rad rms), recovering the pupil too r
 
 In Fig 4, the phase reconstructed with the pupil unknown (third panel) has lost its structure. Recovering the pupil too (last panel) gives a sharp specimen. The recovered pupil phase (second panel) has the same shape as the true one (first panel).
 
-In the table, the left of each arrow is the image error with the pupil unknown, and the right is the error with the pupil recovered. The value in parentheses is the phase error left in the recovered pupil. This phase error was measured after removing the phase tilt of the pupil. A phase tilt of the pupil produces the same images as a shift of the specimen, so the data cannot fix it. It is the Fourier-space counterpart of the phase-tilt ambiguity of Post 4.
+In the table, the left of each arrow is the image error with the pupil unknown, and the right is the error with the pupil recovered. The value in parentheses is the phase error left in the recovered pupil. This phase error was measured after removing the phase tilt of the pupil. A phase tilt of the pupil produces the same images as a shift of the specimen, so the data cannot fix it. It is the Fourier-space counterpart of the phase-tilt ambiguity of Post 4. At 1.27 rad and 69 % overlap, however, the recovered pupil amplitude is off by 31 % rms, so the pupil recovery failed despite the small phase error.
 
 <img src="/assets/img/posts/ptycho-fourier-ptychography/en/fig5-pupil-vs-overlap.png" alt="Image error with the pupil unknown and with the pupil recovered, versus overlap of the pupil circles" width="750">
 _Fig 5. Image error with the pupil unknown or recovered, versus overlap. Recovering the pupil needs much more overlap._
