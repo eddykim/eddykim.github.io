@@ -221,7 +221,7 @@ The methods differ; the principle does not.
 | Parabola | Residual calibration | How far the minimum of $R(P)$ departs from the ideal value (0) |
 | Regression | MSE | How far the MSE exceeds what the noise would give |
 
-All three set up a relation that must hold for an ideal instrument and gauge the defect by how far it breaks. Post 3 noted that DRC-MME solves fifteen normalized Mueller elements from twenty-four surviving Fourier coefficients and has nine left over. This is what those nine are for. The dual-rotating method of Post 3, which is outside the table, also gauges defects by how far five Mueller-matrix identities are violated, so it fits the same frame.
+All three set up a relation that must hold for an ideal instrument and gauge the defect by how far it breaks. Post 3 noted that DRC-MME solves fifteen normalized Mueller elements from twenty-four surviving Fourier coefficients and has nine left over. This is what those nine are for. The dual-rotating method of Post 3, which is outside the table, also gauges defects by how far the relations among its Fourier coefficients (five identities in Azzam's original arrangement) are violated, so it fits the same frame.
 
 The philosophies diverge. One is cancelling by symmetry. Zone averaging does not model the defects. It arranges the measurement so that particular classes of defect cancel, and knows in advance which ones vanish and which remain. The other is measuring by model. Regression calibration sets the defects up as parameters and fits them alongside everything else. It requires a model, but it can handle arbitrary defects and returns the defect values themselves as a bonus.
 

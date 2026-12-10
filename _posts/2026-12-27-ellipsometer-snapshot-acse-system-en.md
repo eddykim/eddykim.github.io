@@ -51,7 +51,7 @@ The retarder is $t = 4092.3\ \mu m$ thick. The diffraction-limited illumination 
 
 The slit accepts only one diameter of the back focal plane, so the two axes of a single CCD frame divide as follows.
 
-- Along the slit, the axis is position on that diameter, that is, the angle of incidence $\theta$. It runs from $-60°$ to $60°$. The mapping from position to angle follows the sine condition of Post 6, Section 3, and the scale is set at the Brewster angle as in Post 6, Section 8.
+- Along the slit, the axis is position on that diameter, that is, the angle of incidence $\theta$. The range used in the analysis runs from $-60°$ to $60°$. The mapping from position to angle follows the sine condition of Post 6, Section 3, and the scale is set at the Brewster angle as in Post 6, Section 8.
 - Along the dispersion, the axis is the wavelength spread by the grating, that is, the wavenumber $\sigma = 1/\lambda$.
 - In the fringes within the dispersion axis, the retardance $$\phi(\sigma) = 2\pi B_{\rm eff}\,t\,\sigma = 2\pi L\sigma$$ acts as a carrier for $a$ and $b$ (Post 5, Section 1).
 
