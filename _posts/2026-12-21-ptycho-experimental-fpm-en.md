@@ -194,7 +194,7 @@ For resolution, the USAF bar contrast and the FRC both pointed to about 1.6 µm.
 
 Experimental data without ground truth offers, in the end, three grounds for trust. The first is the data residual and its floor. The second is the physical boundaries set by the instrument, namely the bright/dark-field boundary and the LED coverage. The third is a second reference from outside the reconstruction, namely a calibrated pupil and the known structure of a target.
 
-Post 12 moves to experimental data for real-space ptychography. Without a lens the geometry looks simpler. In practice, however, the reconstruction easily falls into wrong solutions where the sample and the probe swap roles. We will see where the initial probe, the background and the far-field assumption break down.
+Post 12 moves to experimental data for real-space ptychography. Without a lens the geometry looks simpler. In practice, however, the reconstruction easily falls into wrong solutions where the probe collapses. We will see where the initial probe, the background and the far-field assumption break down.
 
 ## References
 
