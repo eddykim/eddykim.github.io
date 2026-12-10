@@ -97,7 +97,7 @@ Since bias and scatter move oppositely, they have to be combined. As in Post 4, 
 <img src="/assets/img/posts/imgproc-geometric-fitting/en/fig3-total-error.png" alt="Total radius error of four methods against arc span" width="700">
 _Fig 4. Total radius error of the four methods under the conditions of Fig 3. Down to 20 degrees Taubin, Pratt and the geometric fit have a smaller total error than the Kåsa method; from 15 degrees the order flips. The shaded band is where no method is usable when the noise is 1 % of the radius._
 
-Down to 20 degrees Taubin and the geometric fit win. At 30 degrees the total error of both is about 3.85, against 18.9 for Kåsa. Even so, at 20 degrees the Taubin total error is 11.6, about 29 % of the radius, so winning does not make the result usable.
+Down to 20 degrees Taubin and the geometric fit win. At 30 degrees the total error of both is about 3.85, against 18.9 for Kåsa. Even so, at 20 degrees the Taubin total error is 11.4, about 29 % of the radius, so winning does not make the result usable.
 
 From 15 degrees down, however, the order flips. At 15 degrees the total error of Kåsa is 36.2, while Taubin reaches 90.9 and the geometric fit 104.
 

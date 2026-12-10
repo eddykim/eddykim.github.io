@@ -59,7 +59,7 @@ Inside a medium of refractive index $n$ the right-hand side gains a factor $n$, 
 
 This expression is the starting point of the whole series. The intensity $I$ keeps only the amplitude $\lvert \mathbf{E}_0 \rvert$ and erases the phase completely in the squaring and time-averaging. Two waves of equal amplitude but different phase therefore look identical to a detector.
 
-Measurements that record only intensity, such as reflectance and transmittance, are usually called photometry. From the intensity at a single wavelength they have no access to the phase. A Kramers–Kronig analysis of a broadband reflectance spectrum can recover it, but only with extrapolation beyond the measured range and for a bulk sample. Section 7 returns to this point.
+Measurements that record only intensity, such as reflectance and transmittance, are usually called photometry. From the intensity at a single wavelength they have no access to the phase. A Kramers–Kronig analysis of a broadband reflectance spectrum can recover it, but only with extrapolation beyond the measured range and for a bulk sample. Section 7 returns to this loss of phase.
 
 ## 3. Why does light bend at an interface?
 
