@@ -139,9 +139,9 @@ Under the same conditions, LM ($\tau=10^{-3}$) converges steadily to 1486.6 nm. 
 <img src="/assets/img/posts/optimization-levenberg-marquardt/en/fig4-gn-failure-lm-rescue.png" alt="GN cycles, LM converges" width="600">
 _Fig 4. Thickness estimates with the SiO2 index wrongly set to 1.02 (synthetic data, d0=1540 nm). GN (red) cycles among three values; LM (purple, τ=10⁻³) rejects its first four steps and then converges to this model's local minimum at 1486.6 nm (dashed)._
 
-Following the purple line in Fig 4 shows $\mu$ at work. The first four steps are all rejected ($\rho\approx-0.7$). Meanwhile the estimate stays at 1540 nm and only $\mu$ grows, from 0.001 to 0.064 times $A$. At the fifth step $\mu$ is about equal to $A$, and a step is accepted for the first time: −61 nm, half the GN step of −124 nm.
+Following the purple line in Fig 4 shows $\mu$ at work. The first four steps are all rejected ($\rho$ from −0.73 to −0.51). Meanwhile the estimate stays at 1540 nm and only $\mu$ grows, from 0.001 to 0.064 times $A$. At the fifth step $\mu$ is about equal to $A$, and a step is accepted for the first time: −61 nm, half the GN step of −124 nm.
 
-The sixth step is rejected again and $\mu$ grows to about $2A$. From then on $\rho$ stays between 0.35 and 0.44. As section 3 showed, with $\rho$ near 0.5 the factor is close to 1, so $\mu$ settles at about $2A$. The step is then $A/(A+2A)=1/3$ of the GN step. The actual steps, +11.3 → −4.4 → +1.4 → −0.46 → +0.15 nm, alternate in sign and shrink by about a third each time.
+The sixth step is rejected again and $\mu$ grows to about $2A$. From then on $\rho$ stays between 0.35 and 0.42. As section 3 showed, with $\rho$ near 0.5 the factor is close to 1, so $\mu$ settles at about $2A$. The step is then $A/(A+2A)=1/3$ of the GN step. The actual steps, +11.3 → −4.4 → +1.4 → −0.46 → +0.15 nm, alternate in sign and shrink by about a third each time.
 
 Where GN multiplied the error by −3, LM raises $\mu$ on its own until the error is multiplied by −1/3. With $\mu$ added, the denominator is no longer close to zero, and the step is held back accordingly. The failure condition Madsen and co-authors warned about in theory is confirmed on an example built to satisfy exactly that condition.
 

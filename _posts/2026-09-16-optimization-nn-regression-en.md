@@ -251,7 +251,7 @@ The band was narrowed to 595-605 nm (0.12 fringes), the noise was raised fivefol
 
 As Bishop predicts, the values are pulled toward the centre. At 1500 nm, the centre of the training range, the prediction nearly matches the true value (−2.7 nm). The candidates are symmetric about the centre, so their average coincides with the true value. Toward the edges, however, predictions are pulled toward the centre by as much as 194 nm. A 1750 nm sample reads as 1574.7 nm, and a 1250 nm sample as 1415.9 nm. The red curve in Fig 4 is not even monotonic. As the true thickness rises from 1550 nm to 1650 nm, the prediction falls from 1489.4 nm to 1456.2 nm.
 
-The value it is pulled to is not the answer of any basin. In this band, the candidates that cannot be told apart from the 1750 nm sample are about 1341, 1545 and 1750 nm. 1574.7 nm is none of them but an awkward value in between. No solution with that thickness exists physically; the arithmetic mean simply lies there. LM would have converged to one of the three. It might be wrong, but it would be a physically meaningful value.
+The value it is pulled to is not the answer of any basin. In this band, the candidates that cannot be told apart from the 1750 nm sample are about 1341, 1545 and 1750 nm. 1574.7 nm is none of them but an awkward value in between. No solution with that thickness exists physically; a weighted average of the candidates simply lies there. LM would have converged to one of the three. It might be wrong, but it would be a physically meaningful value.
 
 On the wide band (450-750 nm, 3.9 fringes), the same test gives errors of 2.5 nm or less everywhere. So this effect appears only when the ambiguity is real. It is not that the network is faulty. By the definition of the loss function, it has no choice but to average over what the data do not distinguish.
 
@@ -277,7 +277,7 @@ Add an unknown to see this more clearly. What happens if the refractive index $n
 | 450-750 nm | −0.997866 | 2.47e+08 | 0.962 |
 | 450-1000 nm | −0.996694 | 1.59e+08 | 0.967 |
 
-Widening the range barely changes the correlation, from −0.9979 to −0.9967. The thickness scatter in the table above also stays the same, 0.962 against 0.967. In the 300-point simulation in the table below, the scatter shrinks by only about 10 % (9.7 %). The reason lies in the physics. At normal incidence the phase is $\beta = 2\pi n_1 d / \lambda$, so the reflectance depends mainly on the product of $n_1$ and $d$. However much data of the same kind is collected, it adds no information that can pick out the direction in which the two trade places while the product $n_1 d$ stays fixed. That direction is the degenerate direction.
+Widening the range barely changes the correlation, from −0.9979 to −0.9967. The thickness scatter in the table above also stays the same, 0.962 against 0.967. In the 300-point simulation in the table below, the scatter shrinks by only about 10 % (9.8 %). The reason lies in the physics. At normal incidence the phase is $\beta = 2\pi n_1 d / \lambda$, so the reflectance depends mainly on the product of $n_1$ and $d$. However much data of the same kind is collected, it adds no information that can pick out the direction in which the two trade places while the product $n_1 d$ stays fixed. That direction is the degenerate direction.
 
 ### Adding a different kind of measurement
 
@@ -299,7 +299,7 @@ _Fig 5. Scatter of (d, n1) estimates when the number of data points is fixed at 
 | 0°+60°, 150 points each | −0.976132 | 3.45e+07 | 0.458 | 0.00034 |
 | 0°+45°+70°, 100 points each | −0.975515 | 3.84e+07 | 0.340 | 0.00024 |
 
-The same 300 points give different results. Widening only the wavelength range improves the thickness scatter by just 9.7 %. Mixing angles improves it a little more than threefold (3.1 from the linearized covariance, 3.8 in the 40-trial simulation), and the condition number by a factor of 6.4.
+The same 300 points give different results. Widening only the wavelength range improves the thickness scatter by just 9.8 %. Mixing angles improves it about threefold (3.1 from the linearized covariance; in the 40-trial simulation 2.8 for 0°+60° and 3.8 for 0°+45°+70°), and the condition number by a factor of 6.4–7.1.
 
 The normal-incidence points in Fig 5 lie on a line with a slope of about −0.001 per nm. This line is the direction that keeps $n_1 d$ constant. Keeping $n_1 d$ constant requires $\Delta n_1 = -(n_1/d)\,\Delta d \approx -(1.46/1490)\,\Delta d = -0.00098\,\Delta d$, and lines fitted to the normal-incidence points also have slopes of −0.00097 to −0.00098 per nm. The line the points follow is therefore the degenerate direction. Mixing angles (orange) shortens the spread considerably.
 

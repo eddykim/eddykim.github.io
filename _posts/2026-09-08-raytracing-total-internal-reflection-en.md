@@ -92,7 +92,7 @@ $$ \theta_1' > A - \theta_c, \qquad \theta_1 > \arcsin\big(n \sin(A - \theta_c)\
 
 In words, the ray must be bent far enough at the first face for its angle at the second face to drop below the critical angle. Substituting the values gives $\theta_1 > 28.8131°$. A bisection search (`verify_tir.py`) for the angle of incidence at which the actual code switches between TIR and transmission finds 28.813100°, within $7.6\times10^{-10}$° of the theoretical value.
 
-This condition applies to rays arriving on the side of the first-face normal away from the apex (from below in Fig 3). A ray arriving from the apex side has $$\theta_2' = A + \theta_1'$$ and is totally reflected whatever its angle of incidence.
+This condition applies to rays arriving on the side of the first-face normal away from the apex (from below in Fig 3). A ray arriving from the apex side has $$\theta_2' = A + \theta_1'$$. Since $A=60°$ exceeds the critical angle in this prism, any such ray that reaches the second face is totally reflected whatever its angle of incidence.
 
 <img src="/assets/img/posts/raytracing-total-internal-reflection/en/fig2-prism-angle-sweep.png" alt="Total internal reflection and transmission across a sweep of incidence angles" width="600">
 _Fig 3. Six rays entering the same prism at angles of incidence from 0° to 45°. Up to 28.813°, just below the threshold of 28.8131°, they are totally reflected at the second face; at 35° and 45° they pass through it._

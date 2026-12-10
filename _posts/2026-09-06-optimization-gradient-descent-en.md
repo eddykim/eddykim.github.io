@@ -41,7 +41,7 @@ $$ r = \frac{r_{01} + r_{12} e^{-2i\beta}}{1 + r_{01} r_{12} e^{-2i\beta}}, \qqu
 
 Here the subscripts 0, 1 and 2 denote air, SiO2 and Si. $r_{01}$ and $r_{12}$ are the Fresnel reflection coefficients at the air/layer and layer/substrate interfaces. The quantity actually measured is the reflectance $R = \lvert r \rvert^2$. The implementation is in `_code/optimization-gradient-descent/reflectance_model.py`.
 
-$\beta$ is the phase the light accumulates in one pass through the film. So $e^{-2i\beta}$ is the phase of one round trip through the film. Each time the thickness changes by $\lambda/(2n_1)$, this phase turns through $2\pi$ and the same fringe pattern repeats. For demonstration, this post ignores dispersion and sets the refractive index of SiO2 to the constant $n_1=1.46$. Over the 450–750 nm band used here, the thickness period is then 154–257 nm. That is also why the local minima in Section 5 line up about 200 nm apart.
+$\beta$ is the phase the light accumulates in one pass through the film. So $e^{-2i\beta}$ is the phase of one round trip through the film. Each time the thickness changes by $\lambda/(2n_1)$, this phase turns through $2\pi$ and the same fringe pattern repeats. For demonstration, this post ignores dispersion and sets the refractive index of SiO2 to the constant $n_1=1.46$. Over the 450–750 nm band used here, the thickness period is then 154–257 nm. That is also why the local minima in Fig 2 line up about 200 nm apart.
 
 This expression cannot be inverted for $d$ in closed form. Moreover, the measurement contains noise, so no $d$ matches the model exactly. The problem becomes one of finding the $d$ that fits best.
 
