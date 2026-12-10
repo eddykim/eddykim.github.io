@@ -16,19 +16,19 @@ Measure the distance from the sample to the camera with a ruler, and an error of
 
 [Post 12](/posts/ptycho-experimental-cpm/) followed one experimental data set all the way through, down to the seed problem. One number was never questioned along the way: this distance $z$. It enters the sample-plane pixel size $$\Delta_o = \lambda z/(N\Delta_d)$$, and we simply used the 38.6 mm written in the data file.
 
-The gap between layers is the same kind of question. The sample in post 12 had two layers, but we approximated it with a single transmission function. To separate the two layers, we need to know how far the light propagates between them. This post asks how well the data themselves fix these two distances.
+The gap between layers is the same kind of question. The sample in post 12 had two layers, but we approximated it with a single (reflection) function. To separate the two layers, we need to know how far the light propagates between them. This post asks how well the data themselves fix these two distances.
 
-We use two data sets. The distance is studied with the USAF target data that Loetgering et al. published together with their autofocus algorithm zPIE. The layers are studied with the two-layer data of post 12. The first was chosen because it contains bars of known size, which looked like a way to check the distance we find. That check did not work as expected. Why it did not is the core of this post.
+We use two data sets. The distance is studied with the USAF target data that Loetgering et al. used in their paper on the autofocus algorithm zPIE, released by Loetgering in 2023 as example data for PtyLab. The layers are studied with the two-layer data of post 12. The first was chosen because it contains bars of known size, which looked like a way to check the distance we find. That check did not work as expected. Why it did not is the core of this post.
 
 ## 1. What are the data, and why did they not reconstruct at first?
 
-First, we look at what the data are. The sample is a USAF 1951 resolution target. Loetgering et al. illuminated it at 708.8 nm and recorded 201 diffraction patterns on a camera about 35 mm from the sample. The patterns are 364×364 after 4×4 binning, and a binned pixel is 18.16 µm. The camera width is $$D = N\Delta_d$$ = 6.61 mm. With the recorded distance of 35 mm, the sample-plane pixel is
+First, we look at what the data are. The sample is a USAF 1951 resolution target. Loetgering et al. illuminated it at 708.8 nm and recorded diffraction patterns on a camera about 35 mm from the sample. The published file holds 201 of them (the paper gives 200 patterns at 708.9 nm). The patterns are 364×364 after 4×4 binning, and a binned pixel is 18.16 µm. The camera width is $$D = N\Delta_d$$ = 6.61 mm. With the recorded distance of 35 mm, the sample-plane pixel is
 
 $$
 \Delta_o = \frac{\lambda z}{D} = \frac{708.8\ \mathrm{nm} \times 35\ \mathrm{mm}}{6.61\ \mathrm{mm}} = 3.75\ \mu\mathrm{m}
 $$
 
-The scan positions follow a Fermat spiral, like the seeds of a sunflower, and span 1.1 mm. The median distance to the nearest neighbor is 67.6 µm. The beam size given in the paper is 572 µm at full width at half maximum (FWHM). Against this, two neighboring positions overlap by 88 % in diameter.
+The scan positions follow a Fermat spiral, like the seeds of a sunflower, and span 1.1 mm. The median distance to the nearest neighbor is 67.6 µm. The beam size given in the paper is 572 µm at full width at half maximum (FWHM). Against this, two neighboring positions overlap by 88 % in diameter. However, the probe reconstructed from these data has an amplitude FWHM of only about 0.29 mm, about half of that, which gives 77 %.
 
 How precisely does the distance need to be known? There is one yardstick for it: the depth of field. The zPIE paper defines it as
 
@@ -38,7 +38,7 @@ $$
 
 Written with the detection numerical aperture $$\mathrm{NA} = D/(2z)$$, this is $$\lambda/\mathrm{NA}^2$$. It is the same form we used in [post 9](/posts/ptycho-autodiff-multislice/) as the scale for separating two slices. Moving the sample back and forth by this much barely changes the image this setup can form.
 
-Running these data with the settings of post 12 made the probe collapse into a single point. All that remained on the sample side was a dot pattern following the scan positions (Fig 1, middle). Why did they not reconstruct? Looking at the patterns again showed the cause. As in the top left of Fig 1, a shadow of the bars appears inside the bright disc. The beam converges just before the sample and diverges from there, projecting a magnified image of the sample: a point-projection geometry. Two things differed from the data of post 12.
+Running these data with the settings of post 12 made the probe collapse into a single point. All that remained on the sample side was a dot pattern following the scan positions (Fig 1, middle, shows the same failure after the axis order is corrected). Why did they not reconstruct? Looking at the patterns again showed the cause. As in the top left of Fig 1, a shadow of the bars appears inside the bright disc. The beam converges just before the sample and diverges from there, projecting a magnified image of the sample: a point-projection geometry. Two things differed from the data of post 12.
 
 The first is the axis order of the position file. We matched the direction in which the shadow moves between 441 pairs of neighboring patterns against the difference of their positions. In the post 12 data the detector rows follow the first column of the position file, whereas in these data they follow the second. The axis convention differs from file to file.
 
@@ -86,7 +86,7 @@ What about the data error? At 35 mm it is 3.89, close to the noise floor of 3.48
 
 This shallow valley is easily buried. The post 12 settings switch on l2 regularization in the second round, scaling the sample and the probe by 0.99 every iteration. Solving the same synthetic data with those settings raises the error to 13–14 at every distance alike, and the valley disappears. So this post compares distances using the error before l2 is applied.
 
-What about a gently diverging beam? The situation is different. With a probe of curvature radius about 95 mm, absorbing a 1 % distance error requires a focus shift of nearly 1 mm. There the reconstruction followed only 16–61 % of the predicted focus shift. When the way out is long, the reconstruction does not go all the way. With a strongly diverging beam like this one the way out is short. So the distance error hides completely in the magnification and focus of the sample.
+What about a gently diverging beam? The situation is different. With a probe of curvature radius 70 mm, absorbing a 1 % distance error requires a focus shift of 0.7 mm. There the reconstruction followed only about 20–80 % of the predicted focus shift. When the way out is long, the reconstruction does not go all the way. With a strongly diverging beam like this one the way out is short. So the distance error hides completely in the magnification and focus of the sample.
 
 ## 3. Can sharpness find the distance?
 
@@ -105,7 +105,7 @@ In the left of Fig 3, the TV minimum moves with the assumed distance. Reconstruc
 
 Does this slope match the prediction of section 2? Section 2 predicts a slope of $R/z$. With the probe curvature radius of 4.91 mm reconstructed at 35 mm, that is 0.140. Prediction and measurement agree within 8 %. The probe curvature itself follows the prediction too. The probes reconstructed at 33 mm and 37 mm have curvature radii of 5.20 mm and 4.59 mm. These are close to the 5.19 mm and 4.63 mm given by $R(1-\epsilon)$.
 
-zPIE uses this property inside the iterations. Every iteration it propagates the sample to 11 planes within ±1 depth of field, measures the TV, and corrects $z$ by how far the TV-weighted centroid departs from zero. A momentum term also feeds back the drift toward the centroid, with a friction of 0.7. We started from 33, 34, 36 and 37 mm and ran 200 iterations. All six runs gathered near 35.30 mm, within 35.298–35.309 mm (Fig 4). They reach the same place regardless of starting point and step size.
+zPIE uses this property inside the iterations. Every iteration it propagates the sample to 11 planes before and behind it (±5 depths of field in the paper, ±1 depth of field here as in the PtyLab implementation), measures the TV, and corrects $z$ by how far the TV-weighted centroid departs from zero. A momentum term also feeds back the drift toward the centroid, with a friction of 0.7. We started from 33, 34, 36 and 37 mm and ran 200 iterations. All six runs gathered near 35.30 mm, within 35.298–35.309 mm (Fig 4). They reach the same place regardless of starting point and step size.
 
 How was the sign of the feedback chosen? We took the one that moves toward the truth on synthetic data where the answer is known. This sign is the same as in PtyLab's implementation and opposite to the formula in the paper. For the step size we used PtyLab's default of 100 and a smaller 30. We also applied the same settings to the synthetic data of section 2. Starting from 34 mm and 36 mm, they find the truth, reaching 35.01 mm and 35.04 mm after 200 iterations (Fig 4, right).
 
@@ -141,7 +141,7 @@ The zPIE paper also reported that the line width of group 4, element 1 was 31.1 
 
 Back to the data of post 12. Can the two layers be separated? First, we look at what the sample is like. According to the original paper by Du et al., these data were taken in a reflection geometry that records the light returning from the sample. The sample consists of two layers of semi-transparent metal patterns about 50 nm thick, separated by a transparent polymer layer. The top layer carries a target of bars and a cross, the bottom layer a different pattern of long bands.
 
-Post 12 solved this sample as a single function. Looking at that reconstruction again, the long bands and slanted pieces of the bottom layer are clearly superimposed under the bar target (Fig 6, top right). It looks the same as the paper's microscope image, which shows both layers together. The light returning from the two layers came in superimposed in one plane.
+Post 12 solved this sample as a single function. Looking at that reconstruction again, the long bands and slanted pieces of the bottom layer are clearly superimposed under the bar target (the front slice at the top right of Fig 6 starts from this reconstruction and looks the same). It looks the same as the paper's microscope image, which shows both layers together. The light returning from the two layers came in superimposed in one plane.
 
 Can the two layers be pulled apart? We tested the two-slice model of [post 9](/posts/ptycho-autodiff-multislice/). The light passes the front slice $$O_1$$, propagates over the gap $$\Delta z$$, then passes the back slice $$O_2$$:
 
@@ -160,7 +160,7 @@ We reconstructed with nine gaps from 0 to 3.2 mm. The starting point put the sin
 <img src="/assets/img/posts/ptycho-experimental-distance-layers/en/fig6-two-slices.png" alt="Data error against the gap between the two slices, and the amplitudes of the front and back slices reconstructed with gaps of 25 µm and 3.2 mm" width="950">
 _Fig 6. Data error of the two-slice model against the gap (left; a gap of 0 equals a single slice), and the amplitudes of the front and back slices reconstructed at 25 µm and 3.2 mm (right). The front slice contains the bars of the top layer superimposed on the bands of the bottom layer._
 
-In the left of Fig 6, the error barely moves from the 57.9 at zero gap. Even at its lowest, at 25–50 µm, it is only 0.35 % lower. From 200 µm on it rises instead. It is 10 % higher at 800 µm and 35 % higher at 3.2 mm. Changing the seed leaves it the same to two decimal places.
+In the left of Fig 6, the error barely moves from the 57.9 at zero gap. Even at its lowest, at 25–50 µm, it is only about 0.3 % lower. From 200 µm on it rises instead. It is 10 % higher at 800 µm and 35 % higher at 3.2 mm. Changing the seed changes it by less than 0.02.
 
 The images say the same. At every gap the front slice holds the bars of the top layer, the bands of the bottom layer and the thin cracks, all in focus together. There was no gap at which the bands of the bottom layer moved to the back slice. The back slice keeps a noisy copy of the bars at 25 µm and a smeared blot at 3.2 mm.
 
@@ -182,7 +182,7 @@ The two layers did not separate with single-wavelength data. The single-slice re
 
 When fixing a distance without ground truth, first ask what actually determines that distance. On the same data, focus, data error and bar widths gave different answers, or no answer at all.
 
-Post 14 covers the remaining item announced in post 12: data at several wavelengths. We look at how to recover the probe and the sample for each wavelength from data in which the intensities of several wavelengths add up in one pattern. We then follow the principle of ptychographic optical coherence tomography, which separated the two layers in this post: why a Fourier transform along the wavelength axis becomes depth.
+Post 14 covers data at several wavelengths. We look at how to recover the probe and the sample for each wavelength from data in which the intensities of several wavelengths add up in one pattern. We then follow the principle of ptychographic optical coherence tomography, which separated the two layers in this post: why a Fourier transform along the wavelength axis becomes depth.
 
 ## References
 
