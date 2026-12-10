@@ -73,7 +73,7 @@ What happens with a thinner beam? Saleh and Teich give the example of a 633 nm H
 
 Conversely, a wider beam spreads less. Expand the green beam to 1 m in diameter before firing, and diffraction alone would shrink its diameter at the Moon to 260 m. In practice, turbulence in the atmosphere spreads the beam much more than this. That is why a beam meant to travel far is expanded with a telescope before it is fired. This device returns as the beam expander at the end of Section 3.
 
-Why does the Gaussian shape spread the least? Cutting light with an aperture of the same diameter produces the Airy pattern of Part 3, which spreads by a full angle of $2.44\lambda/D$. A Gaussian beam with waist diameter $D = 2W_0$ spreads by a full angle of $1.27\lambda/D$, a little over half as much [2].
+Why does the Gaussian shape spread the least? Cutting light with an aperture of the same diameter produces the Airy pattern of Part 3, which spreads by a full angle of $2.44\lambda/D$ to the first dark ring. A Gaussian beam with waist diameter $D = 2W_0$ spreads by a full angle of $1.27\lambda/D$ between its $1/e^2$ intensity points [2]. Measured at the same $1/e^2$ level the Airy pattern spreads by $1.64\lambda/D$, so the Gaussian spreads about three quarters as much.
 
 The difference comes from the edges. Sharp edges create high spatial frequencies, which scatter to wide angles. A Gaussian fades out smoothly at its edges and has no such high frequencies. The Fourier transform of a Gaussian is again a Gaussian. Suppose we measure width by second moments. That is, we weight transverse position by intensity, take its variance, and define the width from it. Measured this way, the product of spatial width and spread angle mentioned in Part 3 is smallest for the Gaussian. Inside the beam radius $W$ lies 86 % of the beam power [1].
 
@@ -203,7 +203,7 @@ What is $M^2$ for real lasers? As typical values, Saleh and Teich give below 1.1
 
 The practical consequence is simple. The spot-size formula of Section 3 must be multiplied by $M^2$. A beam with $M^2 = 1.5$ focused by the same lens gives a spot 1.5 times larger. To measure it, focus the beam with a lens and measure its width before and after the focus with a camera. Fitting a hyperbola to those widths gives the waist and the divergence together [1].
 
-Is there really no beam that spreads less than a Gaussian? The Bessel beam glimpsed in Part 3 keeps the bright core near its axis the same size over long distances. But its outer rings go on without end, so its energy is spread widely and its second-moment width is infinite [1, 2]. Among beams that hold finite energy in a small region, the one that spreads least is still the Gaussian, because, as seen in Section 1, it has the smallest product of spatial width and spread angle when measured by second moments.
+Is there really no beam that spreads less than a Gaussian? The Bessel beam keeps the bright core near its axis the same size over long distances. But its outer rings go on without end, so its energy is spread widely and its second-moment width is infinite [1, 2]. Among beams that hold finite energy in a small region, the one that spreads least is still the Gaussian, because, as seen in Section 1, it has the smallest product of spatial width and spread angle when measured by second moments.
 
 ## Summary
 

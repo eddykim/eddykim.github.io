@@ -43,7 +43,7 @@ $$
 
 Here $U(Q)$ is the complex amplitude at a point $Q$ of the aperture, and $r$ is the distance from $Q$ to the observation point $P$. $k = 2\pi/\lambda$ is the wavenumber, and $\theta$ is the angle between $QP$ and the aperture normal. Put into words, the formula does this. Each patch of the aperture sends out a small spherical wave $e^{ikr}/r$, and at the observation point all those arrows are added up. These arrows are the phasors used in Part 1: the length is the amplitude and the direction is the phase.
 
-The formula carries three things that are absent from Huygens' picture. First, $1/\lambda$. The strength of the secondary sources is inversely proportional to the wavelength. Second, $1/i$. The secondary sources lead the incident light in phase by 90°. This sign follows the convention that takes the time dependence as $$e^{-i\omega t}$$. Third, $\cos\theta$. The secondary sources radiate most strongly forward and weakly to the side.
+The formula carries three things that are absent from Huygens' picture. First, $1/\lambda$. The amplitude of the secondary sources is inversely proportional to the wavelength. Second, $1/i$. The secondary sources lead the incident light in phase by 90°. This sign follows the convention that takes the time dependence as $$e^{-i\omega t}$$. Third, $\cos\theta$. The secondary sources radiate most strongly forward and weakly to the side.
 
 Fresnel assumed the obliquity factor to make his results fit. The $1/\lambda$ and the 90° phase were shown by George Gabriel Stokes in 1849 from consistency with energy conservation. In 1882 Gustav Kirchhoff derived these factors together from the wave equation. His obliquity factor is $(1+\cos\theta)/2$, and the $\cos\theta$ in the formula above is the Rayleigh–Sommerfeld one.
 
@@ -150,7 +150,7 @@ $$
 
 Here the proportionality constant contains a phase that depends on $x, y$, but it does not affect the intensity. The far pattern is the Fourier transform of the aperture function, and a position $x$ on the screen corresponds to the spatial frequency $x/\lambda z$. This is Fraunhofer diffraction [3, 4]. Spatial frequency counts how many times a pattern repeats per unit length. Section 7 returns to the correspondence between spatial frequency and direction.
 
-The condition $z \gg a^2/\lambda$ is stricter than it looks. For a 1 mm diameter hole, $a^2/\lambda$ is 0.5 m, so a few metres suffice. But illuminate an aperture of 2.5 cm radius with light of wavelength $\lambda$ = 0.6 µm and $a^2/\lambda$ is about 1 km, so you must go much further than that [3]. That is why the laboratory uses lenses. A convex lens pulls the pattern at infinity into its focal plane. This is the starting point of Part 4 on Fourier imaging.
+The condition $z \gg a^2/\lambda$ is stricter than it looks. For a 1 mm diameter hole lit at a wavelength of 0.5 µm, $a^2/\lambda$ is 0.5 m, so a few metres suffice. But illuminate an aperture of 2.5 cm radius with light of wavelength $\lambda$ = 0.6 µm and $a^2/\lambda$ is about 1 km, so you must go much further than that [3]. That is why the laboratory uses lenses. A convex lens pulls the pattern at infinity into its focal plane. This is the starting point of Part 4 on Fourier imaging.
 
 The fact that the far-field pattern is a Fourier transform is also what the phase-retrieval problem of [Ptychography 2](/en/posts/ptycho-phase-problem-iterative-retrieval/) rests on. The detector measures only the intensity of the Fourier transform and loses the phase.
 

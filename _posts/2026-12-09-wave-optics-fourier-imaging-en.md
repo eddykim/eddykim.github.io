@@ -225,7 +225,7 @@ $$
 I \approx \lvert -i + i\varphi\rvert^2 = (1-\varphi)^2 \approx 1 - 2\varphi
 $$
 
-Now the intensity changes linearly with the phase, and 0.1 rad changes the brightness by 20 %. Advancing the 0th order makes regions of large phase, that is, thick regions, look dark. This is positive phase contrast. Retarding the 0th order gives $1 + 2\varphi$ and makes thick regions look bright, and this is negative phase contrast [2, 3]. The names positive and negative follow Hecht's convention, and Goodman's is the opposite.
+Now the intensity changes linearly with the phase, and 0.1 rad changes the brightness by 20 %. Advancing the 0th order makes regions of large phase, that is, thick regions, look dark. This is positive phase contrast. Retarding the 0th order gives $1 + 2\varphi$ and makes thick regions look bright, and this is negative phase contrast [2, 3]. The names positive and negative follow Hecht's convention [1], and Goodman's is the opposite [4].
 
 Adding a film that partly absorbs the 0th order raises the contrast further. Reducing the 0th-order amplitude by a factor $a$ makes the intensity $a^2 \mp 2a\varphi$, so the relative change in brightness grows to $2\varphi/a$. Cutting the 0th-order intensity to 1/9, that is, $a = 1/3$, triples the sensitivity [2]. The phase ring of a real phase-contrast objective cuts the 0th-order amplitude by 70–75 % [3]. Dark field, which blocks the 0th order completely, gives intensity of order $\varphi^2$ and is insensitive to weak phases [2].
 

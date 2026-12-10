@@ -62,7 +62,7 @@ where $\Phi$ is the power of the surface [3]. Here $$n_1$$ and $$n_2$$ are the i
 
 A ray entering parallel to the axis ($u_1 = 0$) at height $y$ leaves at $u_2 = -\Phi y/n_2$. It must therefore travel $y/(\Phi y/n_2) = n_2/\Phi$ to reach the axis. That distance does not contain $y$. Whatever height a ray enters at, it meets the axis at the same distance, and that point is the focus. The reason a focus exists at all is packed into one line: the bend is proportional to height.
 
-Both events only multiply the two incoming numbers by constants and add them, so each can be written as a single 2×2 matrix. Write the ray as $(y, v)$, where $v = nu$ is the reduced angle, the angle multiplied by the refractive index [2]. Why use the reduced angle instead of the angle? The reason lies in the paraxial Snell's law from Section 2, $n_1u_1 = n_2u_2$. The quantity that survives a plane boundary unchanged is $nu$, not $u$. Using it as the variable spares us a conversion every time the medium changes.
+Both events only multiply the two incoming numbers by constants and add them, so each can be written as a single 2×2 matrix. Write the ray as $(y, v)$, where $v = nu$ is the reduced angle, the angle multiplied by the refractive index [2]. Why use the reduced angle instead of the angle? The reason lies in the paraxial Snell's law from Section 2, $n_1\theta_1 = n_2\theta_2$, written $n_1u_1 = n_2u_2$ in this section's notation. The quantity that survives a plane boundary unchanged is $nu$, not $u$. Using it as the variable spares us a conversion every time the medium changes.
 
 $$ T(d) = \begin{bmatrix} 1 & d/n \\ 0 & 1 \end{bmatrix}, \qquad R(\Phi) = \begin{bmatrix} 1 & 0 \\ -\Phi & 1 \end{bmatrix} $$
 
@@ -149,7 +149,7 @@ Does this agree with the textbook imaging formulas? The object and image distanc
 
 Now for the calculation deferred from Section 1. If the object moves a little along the axis, how far does the image move? This ratio is the longitudinal magnification. Moving the object 1 mm further away, from 3000 mm to 3001 mm, brings the image 0.237 mm closer. The longitudinal magnification 0.237 is the square of the lateral magnification 0.487: width and height shrink by 0.49, depth by 0.24. As Landau and Lifshitz point out, longitudinal and lateral magnification generally differ [4]. Unless the magnification has magnitude 1, the image of a cube is a flattened or elongated box. We have confirmed in numbers, within the paraxial regime itself, the conclusion of Section 1 that there is no perfect three-dimensional imaging.
 
-Among conjugate planes there is one more special pair. The matrix from the front focal plane to the back focal plane has $A = D = 0$ [2]. Here $\Phi$ is the power of the whole lens, $-C$, not of a single surface:
+There is one more special pair of planes, although they are not conjugate. The matrix from the front focal plane to the back focal plane has $A = D = 0$ [2]. Here $\Phi$ is the power of the whole lens, $-C$, not of a single surface:
 
 $$ M_{FF'} = \begin{bmatrix} 0 & 1/\Phi \\ -\Phi & 0 \end{bmatrix} $$
 
