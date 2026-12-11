@@ -55,7 +55,7 @@ The slit accepts only one diameter of the back focal plane, so the two axes of a
 - Along the dispersion, the axis is the wavelength spread by the grating, that is, the wavenumber $\sigma = 1/\lambda$.
 - In the fringes within the dispersion axis, the retardance $$\phi(\sigma) = 2\pi B_{\rm eff}\,t\,\sigma = 2\pi L\sigma$$ acts as a carrier for $a$ and $b$ (Post 5, Section 1).
 
-The slit lies along the diameter at azimuth $\Omega = 90°$. Post 6 wrote the azimuth of the back focal plane as $\phi$; here $\phi$ is reserved for the retardance and the azimuth is written $\Omega$, following the journal paper. The spectrum detected along this line is
+The slit lies along the diameter at azimuth $\Omega = 90°$. Post 6 wrote the azimuth of the back focal plane as $\phi$; here $\phi$ is reserved for the retardance and the azimuth is written $\Omega$, following the journal paper. The origin of the azimuth, however, follows Post 6. The journal paper takes a different origin and describes this line as perpendicular to the diameter along $\Omega = 90°$. The spectrum detected along this line is
 
 $$I(\sigma, \theta) = \frac{I_{in}(\sigma)\,R(\sigma, \theta)}{4}\Big[1 + a\cos\phi(\sigma) + b\sin\phi(\sigma)\Big],
 \qquad a = \cos 2\Psi,\quad b = \sin 2\Psi\,\sin\Delta$$
@@ -66,7 +66,7 @@ The analyzer angle is written differently. The journal paper gives it as $45°$,
 
 Because the slit takes the whole diameter, the $\theta < 0$ half ($\Omega = 270°$) also comes in. Mueller-matrix rotation has a period of $180°$, so ideally the two halves give the same signal. The $\pm\theta$ symmetry therefore serves as a check on the centre of the back focal plane and the slit alignment.
 
-Why does the retarder sit at $45°$? Polarizer $0°$, retarder $45°$ and analyzer $-45°$ is the combination Lee and co-workers identified as theoretically minimizing the error. Equation 5 of the journal paper shows that when the retarder azimuth $$\Omega_C$$ is $45°$, the normalizing denominator becomes 1 and the baseline signal carries no trace of $\Psi$ or $\Delta$. Only the source intensity and the reflectance remain in it.
+Why does the retarder sit at $45°$? Polarizer $0°$, retarder $45°$ and analyzer $-45°$ is the combination Lee and co-workers identified as theoretically minimizing the error. Equation 5 of the journal paper shows that when the retarder azimuth $C$ is $45°$, the normalizing denominator becomes 1 and the baseline signal carries no trace of $\Psi$ or $\Delta$. Only the source intensity and the reflectance remain in it.
 
 <img src="/assets/img/posts/ellipsometer-snapshot-acse-system/en/fig1-signal-image.png" alt="Combined signal image spread over angle of incidence and wavelength" width="780">
 _Figure 1. Calculation for a 300 nm SiO₂ film on silicon in this configuration. (a) The detected image divided by the baseline signal, with angle of incidence vertical and wavelength horizontal. (b) Detected intensity along the $0°$, $25°$ and $55°$ lines; the grey dashed curve is the $0°$ line when the beam splitter is given a diattenuation of 0.04._
@@ -115,7 +115,7 @@ Panel (c) shows the effect of fringe count. The number of fringes in the band is
 
 $$N = L(\sigma_{max} - \sigma_{min})$$
 
-and with $L = 40.8\ \mu m$ this instrument has $N \approx 25.5$. More fringes put the extrema closer together, so the envelopes track the baseline better, and the low-pass window widens too. Both methods therefore improve as $N$ grows, and across the whole range EEM stays roughly an order of magnitude ahead of FT. There is a limit to how far the fringe count can be raised; Section 8 takes that up.
+and with $L = 40.8\ \mu m$ this instrument has $N \approx 25.5$. More fringes put the extrema closer together, so the envelopes track the baseline better, and the low-pass window widens too. Both methods therefore improve as $N$ grows, and in the middle of the band EEM stays roughly an order of magnitude ahead of FT across the whole range, while at the band edges its lead shrinks to a few times. There is a limit to how far the fringe count can be raised; Section 8 takes that up.
 
 When its assumptions fail, EEM fails as well. Two cases were checked by calculation.
 
@@ -123,7 +123,7 @@ The first is fringes that are too weak. For an extremum of the signal to remain 
 
 $$A > \frac{1}{2\pi L}\,\left\lvert\frac{d\ln I_{DC}}{d\sigma}\right\rvert$$
 
-For the source in this calculation the right-hand side is 0.01–0.05. But as Section 2 showed, $A$ is zero at normal incidence and grows as the square of the angle at small angles. Near normal incidence the extrema are therefore dragged by the curvature of the baseline and land in the wrong places.
+For the source in this calculation the right-hand side never exceeds 0.05, with a median of 0.016. But as Section 2 showed, $A$ is zero at normal incidence and grows as the square of the angle at small angles. Near normal incidence the extrema are therefore dragged by the curvature of the baseline and land in the wrong places.
 
 For a 300 nm film, EEM's error was 2–30 times larger than FT's at $6°$–$10°$, and 6–13 times smaller again from $12°$ upward. Inside $4°$ almost no extrema survive, so the author's code falls back to Fourier low-pass filtering on those lines. EEM breaks down near the centre of the back focal plane. Those lines carry little sample information anyway, but they are also where the calibration map of Section 7 is least stable.
 
@@ -145,7 +145,7 @@ $$Z\,e^{-j\phi} = A\,e^{-j\chi} = A\cos\chi - jA\sin\chi = a - j\,b$$
 
 The real part is $a$, and $b$ is the imaginary part with its sign flipped. Equation 11 of the author's journal paper gives the sign in this second line wrongly as $+$. Figure 3(b) plots both signs.
 
-$Z = A e^{j(\phi - \chi)}$ holds only under a condition. The amplitude $A(\sigma)$ and phase $\chi(\sigma)$ must change slowly enough compared with the carrier $\phi(\sigma)$ that their spectra do not overlap. This is Bedrosian's theorem. It is effectively the same condition as Post 5, Section 2, where $L$ had to be large enough for the channels to separate. In the end, a thick retarder separates the channels in Fourier demodulation and keeps the Bedrosian condition in Hilbert demodulation.
+$Z = A e^{j(\phi - \chi)}$ holds under a condition. It holds if the amplitude $A(\sigma)$ and phase $\chi(\sigma)$ change slowly enough compared with the carrier $\phi(\sigma)$ that their spectra do not overlap. This sufficient condition is Bedrosian's theorem. It is effectively the same condition as Post 5, Section 2, where $L$ had to be large enough for the channels to separate. In the end, a thick retarder separates the channels in Fourier demodulation and keeps the Bedrosian condition in Hilbert demodulation.
 
 <img src="/assets/img/posts/ellipsometer-snapshot-acse-system/en/fig3-hilbert-demod.png" alt="a and b read by the Hilbert transform, and the demodulation error" width="780">
 _Figure 3. Calculation at $40°$ for a 1000 nm SiO₂ film. Spectral-resolution blur is left out so that only the error of demodulation itself appears. (a) The normalized fringe and the magnitude of the analytic signal. (b) Values read from $Z$ after carrier removal, against the true values; the red dashed curve uses the imaginary part with its sign unchanged and comes out as the exact opposite of $b$. (c) Error in $(a, b)$ read with EEM and the Hilbert transform, against the error of the Fourier channel demodulation of Post 5._
@@ -158,7 +158,7 @@ At the band edges the picture changes. In the outer 5 % the Hilbert approach rea
 
 So far the instrument has been treated as ideal. Real components are not. The journal paper lists these sources of error.
 
-- In the retarder, the dispersion of birefringence is not exactly linear, so the retardance bends slightly with wavenumber (Hagen and co-workers). Decomposing the retarder's Mueller matrix also reveals a depolarizing part that lowers fringe visibility.
+- In the retarder, the birefringence itself varies with wavenumber, so the retardance is not a straight line in wavenumber but bends slightly (Hagen and co-workers). Decomposing the retarder's Mueller matrix also reveals a depolarizing part that lowers fringe visibility.
 - The beam splitter and the various lenses alter the phase and amplitude of the polarization. The polarization effects of the focusing lens pair seen in Post 6, Section 7 belong here too.
 
 Why do these errors become a new problem in the combined instrument? Because the error becomes a map. Post 5's instrument had one angle of incidence and no objective; its retardance error was a single constant $\delta\phi$ set by temperature. Post 6's instrument had an objective but a single wavelength. In this instrument each radius of the back focal plane corresponds to a ray crossing the objective at a different height and tilt, and the light crosses that objective twice. Each wavenumber sees a different bend in the retardance. The error therefore becomes a function of $(\sigma, \theta)$.
@@ -195,7 +195,7 @@ Whether the map carries over to other samples was checked by calculation, with h
 The values were chosen to make the effects easy to see; they are not those of the real instrument. The reference sample is bare silicon and the test samples are SiO₂ films.
 
 <img src="/assets/img/posts/ellipsometer-snapshot-acse-system/en/fig4-error-maps.png" alt="Amplitude and phase error maps and the residual before and after calibration" width="780">
-_Figure 4. Calculation with hypothetical component errors. (a) Amplitude error map $$\varepsilon_A$$ built from bare silicon. (b) Phase error map $$\varepsilon_\chi$$. Both maps leave out angles of incidence inside $3°$. (c) Residual in $(a, b)$ for a 300 nm SiO₂ film, by angle of incidence, excluding the outer 5 % at each end of the band. Grey is before correction, red after correction, and the green dashed curve is after correction when only the phase and visibility errors are present._
+_Figure 4. Calculation with hypothetical component errors. (a) Amplitude error map $$\varepsilon_A$$ built from bare silicon. (b) Phase error map $$\varepsilon_\chi$$. Both maps leave out angles of incidence inside $3°$. (c) Residual in $(a, b)$ for a 300 nm SiO₂ film, by angle of incidence, excluding the outer 5 % at each end of the band. Grey is before correction, red after correction, and the green dashed curve is after correction when only the phase and visibility errors (including the spectral-resolution blur) are present._
 
 The phase map in (b) is, at large angles, a parabola bending along wavelength: the retardance error put in, $25° + 4(\sigma - \bar\sigma)^2$, with its sign reversed. The numbers should not be taken at face value, though. The centre value on the $50°$ line is $-27.5°$, close to the $-25°$ put in. Removing components one at a time shows that the objective contributes about $-20°$ and the beam splitter about $+17°$, almost cancelling. Remove both and the value is exactly $-25.0°$. One map mixes the contributions of several components, so the map alone cannot separate their causes.
 
@@ -203,7 +203,7 @@ Inside the central $\pm 20°$ even the sign changes. On the $15°$ line the frin
 
 The amplitude map in (a) shoots up at the centre. Towards normal incidence the theoretical amplitude of the reference sample, $$A_{ref}$$, goes to zero, so the ratio $$A_M/A_{ref}$$ grows and becomes unstable. The EEM breakdown of Section 4 overlaps at the same place. In the journal paper's measured amplitude map (its Figure 3(d)) the values near $0°$ were also the largest. The empty line of Section 2 becomes, here, the weak point of the calibration.
 
-Panel (c) shows what the calibration achieves. From $8°$ upward the root-mean-square residual in $(a, b)$ drops from 0.24 before calibration to 0.062 after. The effect grows with angle, nearly tenfold at $60°$. The spike in the green dashed curve near $14°$ is the EEM breakdown of Section 4, occurring on the weak fringes of the reference sample, bare silicon.
+Panel (c) shows what the calibration achieves. From $8°$ upward the root-mean-square residual in $(a, b)$ drops from 0.24 before calibration to 0.062 after. It fell nearly tenfold at $60°$, but the reduction is uneven across angles and stays below twofold near $20°$. The spike in the green dashed curve near $14°$ is the EEM breakdown of Section 4, occurring on the weak fringes of the reference sample, bare silicon.
 
 Thickness makes the difference plainer. With film thickness as the only unknown, the full $(a, b)$ data were fitted.
 
@@ -254,7 +254,7 @@ NMSE is the normalized mean squared error between the measured signal and the fi
 
 Does the journal paper's conclusion match its table exactly? The main text of the journal paper says the proposed method is consistently better in accuracy, repeatability and NMSE. Reading the supplementary table row by row tells a slightly different story. NMSE fell by a factor of 3 to 500 on all ten samples. Thickness error fell on eight of ten and actually grew on the 500 nm and 1100 nm samples. Repeatability improved on seven. A smaller signal residual does not always mean a more accurate thickness.
 
-The journal paper also records the remaining limits. Theory and measurement disagreed near the largest angles and at the band edges, especially at 674.95 nm, which is where the Hilbert edge error of Section 5 and the visibility loss of Section 8 pile up together. The refractive-index error of thin films may come from a low-density layer formed early in deposition, which an effective-medium model could improve. Adding retarders to obtain more Mueller elements per angle was left for future work. That will mean getting past the beat problem of Section 4.
+The journal paper also records the remaining limits. Theory and measurement disagreed near the largest angles and at the band edges, especially at 674.95 nm. That is where the Hilbert edge error of Section 5 piles up. The journal paper named inaccurate baseline extraction, limited by the spectral resolution, as the main cause. The visibility loss of Section 8 is in fact larger at the short-wavelength end. The refractive-index error of thin films may come from a low-density layer formed early in deposition, which an effective-medium model could improve. Adding retarders to obtain more Mueller elements per angle was left for future work. That will mean getting past the beat problem of Section 4.
 
 ## Summary
 
@@ -266,7 +266,7 @@ The ideas that carried this series all come together in this post.
 
 - A place that ought to be empty watches the instrument. The normal-incidence line should carry no fringes, so whatever is left on it belongs to the instrument. In Post 5 a redundant channel did that job.
 - A defect turns into a principle. The wavelength dependence of retardance, a defect in Post 2, became the principle of Post 5. This time the residual on a reference sample became the calibration map. And the azimuthal modulation that was Post 6's principle was deliberately switched off to win the wavelength axis.
-- What the instrument averages, the model must average too. After the window function of Post 5 and the focusing of Post 6, the resolution of the line-scan spectrograph is the third case.
+- What the instrument averages, the model must average too. After the window function of Post 5 and the focusing of Post 6, the resolution of the line-scan spectrograph is another case.
 
 In the lineage of scales, the pattern broke. Posts 4 and 6 set their scales from a single minimum, but this scale is a $(\sigma, \theta)$ map and needed a whole reference sample.
 
@@ -276,7 +276,7 @@ The question followed over seven posts is the one written at the end of Post 6. 
 
 - Y. J. Kim, S. J. Lee, H. J. Pahk, "Snapshot angle-resolved channeled spectroscopic micro-ellipsometry for thin-film characterization," *Appl. Opt.* **64**, 3391 (2025), [doi:10.1364/AO.558576](https://doi.org/10.1364/AO.558576). The instrument, EEM, Hilbert demodulation, amplitude and phase calibration, the measured results, and Table S1 of the supplement.
 - Young Joon Kim, "Development of snapshot angle-resolved ellipsometry using a line-scan spectrograph and back focal plane spectral interference," Ph.D. dissertation, Seoul National University, 2025, Ch. 1 and Ch. 3.
-- S. W. Lee et al., "Co-axial spectroscopic snapshot ellipsometry for real-time thickness measurements with a small spot size," *Opt. Express* **28**, 25879 (2020). The azimuth combination of polarizer, retarder and analyzer.
+- S. W. Lee et al., "Co-axial spectroscopic snap-shot ellipsometry for real-time thickness measurements with a small spot size," *Opt. Express* **28**, 25879 (2020). The azimuth combination of polarizer, retarder and analyzer.
 - N. Hagen, P. Buranasiri, Y. Otani, "Compensating for nonlinear dispersion in channeled spectropolarimetry," *Appl. Opt.* **59**, 5032 (2020). Nonlinear dispersion of the retardance.
 - E. Bedrosian, "A product theorem for Hilbert transforms," *Proc. IEEE* **51**, 868 (1963). The condition under which the analytic signal holds.
 - P. Hlubina, D. Ciprian, J. Luňáček, "Spectral interferometric technique to measure the ellipsometric phase of a thin-film structure," *Opt. Lett.* **34**, 2661 (2009). Visibility in spectral interferometry.
