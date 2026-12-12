@@ -30,7 +30,7 @@
 ;     ~/.ssh/authorized_keys 에 등록해 비밀번호 없이 붙게 해 둔다.
 ;   - 맥: KeepingYouAwake 를 설치해 잠금 화면이 꺼지지 않게 한다.
 ;   - 윈도우: ControlMyMonitor(NirSoft)를 cmm 경로에 둔다.
-;   - 이 파일의 바로가기를 shell:startup 에 넣으면 부팅 시 자동 실행된다.
+;   - 이 파일의 바로가기를 shell:startup 에 넣으면 로그인 시 자동 실행된다.
 ; ─────────────────────────────────────────────
 
 ; ===== 준비 =====
@@ -44,7 +44,7 @@ if !FileExist(dsw)
     dsw := A_WinDir "\System32\DisplaySwitch.exe"
 
 cmm := "C:\Tools\ControlMyMonitor\ControlMyMonitor.exe"
-mac := "eddy@192.168.0.79"
+mac := "user@192.168.1.60"
 
 lg    := "YOUR-MONITOR-SERIAL"   ; 공용 모니터 시리얼 번호
 lgMac := 1                       ; 맥(독) 입력

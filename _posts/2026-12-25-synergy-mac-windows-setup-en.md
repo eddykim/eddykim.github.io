@@ -18,6 +18,7 @@ this is the record of them.
 
 > This is a November 2026 snapshot. Three of the six — monitor flicker, clamshell display
 > wake, and automatic reversion — are still unsolved, and each section states its current status.
+> IP addresses and user names are examples.
 
 ## The setup
 
@@ -65,26 +66,26 @@ Adding the Windows IP from the Mac produced **"Serial key mismatch."**
 ### What I tried, and what it told me
 
 - I suspected the network, but the very fact that this error appeared was **proof that the
-  other computer had been reached and had answered.** A failed connection would have said
-  "host unreachable."
+  other computer had been reached and had answered.** Had it never reached the other side, it would have said
+  "Failed," as the next attempt did.
 - The cause was licensing. The Mac was on **Synergy 3 Max** and Windows was using a different key.
 
 ### Fix
 
 Unify both ends on **Synergy 3 Lite**:
-About → Update serial key → sign in with the same Symless account.
+About → Update serial key → sign in with the same Symless account (from 3.9 on, the License page).
 
 ### Then a second failure
 
 With the keys matched, the error became **"Failed."**
-The IP I had entered was `192.254.214.194` — a typo for `169` in the first octet.
+The IP I had entered was `192.254.37.120` — a typo for `169` in the first octet.
 
 > **Lesson**: a changed error message means the previous step is fixed.
 > Stop suspecting the old cause and read the new message as new.
 
 ### Result
 
-Corrected to `169.254.214.194`, connected, mouse and keyboard shared.
+Corrected to `169.254.37.120`, connected, mouse and keyboard shared.
 
 ---
 
@@ -95,7 +96,7 @@ do not use Synergy's own hotkeys, so is there any reason to go above the base ti
 
 Per Symless's documentation, the personal tiers — Lite, Plus and Max — support 3, 5 and 15
 computers respectively as one-time purchases, and **TLS/SSL network encryption and hotkeys are
-in Plus and Max only.** As of November 2026 the prices are $15, $19 and $29. Copy and paste
+in Plus and Max only.** As of late November 2026 the prices are USD 49, USD 59 and USD 69 (they were USD 15, 19 and 29 in the first half of 2026). Copy and paste
 between machines is in every tier.
 
 So the **Lite tier I use is the minimum: no encryption, no hotkeys.** For two computers with
@@ -119,7 +120,8 @@ on the Mac.
 
 **Cause**: the license change reinstalled the app, which reset its permissions. The keystroke
 permission (Accessibility) survived, so mouse and keyboard kept working perfectly — leaving
-only the clipboard broken, which made the cause hard to guess.
+only the clipboard broken, which made the cause hard to guess. (Symless's documentation names
+Accessibility and Local Network, not Input Monitoring; this is what worked in my setup.)
 
 ---
 
@@ -188,13 +190,14 @@ One key switches input source on both operating systems.
 
 ### What I tried
 
-I suspected Synergy's `screenSaverSync = false`; it was unrelated. Synergy has nothing to do
+I suspected Synergy's screen-saver sync; it was unrelated (the `screenSaverSync` option was already
+removed in Deskflow v1.14.1). Synergy has nothing to do
 with video output.
 
 ### A partial cause
 
-The LG monitor's **deep-sleep power mode.** To cut standby draw it shuts down the
-signal-detection circuit as well, so when the dock powered back up the monitor never noticed
+The LG monitor's **deep-sleep power mode.** To cut standby draw it seems to shut down
+signal detection as well, so when the dock powered back up the monitor never noticed
 the signal. Turning that option off reduced the "dock is on but nothing appears" symptom.
 
 For reference, **Smart Energy Saving** in the same menu adjusts brightness to screen content
@@ -204,15 +207,16 @@ and is unrelated to this.
 
 The momentary flicker during use is **still there.** Three candidates:
 
-- **Insufficient dock power**: on a USB-C dock running on bus power alone, with no PD charger,
-  the DP alt-mode link drops and renegotiates whenever ethernet and USB pull current.
+- **Insufficient dock power**: if the dock's power supply falls short, the DP alt-mode link can
+  drop and renegotiate whenever ethernet and USB pull current.
 - **Dock heat**: the link gets less stable as the temperature rises.
 - **Cable and conversion path**: it is currently connected over HDMI, and **I have not yet
   tried a DP cable.**
 
 > **Current status: unsolved.** The cause cannot be pinned down until a DP cable is tried.
 > The cleanest way to separate the variables is to remove the dock and connect the MacBook to
-> the monitor directly. If the symptom disappears it is the dock; if it persists it is the
+> the monitor directly (ideally with the same HDMI cable). If the symptom disappears it is the
+> dock side; if it persists it is the
 > cable or the monitor.
 
 ---
@@ -252,12 +256,16 @@ that lands in that window succeeds while others fail. This is not something a se
 ### Attempt 4: SSH — worked
 
 **An SSH connection wakes the Mac by itself.** No magic packet needed.
+This relies on Wake for network access being on in System Settings.
 
 Enable remote login on the Mac:
 
 ```bash
 sudo systemsetup -setremotelogin on
 ```
+
+If Terminal lacks Full Disk Access the command is refused; turn on Remote Login under System
+Settings > General > Sharing instead.
 
 Then register a key from Windows, so the connection needs no password:
 
@@ -272,7 +280,9 @@ Pass it to the Mac through Synergy's clipboard sharing, then in the Mac's termin
 mkdir -p ~/.ssh && pbpaste >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authorized_keys
 ```
 
-> **Note**: existing files in the Windows `.ssh` folder do not interfere. Each direction needs
+> **Note**: existing files in the Windows `.ssh` folder do not interfere. If `id_ed25519` already
+> exists, though, `ssh-keygen` asks whether to overwrite it; answer n and keep using the existing
+> key. Each direction needs
 > a different file: the initiating side needs `id_ed25519` (the private key), the receiving
 > side needs `authorized_keys` (the list of public keys).
 > The opposite direction — Mac to Windows — is written up in
@@ -286,14 +296,14 @@ Even when SSH woke it, the Mac sometimes stayed in **dark wake** with no display
 out that **two commands in succession** were needed to light it.
 
 ```powershell
-ssh eddy@192.168.0.79 "caffeinate -u -t 5"
-ssh eddy@192.168.0.79 "system_profiler SPDisplaysDataType"
+ssh user@192.168.1.60 "caffeinate -u -t 5"
+ssh user@192.168.1.60 "system_profiler SPDisplaysDataType"
 ```
 
 The same command was useful for diagnosis.
 
 ```powershell
-ssh eddy@192.168.0.79 "system_profiler SPDisplaysDataType | grep -E 'Online|Asleep'"
+ssh user@192.168.1.60 "system_profiler SPDisplaysDataType | grep -E 'Online|Asleep'"
 ```
 
 - `Display Asleep: Yes` → the Mac is awake and **only the display output** is asleep
@@ -323,7 +333,8 @@ cleanly.
 **Monitor input switching**: ControlMyMonitor (DDC/CI, VCP code 60 = Input Select)
 
 I found the LG UltraGear's input values by trial. In place of `<monitor serial>` below, put
-your own monitor's serial number as reported by `ControlMyMonitor.exe /smonitors`.
+your own monitor's serial number as listed by `ControlMyMonitor.exe /smonitors monitors.txt` (or
+shown in the program window).
 
 ```
 ControlMyMonitor.exe /SetValue "<monitor serial>" 60 1   → Mac input
@@ -396,6 +407,7 @@ CheckDock() {
     if (prev = -1)              ; the first check after startup only records
         return
 
+    ; (confirmation dialog omitted here)
     if (alive = 1)
         ToMacMode()
     else
@@ -407,7 +419,7 @@ The full script is in `_code/synergy-mac-windows-setup/dual-control.ahk`
 ([view on GitHub](https://github.com/eddykim/eddykim.github.io/blob/main/_code/synergy-mac-windows-setup/dual-control.ahk)).
 It also covers the Hangul/English pass-through, the manual switch shortcut (`Ctrl+Alt+D`), the
 confirmation dialog before switching, and the `Sysnative` path handling that 32-bit AHK needs.
-A shortcut in the `shell:startup` folder makes it run at boot.
+A shortcut in the `shell:startup` folder makes it run when I sign in.
 
 > **Current status: half done.**
 > Switching to Mac mode when the dock powers on works.
@@ -470,13 +482,13 @@ variables first.
 
 **Read the error message precisely.**
 "Serial key mismatch" was proof the network was already connected.
-"Connection refused" meant the IP was right and no service was on the port.
+"Connection refused" usually means the IP is right and no service is on the port.
 When the message changes, the cause has changed.
 
 **Separate symptoms by layer.**
 "No display" covers three distinct states that look identical: ① the Mac is not waking,
 ② the Mac woke but its output is asleep, ③ the Mac is outputting but the monitor is not
-receiving. One line — `system_profiler | grep -E 'Online|Asleep'` — split them apart.
+receiving. One line — `system_profiler SPDisplaysDataType | grep -E 'Online|Asleep'` — split them apart.
 
 **Check that the command exists on that OS.**
 I used `setsid` at one point and lost a lot of time to it. It is a Linux command and macOS
@@ -495,8 +507,8 @@ spent a fair amount of time trying to solve them by adjusting script timing.
 
 ## References
 
-- [Synergy purchase FAQ](https://symless.com/purchase/faq) — Symless; the source for personal tier prices
-- [Differences between the business and personal editions](https://support.symless.com/hc/en-us/articles/33562900219665-What-are-the-differences-between-the-business-and-personal-editions) — Symless; computers per tier and whether TLS and hotkeys are included
+- [Synergy purchase FAQ](https://symless.com/synergy/purchase) — Symless; personal tier prices, computer counts, TLS and hotkeys
+- [Differences between the business and personal editions](https://support.symless.com/hc/en-us/articles/33562900219665-What-are-the-differences-between-the-business-and-personal-editions) — Symless; one-time personal license versus business service
 - [Deskflow](https://github.com/deskflow/deskflow) — Synergy's upstream open-source project
 - [Deskflow](https://wiki.archlinux.org/title/Deskflow) — Arch Wiki; the relationship with Synergy and the sponsorship
 - [AutoHotkey v2 documentation](https://www.autohotkey.com/docs/v2/)

@@ -14,6 +14,7 @@ description: "맥북 클램쉘과 윈도우 데스크탑을 키보드·마우스
 
 > 이 글은 2026년 11월 기준 기록이다. 여섯 중 셋(모니터 깜박임, 클램쉘 디스플레이 점등,
 > 자동 복귀)은 아직 해결되지 않았고, 각 절에 현재 상태를 적어 두었다.
+> IP 주소와 사용자명은 예시값이다.
 
 ## 환경
 
@@ -61,25 +62,25 @@ description: "맥북 클램쉘과 윈도우 데스크탑을 키보드·마우스
 ### 시도와 판단
 
 - 네트워크 문제로 의심했으나, 이 에러가 떴다는 것 자체가 **상대 컴퓨터에 접속해 응답을 받아왔다는 증거**였다.
-  연결이 안 됐다면 "host unreachable"이 떴을 것이다.
+  상대에 닿지 못했다면 바로 뒤에 겪은 것처럼 "Failed"가 떴을 것이다.
 - 원인은 라이선스였다. 맥은 **Synergy 3 Max**, 윈도우는 다른 키를 쓰고 있었다.
 
 ### 해결
 
 양쪽 모두 **Synergy 3 Lite**로 시리얼 키를 통일.
-About → Update serial key → 같은 Symless 계정으로 로그인.
+About → Update serial key → 같은 Symless 계정으로 로그인(3.9판부터는 License 화면).
 
 ### 이어진 두 번째 실패
 
 키를 맞추자 이번엔 **"Failed"**.
-입력된 IP가 `192.254.214.194`였다. 첫 옥텟을 `169`로 쳐야 하는데 오타였다.
+입력된 IP가 `192.254.37.120`이었다. 첫 옥텟을 `169`로 쳐야 하는데 오타였다.
 
 > **교훈**: 에러 메시지가 바뀌었다는 건 앞 단계가 해결됐다는 뜻이다.
 > 같은 원인을 계속 의심하지 말고 새 메시지를 새로 읽자.
 
 ### 결과
 
-`169.254.214.194`로 수정 후 정상 연결. 마우스·키보드 공유 성공.
+`169.254.37.120`으로 수정 후 정상 연결. 마우스·키보드 공유 성공.
 
 ---
 
@@ -90,7 +91,7 @@ About → Update serial key → 같은 Symless 계정으로 로그인.
 
 Symless의 문서를 보면 개인용 티어는 Lite·Plus·Max가 각각 컴퓨터 3대·5대·15대를 지원하는
 1회 결제 방식이고, **TLS/SSL 네트워크 암호화와 핫키는 Plus와 Max에만** 들어 있다.
-가격은 2026년 11월 기준 Lite $15, Plus $19, Max $29다.
+가격은 2026년 11월 말 기준 Lite 49달러, Plus 59달러, Max 69달러다(2026년 상반기에는 15·19·29달러였다).
 클립보드 공유는 모든 티어에 들어 있다.
 
 즉 필자가 쓰는 **Lite는 암호화도 핫키도 없는 최소 티어**다.
@@ -114,6 +115,7 @@ Symless의 문서를 보면 개인용 티어는 Lite·Plus·Max가 각각 컴퓨
 **원인**: 라이선스 변경으로 앱이 재설치되면서 권한이 초기화됐다.
 키 입력 권한(손쉬운 사용)은 살아 있어 마우스·키보드는 멀쩡히 동작하는 탓에
 클립보드만 안 되는 증상으로 나타나 원인을 짐작하기 어려웠다.
+(Symless 문서는 손쉬운 사용과 로컬 네트워크 권한만 들고 입력 모니터링은 언급하지 않는다. 필자 환경에서 통한 방법이다.)
 
 ---
 
@@ -182,13 +184,13 @@ macOS 시스템 단축키는 합성 이벤트에도 정상 반응한다. Karabin
 
 ### 시도
 
-Synergy의 `screenSaverSync = false`를 의심했으나 무관했다.
+Synergy의 화면 보호기 동기화를 의심했으나 무관했다(그 설정 `screenSaverSync`는 Deskflow v1.14.1에서 이미 빠졌다).
 Synergy는 영상 출력에 전혀 관여하지 않는다.
 
 ### 부분적 원인
 
 LG 모니터의 **초절전 전력 모드**였다.
-대기 전력을 줄이려고 신호 감지 회로까지 꺼버려서,
+대기 전력을 줄이려고 신호 감지까지 꺼지는 듯해,
 독 전원이 다시 들어와도 모니터가 신호를 알아채지 못했다.
 이 옵션을 끄자 "독을 켰는데 화면이 안 뜨는" 증상은 줄었다.
 
@@ -200,14 +202,14 @@ LG 모니터의 **초절전 전력 모드**였다.
 사용 중 화면이 순간적으로 깜박이는 현상은 **여전히 남아 있다.**
 의심되는 후보는 셋이다.
 
-- **독의 전원 부족**: USB-C 독에 PD 충전기 없이 버스 파워만으로 쓰면
-  이더넷·USB가 전류를 끌어갈 때 DP alt-mode 링크가 순간 끊겼다 재협상된다.
+- **독의 전원 부족**: 독 전원이 모자라면
+  이더넷·USB가 전류를 끌어갈 때 DP alt-mode 링크가 순간 끊겼다 재협상될 수 있다.
 - **독의 발열**: 온도가 올라갈수록 링크가 불안정해진다.
 - **케이블/변환 경로**: 현재 HDMI로 연결돼 있는데, **DP 케이블은 아직 시도해보지 않았다.**
 
 > **현재 상태: 미해결.** DP 케이블로 바꿔보기 전까지는 원인을 특정할 수 없다.
-> 가장 확실한 절분 방법은 독을 빼고 맥북에서 모니터로 직결해보는 것이다.
-> 증상이 사라지면 독, 그대로면 케이블이나 모니터다.
+> 가장 확실한 분리 방법은 독을 빼고 맥북에서 모니터로 직결해보는 것이다(가능하면 같은 HDMI 케이블로).
+> 증상이 사라지면 독 쪽, 그대로면 케이블이나 모니터다.
 
 ---
 
@@ -246,12 +248,15 @@ PowerShell로 매직 패킷을 보냈지만 반응이 없었다.
 ### 시도 4: SSH — 성공
 
 **SSH 접속 자체가 맥을 깨운다.** 매직 패킷이 필요 없었다.
+시스템 설정의 '네트워크 접근 시 깨우기'(Wake for network access)가 켜져 있어야 되는 동작이다.
 
 맥에서 원격 로그인을 켜고:
 
 ```bash
 sudo systemsetup -setremotelogin on
 ```
+
+터미널에 전체 디스크 접근 권한이 없으면 이 명령이 거부된다. 그때는 시스템 설정 > 일반 > 공유에서 원격 로그인을 켠다.
 
 윈도우에서 키를 등록한다. 비밀번호 없이 접속하기 위한 단계다.
 
@@ -267,6 +272,7 @@ mkdir -p ~/.ssh && pbpaste >> ~/.ssh/authorized_keys && chmod 600 ~/.ssh/authori
 ```
 
 > **참고**: 윈도우 `.ssh` 폴더에 기존 파일이 있어도 무관하다.
+> 다만 `id_ed25519`가 이미 있으면 `ssh-keygen`이 덮어쓸지 묻는데, n으로 답하고 기존 키를 쓰면 된다.
 > 방향마다 필요한 파일이 다르다. 거는 쪽은 `id_ed25519`(개인키),
 > 받는 쪽은 `authorized_keys`(공개키 목록)다.
 > 맥에서 윈도우로 거는 반대 방향 설정은
@@ -279,14 +285,14 @@ SSH로 깨워도 **다크웨이크** 상태라 화면이 안 켜지는 경우가
 확인 결과 아래 **두 명령을 연달아** 실행해야 디스플레이가 켜졌다.
 
 ```powershell
-ssh eddy@192.168.0.79 "caffeinate -u -t 5"
-ssh eddy@192.168.0.79 "system_profiler SPDisplaysDataType"
+ssh user@192.168.1.60 "caffeinate -u -t 5"
+ssh user@192.168.1.60 "system_profiler SPDisplaysDataType"
 ```
 
 상태 진단에도 이 명령이 유용했다.
 
 ```powershell
-ssh eddy@192.168.0.79 "system_profiler SPDisplaysDataType | grep -E 'Online|Asleep'"
+ssh user@192.168.1.60 "system_profiler SPDisplaysDataType | grep -E 'Online|Asleep'"
 ```
 
 - `Display Asleep: Yes` → 맥은 깨어 있고 **디스플레이 출력만** 잠든 상태
@@ -315,7 +321,7 @@ ssh eddy@192.168.0.79 "system_profiler SPDisplaysDataType | grep -E 'Online|Asle
 **모니터 입력 전환**: ControlMyMonitor (DDC/CI, VCP 코드 60 = Input Select)
 
 LG UltraGear의 입력 값을 실측으로 찾았다. 아래 `<모니터 시리얼>` 자리에는
-`ControlMyMonitor.exe /smonitors`로 조회한 자기 모니터의 시리얼 번호를 넣는다.
+`ControlMyMonitor.exe /smonitors monitors.txt`로 저장한 목록(또는 프로그램 창)에서 확인한 자기 모니터의 시리얼 번호를 넣는다.
 
 ```
 ControlMyMonitor.exe /SetValue "<모니터 시리얼>" 60 1   → 맥 입력
@@ -388,6 +394,7 @@ CheckDock() {
     if (prev = -1)              ; 시작 직후 첫 확인은 기록만
         return
 
+    ; (전환 전 확인창 부분은 생략)
     if (alive = 1)
         ToMacMode()
     else
@@ -399,7 +406,7 @@ CheckDock() {
 ([GitHub에서 보기](https://github.com/eddykim/eddykim.github.io/blob/main/_code/synergy-mac-windows-setup/dual-control.ahk)).
 한/영 전달, 수동 전환 단축키(`Ctrl+Alt+D`), 전환 전 확인창,
 32비트 AHK의 `Sysnative` 경로 처리까지 들어 있다.
-`shell:startup` 폴더에 바로가기를 넣어 부팅 시 자동 실행되게 했다.
+`shell:startup` 폴더에 바로가기를 넣어 로그인할 때 자동 실행되게 했다.
 
 > **현재 상태: 절반 완성.**
 > 독을 켤 때 맥 모드로 넘어가는 건 동작한다.
@@ -460,13 +467,13 @@ CheckDock() {
 
 **에러 메시지를 정확히 읽자.**
 "Serial key mismatch"는 네트워크가 이미 연결됐다는 증거였다.
-"Connection refused"는 IP는 맞고 포트에 서비스가 없다는 뜻이었다.
+"Connection refused"는 대개 IP는 맞고 포트에 서비스가 없다는 뜻이다.
 메시지가 바뀌면 원인도 바뀐 것이다.
 
 **증상을 층별로 분리하자.**
 "화면이 안 켜진다"는 ① 맥이 안 깨어남 ② 맥은 깨어났는데 출력이 잠듦
 ③ 맥은 출력하는데 모니터가 못 받음, 세 가지가 전부 같은 모습으로 나타난다.
-`system_profiler | grep -E 'Online|Asleep'` 한 줄이 이 셋을 갈라줬다.
+`system_profiler SPDisplaysDataType | grep -E 'Online|Asleep'` 한 줄이 이 셋을 갈라줬다.
 
 **명령어가 그 OS에 있는지 확인하자.**
 중간에 `setsid`를 썼다가 한참 헤맸다. 리눅스 명령어고 macOS에는 없다.
@@ -485,8 +492,8 @@ Karabiner로 합성 이벤트를 잡으려 애쓰는 대신 변환을 윈도우�
 
 ## 참고자료
 
-- [Synergy 구매 FAQ](https://symless.com/purchase/faq) — Symless. 개인용 티어 가격의 출처
-- [개인용·기업용 에디션 차이](https://support.symless.com/hc/en-us/articles/33562900219665-What-are-the-differences-between-the-business-and-personal-editions) — Symless. 티어별 컴퓨터 수와 TLS·핫키 포함 여부
+- [Synergy 구매 FAQ](https://symless.com/synergy/purchase) — Symless. 개인용 티어 가격·대수·TLS·핫키 포함 여부
+- [개인용·기업용 에디션 차이](https://support.symless.com/hc/en-us/articles/33562900219665-What-are-the-differences-between-the-business-and-personal-editions) — Symless. 개인용 1회 결제와 기업용 서비스의 차이
 - [Deskflow](https://github.com/deskflow/deskflow) — Synergy의 업스트림 오픈소스 프로젝트
 - [Deskflow](https://wiki.archlinux.org/title/Deskflow) — Arch Wiki. Synergy와의 관계와 후원 내역
 - [AutoHotkey v2 문서](https://www.autohotkey.com/docs/v2/)
