@@ -126,6 +126,8 @@ Since the HIO input is not an object estimate, its error does not fall smoothly.
 
 ## 6. Why Does the Hybrid Input-Output Algorithm Work Where Error Reduction Fails?
 
+### Convex and Nonconvex Sets
+
 Why does HIO work where ER fails? Recasting phase retrieval as geometry makes it visible. There is the set $S$ of objects satisfying the support constraint and the set $M$ of objects with the measured magnitude. The answer is their intersection. $S$ is convex. Mixing two objects inside the support leaves the result inside the support. $M$ is not convex. Mixing two complex numbers of equal magnitude produces a smaller magnitude, just as the chord between two points on a circle passes inside it. This difference decides the fate of the two algorithms.
 
 When both sets are convex and they intersect, simply alternating projections is known to reach the intersection. When one is not convex, that guarantee disappears. A 2D toy shows how. The straight line is $S$, the curve is $M$, and they meet only at the star.
@@ -134,6 +136,8 @@ When both sets are convex and they intersect, simply alternating projections is 
 _Fig 7. The star is the intersection of the two sets; ER (red) is trapped where the sets come closest, and HIO (blue) is pushed along the gap and finds the intersection._
 
 ER (red) slides into the valley where the curve comes closest to the line and stops there. At that point the two projections point at each other, leaving no reason to move. The remaining gap is 0.077. HIO (blue) behaves differently. As long as a gap remains, it keeps pushing its input in the gap's direction. It is pushed downwards for 200 iterations. Then, the moment the nearest point on the curve jumps to the other branch, it moves sideways. After that it circles the intersection and settles exactly on it after several hundred iterations. Marchesini summarized HIO as an algorithm that keeps moving in the direction of the gap.
+
+### Combinations of Projections and Reflections
 
 In this framework many algorithms are combinations of projections $P$ and reflections $R = 2P - I$. Here $I$ is the identity operation, which changes nothing. ER is $P_s P_m$, and the RAAR (relaxed averaged alternating reflections) algorithm proposed by Luke is $\tfrac{\beta}{2}(R_s R_m + I) + (1-\beta) P_m$. Without a positivity constraint and with $\beta = 1$, HIO and RAAR become the same formula.
 
@@ -149,7 +153,9 @@ Different combinations behave differently. RAAR proved sensitive to $\beta$. For
 
 For the real object too, RAAR with $\beta = 0.9$ never succeeded in 500 iterations, while HIO with the same $\beta$ succeeded every time. Among these closely related algorithms, it is hard to name one as better in general. RAAR's success or failure depended on β, and how it compares with HIO under the same conditions may also depend on β.
 
-More recently, the same problem has been attacked directly as optimization. The Wirtinger flow of Candès and colleagues takes the intensity mismatch as its objective and descends its gradient. The starting point, however, is chosen carefully with a spectral method. For random measurement vectors it provably converges to the answer from a nearly minimal number of measurements. That guarantee, however, concerns random measurements or several diffraction patterns coded with different masks. For a single diffraction pattern, as in this post, no such proof exists. So with a single pattern we cannot expect the Wirtinger flow guarantee to hold. The limit against noise, which Section 7 will show, appears to come from the measurement rather than the algorithm.
+### Direct Optimization
+
+More recently, the same problem has been attacked directly as optimization. The Wirtinger flow of Candès and colleagues takes the intensity mismatch as its objective and descends its gradient. The starting point, however, is chosen carefully with a spectral method. For random measurement vectors it provably converges to the answer from a nearly minimal number of measurements. That guarantee, however, concerns random measurements or several diffraction patterns coded with different masks. For a single diffraction pattern, as in this post, no such proof exists. The limit against noise, which Section 7 will show, appears to come from the measurement rather than the algorithm.
 
 ## 7. What Happens When the Measurement Is Noisy and the Twin Remains?
 

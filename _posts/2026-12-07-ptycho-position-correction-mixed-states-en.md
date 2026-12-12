@@ -36,9 +36,13 @@ With wrong positions, the algorithm believes the pixel was illuminated by the wr
 
 Can the wrong positions, then, be recovered from the data? The positions can be treated as unknowns and found together with the rest. In their handbook chapter, Rodenburg and Maiden name annealing and cross-correlation as the two most common methods. They describe the gradient-based conjugate-gradient family separately, as a computationally heavier option. This post compares annealing with a gradient method. The gradient method follows directly from the cost function of Post 6 and is a simplification of the conjugate-gradient family.
 
+### Annealing
+
 The first is the annealing method of Maiden and colleagues. It starts from a reconstruction that ignores position errors and then moves the positions slightly, one at a time. For each position, a few random candidates are generated around the current position. The diffraction pattern of each candidate is computed from the current specimen and probe, and the position moves to the candidate that best matches the measurement.
 
 The radius for drawing candidates shrinks as the iterations proceed. At first positions can wander far, and later they settle on a single point. Here the radius started at 1 pixel, comparing four candidates with the current position.
+
+### Gradient Method
 
 The second is a gradient method. Which way should a position move to lower the cost? Differentiating the amplitude cost $E_j$ of Post 6 with respect to the position gives that direction. $$E_j$$ is the amplitude cost at position $j$.
 
@@ -49,6 +53,8 @@ Here $\mathbf{d}$ is the sub-pixel shift of position $j$. $\chi_j = \left(1 - \s
 The larger the probe gradient $\nabla P$, the larger this quantity. The same property that made the reconstruction sensitive to position in Section 1 becomes the clue for finding it. Positions were moved by a Gauss–Newton step. The step was this gradient divided by its squared size, multiplied by 0.5 and limited to 0.5 pixel per step.
 
 There is, however, one shift the data cannot fix. It is the shift that moves all positions together in the same direction. This is the shift ambiguity from [Post 4](/en/posts/ptycho-probe-ambiguity-raster-rpie/). If the specimen moves along with them, the measurement is unchanged, so the data cannot fix the mean of the positions. The mean of the corrections was therefore reset to zero at every iteration.
+
+### Comparing the Two Methods
 
 <img src="/assets/img/posts/ptycho-position-correction-mixed-states/en/fig2-position-correction.png" alt="Final specimen error versus position error, and the position error reduced by annealing and the gradient method at 1.4 px rms" width="950">
 _Fig 2. Left, final specimen error versus position error (3 error draws; the shading spans minimum to maximum); right, convergence of the remaining position error at 1.4 px rms. Both methods cut the error sharply._
@@ -92,7 +98,7 @@ How strongly do the modes mix in real experiments? Thibault and Menzel reported 
 
 ## 4. How Is Light That Is Not Fully Coherent Reconstructed?
 
-What happens when data from mixed modes are reconstructed with a single coherent wave? The top middle of Fig 6 shows the result. With 72 % occupancy the specimen error is 0.86–0.98: effectively nothing is recovered. The same holds at 47 %. In Thibault and Menzel's experiment, the reconstruction assuming coherence also failed.
+What happens when data from mixed modes are reconstructed with a single coherent wave? The one-mode point on the left of Fig 5 shows the result. With 72 % occupancy the specimen error is 0.86–0.98: effectively nothing is recovered. The same holds at 47 %. In Thibault and Menzel's experiment, the reconstruction assuming coherence also failed.
 
 How should such data be reconstructed, then? The cure is to fix the model. Thibault and Menzel represented the probe with several modes and reconstructed them together. This is called mixed-state ptychography.
 
@@ -122,7 +128,7 @@ The recovered occupancies match the true ones well. With eight modes, the 72 % c
 <img src="/assets/img/posts/ptycho-position-correction-mixed-states/en/fig6-mode-reconstruction.png" alt="Phase reconstructed with one and three modes from data with 72 % occupancy, and amplitudes of the true and recovered modes" width="950">
 _Fig 6. Phase reconstructed with one and three modes from data with a 72 % dominant mode, and the true and recovered modes. This is a single three-mode reconstruction from one pattern order, so its specimen error and occupancies differ slightly from the table and text (medians, eight modes). The first mode agrees; the second and third are mixtures of the true two-lobed shapes._
 
-Comparing the modes at the bottom of Fig 6, the first mode is nearly identical. The recovered second and third modes, however, are mixtures of the true two-lobed shapes. Why do they mix? Their occupancies are equal, so any linear combination mixing the two gives the same data. Modes with equal occupancy have no fixed way of mixing. This is not a failure of the reconstruction but a freedom the measurement cannot distinguish. It is of the same kind as the ambiguities of Post 4.
+The top middle of Fig 6 is the phase reconstructed with one mode. Comparing the modes at the bottom, the first mode is nearly identical. The recovered second and third modes, however, are mixtures of the true two-lobed shapes. Why do they mix? Their occupancies are equal, so any linear combination mixing the two gives the same data. Modes with equal occupancy have no fixed way of mixing. This is not a failure of the reconstruction but a freedom the measurement cannot distinguish. It is of the same kind as the ambiguities of Post 4.
 
 ## 5. Why Does Error Remain Even with the Right Number of Modes?
 

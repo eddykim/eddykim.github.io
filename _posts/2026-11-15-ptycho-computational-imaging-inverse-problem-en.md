@@ -88,6 +88,8 @@ The largest singular value divided by the smallest is called the condition numbe
 
 What should we do with components that hold nothing but noise? The measurement cannot say what the signal was along those directions, so something else has to fill the gap. The humblest assumption is that the signal is not absurdly large. Attaching that assumption to the objective as a penalty gives Tikhonov regularization.
 
+### Tikhonov Regularization and Filter Factors
+
 $$ \hat{x} = \arg\min_x \; \lVert Ax - y \rVert^2 + \lambda^2 \lVert x \rVert^2 $$
 
 The first term asks the solution to explain the measurement, the second to stay small, and $\lambda$ sets the balance. Written with the SVD, its effect is plain: each term of the least-squares solution is multiplied by a filter factor.
@@ -101,9 +103,13 @@ _Fig 6. Left: Tikhonov reconstructions for $\lambda$ = 0.001 (grey), 0.052 (blue
 
 Too small a $\lambda$ (grey) leaves the noise in; too large (red) smears the signal as well. At the error-minimizing $\lambda = 0.052$ the relative error is 0.198. That point is the bottom of the blue curve in the middle panel of Fig. 6. Solving the same measurement without regularization gives roughly 1.2, so the error is almost six times smaller. The value differs slightly from the 1.5 in Fig. 4 because the noise realization is different.
 
+### Wiener Filter and Maximum a Posteriori Estimate
+
 The same answer arrives by other routes. With periodic edges, the Tikhonov solution becomes a filter that multiplies each frequency by $\overline{H} / (\lvert H \rvert^2 + \lambda^2)$. This is Goodman's Wiener filter with the noise-to-signal power spectral ratio set to a constant $\lambda^2$. The Wiener filter is derived as the linear filter of least mean-square error. It reduces to the inverse filter where the signal-to-noise ratio is high, and it attenuates strongly where the ratio is low. Computing both side by side, they agree to the order of $4 \times 10^{-14}$.
 
 There is also a probabilistic reading. Suppose the noise is Gaussian, and the signal is also given a Gaussian prior of zero mean. Then the Tikhonov solution is the maximum a posteriori (MAP) estimate. The penalty term is prior knowledge. Goodfellow and colleagues explain weight decay (L2 regularization) in deep learning the same way. The Levenberg-Marquardt (LM) method of [Optimization 3](/en/posts/optimization-levenberg-marquardt/) has the same structure. There a damping term $\mu I$ was added to $J^T J$, formed from the Jacobian matrix $J$, to stabilize each step.
+
+### Criteria for Choosing the Regularization Strength
 
 That leaves the choice of $\lambda$. The "error-minimizing $\lambda$" above can only be found when the answer is known. Real data never come with the answer.
 
@@ -187,7 +193,7 @@ Examples abound. Nagahara and colleagues moved the sensor along the optical axis
 
 Undoing a blur looks solvable once the forward model is known, but it collapses the moment noise is divided by small singular values. There were two broad defences. On the computing side, the missing components are filled with assumptions: that the solution is small (Tikhonov), smooth, or has sparse gradients (TV), and stopping an iteration early has the same effect. The strength of the assumption is set by the size of the noise. On the measuring side, the optics are designed to lose less information in the first place. How the work is divided between the two is decided by the kind and size of the noise.
 
-In practice, when the noise size $\sigma$ is known, use the discrepancy principle to choose $\lambda$. When it is not, use the L-curve, remembering that its corner is blurred when the condition number is only in the hundreds.
+$\lambda$ is chosen by the discrepancy principle when $\sigma$ is known and by the L-curve when it is not.
 
 The forward model in this post stayed linear throughout. With $y = Ax$, superposition holds and the SVD explains everything. The story changes when the detector records intensity. A sensor stores not the complex amplitude but its squared magnitude, so the forward model becomes $y = \lvert Ax \rvert^2$. The phase vanishes from the measurement entirely, and the equation is no longer linear. This is the difficulty met in the phase contrast of Electron Microscopy Foundations 6, mentioned at the end of Section 2. The next post takes up phase retrieval, recovering phase from intensity alone. It starts from the iterative method of Gerchberg and Saxton (1972). It then follows how Fienup repaired it and asks why it still occasionally stalls.
 

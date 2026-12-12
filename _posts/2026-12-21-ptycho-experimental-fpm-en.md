@@ -105,6 +105,8 @@ Where is the model wrong? We add each suspect to the model one at a time and wat
 
 LEDs at equal distance have no fixed update order, so the residuals shift by about 0.01 between environments. Differences smaller than 0.01 should be read with that in mind.
 
+### LED Brightness Correction
+
 Which calibration does the most? LED brightness. LEDs differ in brightness at the same current. Less light also reaches the sample from oblique LEDs. The correction is simple. During reconstruction, each image gets a factor $$c_j$$ that multiplies the measured amplitude to match the size of the model.
 
 $$
@@ -117,6 +119,8 @@ What is happening? It is the scale ambiguity of [post 4](/posts/ptycho-probe-amb
 
 The fix follows the same idea as the intensity pinning of [post 5](/posts/ptycho-momentum-difference-map/). We tie the median of the factors to 1 at every iteration. Once tied, the factors spread over 0.40–1.56. Since they multiply amplitudes, the spread in intensity is more than tenfold. The factors for dim dark-field images, though, probably absorb model mismatch as well as LED brightness.
 
+### Pupil Recovery and LED Position Correction
+
 Pupil recovery uses EPRY (embedded pupil function recovery) from [post 8](/posts/ptycho-fourier-ptychography/) as is. EPRY recovers the pupil together with the sample. This correction lowers the residual by another 0.013.
 
 LED position correction carries the position correction of [post 7](/posts/ptycho-position-correction-mixed-states/) over to Fourier space, scanning a fixed grid instead of random candidates. For each LED, the candidates are the 5×5 integer pixels around its current illumination wavevector, and the LED moves to the candidate with the smallest residual for its image. Any shift shared by all LEDs is undone. This correction moves the LEDs by 1.3 pixels rms and lowers the residual by 0.007.
@@ -124,11 +128,15 @@ LED position correction carries the position correction of [post 7](/posts/ptych
 <img src="/assets/img/posts/ptycho-experimental-fpm/en/fig4-calibration-ladder.png" alt="Residual bars for each calibration step with the noise floor, drift of the unbound brightness-factor median, and the model-minus-measurement difference image" width="950">
 _Fig 4. Residual at each calibration step with the noise floor (left), the median of the brightness factors drifting to zero when left unbound (middle), and the difference between model and measurement for the centre image after all calibrations (right)._
 
+### The Remaining Residual
+
 Still, 0.109 remains, eight times the noise floor. What is the remaining part? The difference image on the right of Fig 4 shows it. Fringes follow the edges of the target bars, and there is a large gradient across the whole image.
 
 The edge fringes may be a sign that the model pupil has not captured the real lens fully. The gradient may come from the illumination angle varying across the field. The LEDs are 9 cm from the sample, so the illumination angle differs by 0.003 rad between the two ends of the 258 µm field. Partial coherence, covered in post 7, is another candidate. It arises because the LEDs are not point sources.
 
 This post stops here. But the fact that the residual does not reach the floor is itself information. Without ground truth, we know the model is still missing something.
+
+### NA Test and the PtyLab Data
 
 Varying the objective NA in the model is the same kind of test. At NAs of 0.08, 0.09, 0.10, 0.11 and 0.12, the residuals are 0.315, 0.317, 0.116, 0.149 and 0.212 in turn. There is a clear minimum at the nominal 0.1.
 

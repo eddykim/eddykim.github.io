@@ -72,9 +72,13 @@ Did momentum then do nothing? Compare, in Fig 2, rPIE with a small step for the 
 
 Does the mPIE that worked on the diffuser also work on other probes? Running the same mPIE on the pinhole probe used since Post 3 tells a different story. With Maiden's values, mPIE reaches 0.024 in only one of five runs; the others fail. rPIE without momentum gives 0.00055–0.00072 on the same problem in all five. What goes wrong?
 
+### Drift along the Scale Exchange
+
 The cause is the scale exchange that Post 4, Section 1 called harmless. Multiplying the specimen by some constant $c$ and dividing the probe by $c$ leaves the measurement unchanged. Along that direction the cost does not change at all, so if the updates drift slightly that way, nothing pulls them back. In terms of the valley in Section 1, it is a perfectly flat floor with no wall. A ball on it has no reason to stop. With gradient descent, the small steps accumulated along this direction simply stay as they are. Momentum turns that small drift into velocity and keeps it rolling.
 
 The left of Fig 3 shows the total probe power for mPIE run without holding the power fixed. After 300 iterations, three of five runs had grown by more than $10^{21}$ times the target, and one had shrunk to $10^{-84}$ times. The specimen moves the opposite way by the same factor.
+
+### Accumulation That Survives a Fixed Power
 
 It looks as if fixing the probe power should stop the drift. By Parseval's theorem, the total intensity of a pattern recorded where the transmission is 1 equals the total probe power $\sum \lvert P \rvert^2$. So at every momentum step the probe power was set to the total intensity of the brightest pattern, and the specimen was multiplied by the reciprocal factor. The product $PO$ is unchanged, so the measurement is unaffected. Maiden and colleagues also mention a power-correction step in their supplement. The supplement itself, however, was not consulted for this post. All rPIE and mPIE runs in this post use this control.
 
@@ -88,6 +92,8 @@ A pixel that is never illuminated shows it. rPIE never touches such a pixel, so 
 Even with the power fixed, momentum keeps pushing along the scale direction at every step. Each time power control pulls the probe back, the factor accumulates on the specimen side. Bright pixels are pulled back into place by the data at the next update. Pixels that receive less than 1 % of the illumination have little to pull them back and simply carry the factor. That is why, in all three diverging runs, the largest specimen amplitude sat at pixels that receive less than 0.2 % of the peak illumination. In two of those runs the maximum ended up at pixels that receive no illumination at all.
 
 Splitting where the momentum is applied narrows the cause down. With momentum on the specimen only, four of five runs fail and the same accumulation appears. With momentum on the probe only, all five converge. Four reached 0.004 and one reached 0.022, and the accumulated factor stays at 1.2–1.4. On the pinhole, the culprit is the specimen momentum.
+
+### Parameter Map of Momentum and Step
 
 Then would a smaller $\eta$ help? Fig 4 shows five values each of $\eta$ and $\gamma_{\text{obj}}$ on all three probes.
 

@@ -59,6 +59,8 @@ $$
 
 If the distance is taken as $$z(1+\epsilon)$$, all positions shrink by a factor $$1/(1+\epsilon)$$. Here $\epsilon$ is the relative error of the distance. The grid contracts about its center, so the misplacement is zero at the center and grows toward the edge. This is what Eq. 1 of the zPIE paper expresses. A scan radius of 0.55 mm is 147 pixels, so at $\epsilon$ = 1 % the outermost positions are off by 1.5 pixels. The top left of Fig 2 shows the grid for $\epsilon$ = 3 %, with the misplacements magnified tenfold.
 
+### Fresnel scaling theorem
+
 Does this misplacement, then, simply ruin the reconstruction? It does not. A diverging beam offers a way out that absorbs it: the Fresnel scaling theorem. It states that the intensity behind a thin sample illuminated by a spherical wave from a point source equals, up to a magnification, the intensity of the same sample illuminated by a plane wave and recorded at a shorter distance.
 
 Let us apply it to the exit wave. The far-field intensity does not change no matter how much further we propagate the exit wave, because angular-spectrum propagation only multiplies the diffracted wave by a phase. Propagating an exit wave formed with a probe of curvature radius $R$ by a further distance $L$ and then applying the theorem gives a different model that produces the same patterns. With the magnification $$M = 1 + L/R$$, in that model
@@ -72,6 +74,8 @@ This rests on the approximation that the probe amplitude varies slowly. To the e
 How does this model absorb a distance error? For this model to match the grid error $$1-\epsilon$$ caused by the wrong distance, we need $$M = 1-\epsilon$$, that is, $$L = -\epsilon R$$. This makes three predictions. ① The size of the reconstructed sample changes in inverse proportion to the assumed distance. ② The sample has to be propagated by $$+\epsilon R$$ to come back into focus. ③ The reconstructed probe has curvature radius $$R(1-\epsilon)$$.
 
 How far off is the focus in these data? The probe in these data has a curvature radius of about 4.9 mm. An error of $\epsilon$ = 1 %, that is 0.35 mm in distance, shows up as only 49 µm of defocus. The distance error is scaled down by $$R/z \approx 0.14$$ and becomes a focus shift smaller than the depth of field of 79.5 µm.
+
+### Checking the predictions with synthetic data
 
 We checked these predictions with synthetic data where the answer is known. The geometry is the same as the zPIE data. The sample is a bar target. The probe is the one obtained by reconstructing the experimental data at 35 mm, with a curvature radius of 4.91 mm. Poisson noise was added at the same total intensity as the measurement. With the true distance at 35 mm, we fixed seven distances from −3 % to +3 % and reconstructed each for 100 iterations. No l2 regularization was used in these reconstructions. The reason is given below.
 
@@ -93,10 +97,10 @@ What about a gently diverging beam? The situation is different. With a probe of 
 If a distance error turns into defocus, can we turn this around and find the distance from where the focus is sharp? We fixed the distance at values from 33 mm to 37 mm and ran 100 iterations at each. We then propagated each reconstructed sample back and forth by up to ±400 µm with the angular spectrum method and measured its sharpness. ±400 µm is ±5 depths of field. The sharpness is measured by the total variation (TV) of the zPIE paper.
 
 $$
-S(\Delta) = \sum_{x,y} \sqrt{\lvert \partial_x O_\Delta \rvert^2 + \lvert \partial_y O_\Delta \rvert^2 + \epsilon}
+S(\Delta) = \sum_{x,y} \sqrt{\lvert \partial_x O_\Delta \rvert^2 + \lvert \partial_y O_\Delta \rvert^2 + \eta}
 $$
 
-Here $$O_\Delta$$ is the complex transmission function propagated by $\Delta$. $\epsilon$ is a small constant, unrelated to the distance error of section 2, equal to 0.01. Why take the smallest TV as the focus? For this sample the TV is smallest in focus. Out of focus, fringes spread from the bar edges and the sum of gradients grows.
+Here $$O_\Delta$$ is the complex transmission function propagated by $\Delta$. $\eta$ is a small constant, equal to 0.01. Why take the smallest TV as the focus? For this sample the TV is smallest in focus. Out of focus, fringes spread from the bar edges and the sum of gradients grows.
 
 <img src="/assets/img/posts/ptycho-experimental-distance-layers/en/fig3-sharpness-error.png" alt="TV curves for each assumed distance, the relation between the sharpest propagation distance and the assumed distance with the prediction, and the data error for each assumed distance" width="950">
 _Fig 3. TV curves of the sample reconstructed at each assumed distance (left, ▼ marks the minimum), the sharpest propagation distance (middle), and the data error (right)._
@@ -143,6 +147,8 @@ Back to the data of post 12. Can the two layers be separated? First, we look at 
 
 Post 12 solved this sample as a single function. Looking at that reconstruction again, the long bands and slanted pieces of the bottom layer are clearly superimposed under the bar target (the front slice at the top right of Fig 6 starts from this reconstruction and looks the same). It looks the same as the paper's microscope image, which shows both layers together. The light returning from the two layers came in superimposed in one plane.
 
+### Two-slice model
+
 Can the two layers be pulled apart? We tested the two-slice model of [post 9](/posts/ptycho-autodiff-multislice/). The light passes the front slice $$O_1$$, propagates over the gap $$\Delta z$$, then passes the back slice $$O_2$$:
 
 $$
@@ -155,6 +161,8 @@ What needs adjusting in the two-slice model? Post 12 absorbed the quadratic phas
 
 How close can two slices be and still be separated by this illumination? In post 9 the two slices separated at about a third of $$\lambda/\mathrm{NA}^2$$, with the NA set by the probe. The probe obtained from a single-slice reconstruction done the same way as in post 12 has a half-width at half maximum of 389 µm. After removing the detector-side quadratic phase, its curvature radius is about 15.7 mm. The illumination half-angle is about 0.025, so $$\lambda/\mathrm{NA}^2$$ is 1.2 mm, and a third of it is about 0.4 mm. Slices closer than that are hard to separate with this illumination.
 
+### Reconstruction across gaps
+
 We reconstructed with nine gaps from 0 to 3.2 mm. The starting point put the single-slice reconstruction, obtained the same way as in post 12, in the front slice and an empty slice in the back. We ran 100 iterations at each gap. A gap of 0 makes the product of the two slices equal to a single slice, so it is the control.
 
 <img src="/assets/img/posts/ptycho-experimental-distance-layers/en/fig6-two-slices.png" alt="Data error against the gap between the two slices, and the amplitudes of the front and back slices reconstructed with gaps of 25 µm and 3.2 mm" width="950">
@@ -165,6 +173,8 @@ In the left of Fig 6, the error barely moves from the 57.9 at zero gap. Even at 
 The images say the same. At every gap the front slice holds the bars of the top layer, the bands of the bottom layer and the thin cracks, all in focus together. There was no gap at which the bands of the bottom layer moved to the back slice. The back slice keeps a noisy copy of the bars at 25 µm and a smeared blot at 3.2 mm.
 
 Taken together, widening the gap beyond 0.4 mm clearly contradicts the data, and closer gaps cannot be told apart from a single slice. That holds at least within 100 iterations continued from the single-slice result. This means the two layers are much closer together than the depth this illumination can resolve. Propagating the single-slice reconstruction back and forth by up to 6 mm and measuring the TV gives the same answer. There is only one sharpest plane, and the other small dips have a TV 6–11 % higher. No plane deserves to be called a second focus.
+
+### Wavelength scan in the original experiment
 
 How, then, did the original experiment separate the two layers? The original paper points out exactly this limit. The depth resolution of multislice ptychography is bound to the order of the depth of field. That is why the experiment scanned 51 wavelengths from 708.8 nm to 802.8 nm. After a single-slice reconstruction at each wavelength, a Fourier transform along the wavelength axis separated the depths as in optical coherence tomography. The depth resolution was 2 µm, set by the source bandwidth. In this way separate tomograms of the top and bottom layers were obtained.
 

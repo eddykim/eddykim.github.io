@@ -60,6 +60,8 @@ where $k = 2\pi/\lambda$ is the wavenumber and $x$ is the incidence direction. T
 
 How does this show up in the reconstructed image? Pixel size is the inverse of the spatial-frequency range, so reconstructed pixels are $1/\sin\theta$ times longer along the incidence direction. At 22°, $1/\sin 22° = 2.67$. Tanksalvala et al. reported pixels of 64 nm by 172 nm. Their ratio is 2.69, which is this relation at work. For the same reason the illuminated footprint is stretched by $1/\sin\theta$ along the incidence direction. This anisotropy, called conical diffraction, widens the field of view at the cost of resolution in that direction.
 
+### Tilted-Plane Correction
+
 The trouble is that the equation above holds only near the centre. Towards the edge of the detector, $q_x$ is no longer proportional to $u$. Figure 3 shows the exact mapping at 22° for a detector NA of 0.2.
 
 <img src="/assets/img/posts/ptycho-euv-imaging-reflectometry/en/fig3-geometry.png" alt="Layout of incident beam, specular beam and detector in reflection ptychography, and the curved grid of surface spatial frequencies received by the detector pixels" width="950">
@@ -70,6 +72,8 @@ The blue lines on the right are the rows and columns of detector pixels. The squ
 How can this bent grid be straightened? Before reconstruction, compute where each point of a uniform grid lands on the detector, and interpolate the measured intensity there. This is called the tilted-plane correction.
 
 Points that fall off the detector have no data, so those cells are left free in the reconstruction. In Figure 3 they are the left strip of the grey square outside the blue grid. At 22° and NA 0.2 they make up 21 % of the uniform grid. On the right, conversely, the detector receives spatial frequencies beyond the uniform grid, which the reconstruction cannot use.
+
+### Reconstruction with and without Correction
 
 How much does the correction matter? The same test pattern was reconstructed three ways. The first was measured directly on a uniform grid, the ideal case. The second was measured with the exact mapping and then corrected. The third was measured with the exact mapping but interpreted with the linear approximation. The probe was taken as known here, so that only the geometry differs.
 
@@ -83,6 +87,8 @@ The bottom-right panel varies the NA, with the test pattern kept the same in pix
 Why does the linear approximation fail even at small NA? The relative size of the nonlinear term at the edge works out to roughly $\mathrm{NA}\cot\theta/2$. Here NA is the numerical aperture of the detector. The smaller the grazing angle, the larger $\cot\theta$ becomes. At 22°, $\cot\theta = 2.5$, so even at NA 0.05 the edge frequencies are off by 6 %. With a 32-pixel half-width, that is a shift of about two pixels. In reflection ptychography, the tilted-plane correction is not optional.
 
 Tanksalvala et al. likewise reported that an exact correction including all three sample rotation angles was critical to image quality. In Figure 1, the distorted image in (B) is before the correction and (C) is after. (C) also includes the total variation (TV) regularization of [post 1](/posts/ptycho-computational-imaging-inverse-problem/). Total variation regularization penalizes the sum of absolute differences between neighbouring pixels, which preserves edges that break like steps.
+
+### Bias Left by Intensity Interpolation
 
 Correction is not the end of the story. Metrology cares less about whether the image looks plausible than about whether region averages are accurate. How accurate are the region averages from corrected data? The bottom-left panel of Figure 4 shows how far the region phase step departs from the truth after reconstruction from corrected, noise-free data with a known probe. The region phase step is defined in section 3. With detector pixels at the same spacing as the reconstruction grid, a bias of 0.04–0.11 rad remains at 22–40°.
 
@@ -98,6 +104,8 @@ $$ \frac{r_B}{r_A} = \left\lvert \frac{r_B}{r_A} \right\rvert e^{j\Delta\varphi}
 
 Here $\lvert r_B/r_A \rvert$ is the reflectance ratio of the two regions and $\Delta\varphi$ the phase step. The phase ramp is removed by fitting a plane so that a broad flat region has flat phase. In this post that region is the substrate under its native oxide. The reference for the measurement must lie inside the sample. It is the same idea as ellipsometry measuring the ratio $r_p/r_s$ to cancel the source intensity and the absolute phase.
 
+### Two Contributions to a Phase Step
+
 What does a phase step contain? It mixes two things. One is geometric height. If a surface is higher by $h$, the round-trip path is shorter by $2h\sin\theta$, so the phase advances by
 
 $$ \Delta\varphi_{\text{height}} = 2k h \sin\theta = \frac{4\pi h \sin\theta}{\lambda} $$
@@ -105,6 +113,8 @@ $$ \Delta\varphi_{\text{height}} = 2k h \sin\theta = \frac{4\pi h \sin\theta}{\l
 The factor 2 is there because the light goes down and comes back up. At 29.3 nm and 25°, a height of 2 Å gives 0.036 rad. Bringing the phase noise down to around 0.01 rad makes ångström heights visible, and the axial precision of 2 Å reported by Tanksalvala et al. is of this order.
 
 The other is the reflection phase of the layer stack. Where nitride and oxide are stacked, reflections from the top surface and from the buried interfaces interfere. The result is a phase that depends on material and thickness, as in the right of Figure 2. This is computed with Rouard's method from [Ellipsometry Foundations 3](/posts/ellipsometry-thin-film-multilayer-reflectance/). On the X-ray side it is known as Parratt's (1954) recursion. It starts at the bottom interface and folds the reflection coefficient upward one layer at a time. Here every region is referred to a common plane, the top of the substrate. This puts height differences and stack phases into one expression together.
+
+### Measurement Flow and Results
 
 Now follow the whole measurement. The test sample has three regions. The reference substrate is Si covered with 1.5 nm of native oxide. The structure has 5 nm of SiO$_2$ on Si, with 10 nm of Si$_3$N$_4$ on top. The pad is 15 nm of SiO$_2$ on Si.
 
@@ -116,6 +126,8 @@ _Fig 5. Reflectance ratio and phase step of the structure relative to the substr
 The two images at the top are the same sample reconstructed at 21° and 25°. The substrate, the dark part, is set to zero, so brightness is the phase step. The structure and pad look different at the two angles. The colour, however, is a phase wrapped to −π…π, and the step between structure and pad is near π. So although the colours differ greatly, the actual change in the plot below is 0.4 rad. This angle dependence is the fingerprint of the layer stack.
 
 How well do the recovered ratios match the model? In the plots below, the recovered ratios (dots) sit on the model (lines). Over 27 reconstructions the reflectance ratio deviated from the truth by at most 0.3 % and the phase step by at most 0.010 rad. The medians were 0.07 % and 0.003 rad. Reconstruction errors were 0.021–0.035. A phase noise of about 0.002 rad corresponds to 0.1 Å of height at 25°.
+
+### Brightness of the Reference Region
 
 How bright must the reference region be? There is a reason the wide range stops at 35°. With the same photon budget at 40° and 45°, the phase step is off by up to 0.022 rad for the structure and 0.090 rad for the pad. Over 15–35° the errors were at most 0.010 and 0.032 rad.
 
@@ -174,7 +186,7 @@ In the centre panel, pixels of different thickness line up on one straight line 
 
 Why leave a vacuum strip? The lines pass through the origin only after the scale, global phase and phase ramp of the reconstruction have been set so that the vacuum region transmits exactly 1. Multiply the same reconstruction by an arbitrary complex constant, and the lines leave the origin, as on the right of Figure 7. The ratios then become 0.85, 0.47 and $-0.91$, which are meaningless. Just as the substrate served as the reference in reflection, vacuum is the reference in transmission. This is the source of a practical rule: when designing the sample, leave an empty hole in the field of view.
 
-Eschen et al. reported that the materials separated cleanly only when the model also allowed the probe to drift during the scan. Their method added orthogonal probe relaxation, which lets the probe vary slightly from position to position, to the mixed states of [post 7](/posts/ptycho-position-correction-mixed-states/). Mixed states treat the probe as several modes that are reconstructed together. The probe here was fixed, so that effect is not covered.
+Eschen et al. reported that the materials separated cleanly only when the model also allowed the probe to drift during the scan. The mixed states of [post 7](/posts/ptycho-position-correction-mixed-states/) treat the probe as several modes that are reconstructed together. Their method added orthogonal probe relaxation, which lets the probe vary slightly from position to position, to these mixed states. The probe here was fixed, so that effect is not covered.
 
 ## 6. How Does This Compare with an Ellipsometer?
 

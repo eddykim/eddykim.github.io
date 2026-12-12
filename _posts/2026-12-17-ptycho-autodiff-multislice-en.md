@@ -52,6 +52,8 @@ For all three costs the maximum relative difference is below $2\times10^{-9}$. T
 
 If the gradients are the same, are the results? We took the problem of post 6, started with 50 iterations of rPIE, and continued with three methods. The problem has $10^6$ photons per pattern and an unknown probe. The three methods are the hand-coded ML of post 6, Adam, the optimizer common in machine learning, and L-BFGS, a quasi-Newton method. All reduce the same Poisson cost.
 
+### Convergence of Three Optimizers
+
 <img src="/assets/img/posts/ptycho-autodiff-multislice/en/fig2-optimizers.png" alt="Object error versus iteration count and time for hand-coded ML, Adam with three step sizes, and L-BFGS" width="950">
 _Fig 2. Convergence from a 50-iteration rPIE result with the probe unknown (median of 3 noise draws; right: one draw). Hand-coded ML is fastest, Adam reaches the same answer later depending on its step, L-BFGS stalled (at 0.026 in the draw on the right)._
 
@@ -65,11 +67,15 @@ _Fig 2. Convergence from a 50-iteration rPIE result with the probe unknown (medi
 
 The starting error is 0.036, and the entries are medians over three noise realizations. Hand-coded ML was fastest: it reached the final value in 10 iterations, 3.7 s. Adam takes half the time per iteration, but needed 50–100 iterations (9–18 s) to reach the same answer. With step 0.003 it had not arrived by 300 iterations. L-BFGS stopped at 0.026 in one of the three realizations.
 
+### How the Step Is Chosen
+
 Why is the hand-coded version faster when the gradients agree? The difference lies in how a step is taken. The ML of post 6 divided the gradient by the illumination each pixel received, $\sum \lvert P \rvert^2$. A well-lit pixel has plenty of data and should change little; a poorly lit pixel should change a lot. This scaling comes from the physics. On top of it sat a line search that accepts only steps that actually reduce the cost.
 
 Adam does something similar. It divides each pixel's step by the magnitude of its past gradients and learns this scaling from the data. But that learning takes time, and the overall step size is still chosen by a person. This is the same situation as the momentum value in post 5, which differed from problem to problem. The LSQ-ML of Odstrčil et al. pushes the idea further and computes the best step along each update direction in closed form by least squares.
 
 Automatic differentiation replaces the gradient, but not a good step. As Fig 1 shows, the gradients themselves agree. Putting the same illumination scaling and line search on the autodiff gradient would therefore likely narrow the gap. This post did not test that combination. What separated in this comparison was not automatic differentiation but the optimizer that chooses the step.
+
+### Effect of the Starting Point
 
 What about the starting point? On the same data, we started directly from an empty object and a disk probe, without rPIE. Adam descended only from 0.78 to 0.62 in 300 iterations, and L-BFGS stayed at 0.69–0.80. rPIE reached 0.036 in 50 iterations. In this calculation, in the early phase of a reconstruction with an unknown probe, the projection methods refined since post 3 were still strong. The order of post 6, starting with rPIE and finishing with ML, holds here too.
 

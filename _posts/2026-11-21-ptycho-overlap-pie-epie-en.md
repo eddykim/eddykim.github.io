@@ -103,6 +103,8 @@ So far the probe has been known exactly. What about real experiments? Maiden and
 
 Telling PIE that the probe is a featureless disc whose radius is 2 pixels larger than the pinhole's gives the red curve in Fig. 3: the error stays near 0.6. Whatever error the wrong probe introduces through the division goes straight into the specimen.
 
+### The ePIE (Extended PIE) Update
+
 The ePIE (extended PIE) of Maiden and Rodenburg (2009) corrects the probe as well. The probe and the specimen enter the exit wave $\psi = P\,O$ symmetrically. So swapping their roles in the specimen update gives the probe update.
 
 $$ O \leftarrow O + \frac{P^*}{\lvert P \rvert_{\max}^2} (\psi' - \psi), \qquad P \leftarrow P + \frac{O^*}{\lvert O \rvert_{\max}^2} (\psi' - \psi) $$
@@ -113,6 +115,8 @@ This form has a clean interpretation. The gradient of the error at one position,
 
 Unlike [gradient descent](/en/posts/optimization-gradient-descent/), which reduces the total error at once, ePIE picks positions one at a time in random order and reduces only that position's error. This is called stochastic gradient descent.
 
+### Probe Recovered from a Disc
+
 <img src="/assets/img/posts/ptycho-overlap-pie-epie/en/fig5-epie-probe.png" alt="Amplitude and phase of the initial disc probe, the probe found by ePIE, and the true probe" width="700">
 _Fig 5. Starting from a disc of roughly the right size, ePIE recovers the probe's fringes and phase._
 
@@ -121,6 +125,8 @@ ePIE started from the same disc follows the green curve in Fig. 3. It is not smo
 As Fig. 5 shows, the probe ePIE finds closely matches the true probe down to its Fresnel fringes and concentric phase. All it was given was a disc of roughly the right size. Maiden and Rodenburg also started from a disc about 2 pixels too large in diameter and held the probe fixed for the first iteration. This post enlarges the radius by 2 pixels and likewise holds the probe fixed in the first iteration.
 
 The price is overlap. The ePIE column of the table and Fig. 4 show that recovering the probe as well needs much more overlap than PIE. By the 90 % diameter, an overlap of 72 % or more keeps the error below 0.05. At 67 % the error jumps to 0.18, and at 56 % it is 0.66, effectively a failure. Of the ePIE reconstructions in Fig. 4, the one at 83 % overlap uses a 6-pixel step that is not in the table. The one at 67 % shows clear ring-shaped blur. With more unknowns, the measurements need more grip on each other.
+
+### New Ambiguities
 
 More unknowns also bring new ambiguities. New solutions appear that the measurements cannot tell apart. First, multiplying the specimen by a constant $c$ and dividing the probe by $c$ leaves the exit wave unchanged. Second, multiply the specimen by a phase ramp $e^{i g \cdot r}$ and remove the same ramp from the probe. Here $g$ is a vector that holds the direction and steepness of the ramp. Each exit wave gains only a constant phase, so the diffraction intensities stay the same. Third, shifting specimen and probe together does the same. Every error in this post was measured after aligning these three. When they cause real trouble in a reconstruction is the subject of Post 4.
 

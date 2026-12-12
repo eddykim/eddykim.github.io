@@ -48,6 +48,8 @@ The fourth column of Fig 1 is such a pair on a grid of 8-pixel spacing. The spec
 
 This is the raster grid pathology. Thibault and colleagues pointed it out in 2009. Tools such as PtyLab have since taken it as a basic premise that a non-periodic scan is needed to avoid ambiguities. The equation also shows that the problem exists only when the probe is unknown. If the probe is known exactly, $P/f$ is not allowed.
 
+### Reconstructions from Three Scans
+
 Does a pattern really remain in the reconstruction? The same 144 positions were arranged in three ways and reconstructed without knowledge of the probe. The reconstructions ran rPIE, introduced in Section 3, for 300 iterations. Each case was run with three different orders of processing the patterns, and the table and figure show the run with the middle error.
 
 <img src="/assets/img/posts/ptycho-probe-ambiguity-raster-rpie/en/fig2-raster-grid.png" alt="Scan positions, reconstructed amplitude, error image, and error spectrum for a regular grid, a jittered grid, and a Fermat spiral" width="900">
@@ -64,6 +66,8 @@ The error image of the regular grid shows a clear dot pattern at 8-pixel spacing
 The size of the error also differs by a factor of a hundred. When the probe is given, all three scans reach the same error of 0.00035–0.00062. This shows that the pattern comes from the freedom in the probe.
 
 The data residual column is the relative difference between the measured diffraction amplitudes and those recomputed from the reconstructed specimen and probe. The regular grid's residual is at the same level as the other two scans. The reconstruction explains the data as well as the others do, yet the specimen is a hundred times more wrong. Nothing in the measurement reveals that this reconstruction is wrong, and that is exactly what an ambiguity is. Indeed, two runs with different orders stopped at different answers, with errors of 0.045 and 0.057. Since the data cannot choose between them, the starting point and the path of the updates decide the answer.
+
+### Scans without Periodicity
 
 How much, then, does the grid need to be jittered? The jitter amplitude was set to ±1, ±2 and ±4 pixels, and each amplitude was reconstructed nine times, with three jitter seeds and three pattern orders. Among the runs that succeeded in explaining the data, the median errors are 0.00053, 0.00058 and 0.00068, nearly independent of the amplitude, and the same as the 0.0006–0.0009 of the Fermat spiral over twelve orders. Jittering by just one pixel, an eighth of the step, is enough.
 

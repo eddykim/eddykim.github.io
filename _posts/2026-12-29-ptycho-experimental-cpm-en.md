@@ -141,6 +141,12 @@ In post 5, too, it was the first few small steps that solved the diffuser probe.
 
 What must match for our own implementation to give the same results as PtyLab? Our own mPIE matches the details of PtyLab one by one. We matched the Fresnel pixel size, the convention for rounding positions to pixels, and the circle probe with curvature. We also made the denominator and step of rPIE, momentum with 5 % probability per position, and the order of the end-of-iteration constraints the same.
 
+There was one trap along the way. Centre-of-mass alignment is the constraint that moves the probe to the window centre. At first we moved only the probe and its momentum. But moving only the probe changes its position relative to the sample. That is the same as deliberately adding a position error to every pattern. For the product to stay unchanged, the sample, its momentum, and the previous values that the momentum refers to must all be moved by the same amount. On synthetic data, moving them together leaves the error unchanged, while moving only the probe raises the error by 29 over 169 patterns.
+
+This mistake did not show while the power was fixed every iteration. When fixing was switched off, the total probe power grew to 20,000 times the fixed value, and the second-round error rose to 96. Three of the six runs started at 3 times diverged. After the fix, even without fixing the power, the total power stops at a little over 30 times and the error stays at 64–65. This matches PtyLab.
+
+Fixing the power can thus hide other defects. Running once with the binding constraint switched off is therefore a good way to check an implementation.
+
 The setting this post recommends is to start dim from the plain circle probe and fix the power every iteration. This setting succeeded in all twelve runs on seeds 0–11, with errors of 63.9–65.1. That is the same range as PtyLab's successful reconstructions.
 
 <img src="/assets/img/posts/ptycho-experimental-cpm/en/fig6-own-final.png" alt="Sample amplitude, sample phase, probe amplitude and probe phase reconstructed by our own implementation from a dim start" width="950">
@@ -149,12 +155,6 @@ _Fig 6. Reconstruction from our own implementation (dim start, power fixed every
 Besides the bars and the cross of the test target, the sample amplitude in Fig 6 shows oblique striped pieces and a long rectangular frame overlaid on them. In the layer-resolved reconstruction of Du et al., these belong to the other layer. The two-layer sample was approximated by a single (reflection) function, so the two layers appear together in one image. The thin crack-like lines in the background also appear in their reconstruction of the top layer.
 
 The sample phase carries a large tilt. This comes from the phase-ramp ambiguity of post 4. The measurements cannot decide whether this tilt belongs to the sample or the probe. The probe is a mottled disc, and its phase shows concentric fringes. This is the quadratic phase of section 1 together with the beam's own curvature, taken on by the probe.
-
-There was one trap along the way. Centre-of-mass alignment is the constraint that moves the probe to the window centre. At first we moved only the probe and its momentum. But moving only the probe changes its position relative to the sample. That is the same as deliberately adding a position error to every pattern. For the product to stay unchanged, the sample, its momentum, and the previous values that the momentum refers to must all be moved by the same amount. On synthetic data, moving them together leaves the error unchanged, while moving only the probe raises the error by 29 over 169 patterns.
-
-This mistake did not show while the power was fixed every iteration. When fixing was switched off, the total probe power grew to 20,000 times the fixed value, and the second-round error rose to 96. Three of the six runs started at 3 times diverged. After the fix, even without fixing the power, the total power stops at a little over 30 times and the error stays at 64–65. This matches PtyLab.
-
-Fixing the power can thus hide other defects. Running once with the binding constraint switched off is therefore a good way to check an implementation.
 
 ## Summary
 
