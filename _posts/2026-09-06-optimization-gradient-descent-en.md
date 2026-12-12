@@ -53,12 +53,12 @@ Here $i$ indexes the wavelength points, and the factor $\tfrac{1}{2}$ is a conve
 
 The difference inside the parentheses, between model and measurement, is called the residual. Why square the residuals and sum them? Other loss functions, such as the sum of absolute values, could be used. But if the measurement noise is assumed independent and Gaussian with equal variance, the least-squares solution coincides with the maximum likelihood estimate. That is the statistical basis for least squares. Measurement noise is the sum of several independent noise sources, so by the central limit theorem it is often close to Gaussian. That is why this series starts from least squares.
 
+The measurement used in this post is not raw spectrometer data; it is synthetic. It assumes the 1490 nm sample from an SiO2/Si thickness series (10–190 nm, 1490 nm) the author measured in the lab. The same physical model gives the reflectance at 300 points over 450–750 nm, and Gaussian noise with a standard deviation of 0.004 is added.
+
 The mismatch between the initial model and the measurement is shown below.
 
 <img src="/assets/img/posts/optimization-gradient-descent/en/fig1-model-vs-measurement.png" alt="Initial model assuming 1540 nm versus the measurement" width="600">
 _Fig 1. The initial model assuming 1540 nm (blue line) against the synthetic measurement from a 1490 nm sample (grey dots). The fringe positions of the two spectra are misaligned._
-
-The measurement is not raw spectrometer data; it is synthetic. It assumes the 1490 nm sample from an SiO2/Si thickness series (10–190 nm, 1490 nm) the author measured in the lab. The same physical model gives the reflectance at 300 points over 450–750 nm, and Gaussian noise with a standard deviation of 0.004 is added.
 
 The 1490 nm sample was chosen because it is optically thick. About four fringes fall within this band ($2n_1d(1/\lambda_1-1/\lambda_2)\approx3.9$), so a change in thickness shows up clearly in the reflectance spectrum. The misaligned fringes of the initial model (blue line, $d=1540$ nm) and the measurement (grey dots) in Fig 1 show this.
 

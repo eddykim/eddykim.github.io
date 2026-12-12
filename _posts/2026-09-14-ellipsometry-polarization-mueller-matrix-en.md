@@ -39,20 +39,6 @@ _Fig 2. Three trajectories from the same expression with only the amplitude rati
 
 All three trajectories in Figure 2 come from the same expression with only those two numbers changed. Post 1's $\Psi$ and $\Delta$ are exactly these two numbers. With light linearly polarized at 45° on the sample, the p and s components start with equal amplitude and phase, so the reflected ellipse has amplitude ratio $\lvert E_p \rvert/\lvert E_s \rvert = \tan\Psi$ and phase difference $\phi_p-\phi_s = \Delta$. In short, an ellipsometer measures the shape of the reflected ellipse. Describing a polarization state therefore reduces to the question of what mathematical object should represent this trajectory.
 
-Before going further, the sign conventions of this post are collected in one place. Textbooks sometimes take the handedness of circular light and the sense of angles in opposite ways. Without a stated convention, the same matrix gives answers of opposite sign.
-
-| Item | Convention in this post |
-| --- | --- |
-| Time factor | $e^{j\omega t}$, as in post 1. The physical field has the form $\cos(\omega t - kz + \phi)$ above |
-| Phase difference | $\delta = \phi_{e,y}-\phi_{e,x}$ |
-| Viewing direction | Looking into the source: x points right, y points up, and the light comes toward the viewer |
-| Handedness | Clockwise rotation in this view is right-circular. $\delta=+\pi/2$ is right-circular and corresponds to $S_3>0$ in section 3 |
-| Azimuth | Measured from the x axis toward the y axis, i.e. counterclockwise in this view (section 5) |
-| Retarder angle | The azimuth of the fast axis (section 6) |
-| Link to p and s | x is the p direction and y the s direction. The sample Mueller matrix in [post 3](/en/posts/ellipsometry-thin-film-multilayer-reflectance/) uses the same assignment |
-
-This handedness convention is the one used in optics and ellipsometry textbooks such as Born & Wolf, Azzam & Bashara and Fujiwara. The IEEE convention, which judges handedness looking along the direction of travel, swaps the names right and left.
-
 ## 2. What can a Jones vector not describe?
 
 The most direct way to turn the trajectory into a mathematical object is to collect the amplitudes and phases that produced it into a vector. That is the Jones vector.
@@ -65,6 +51,20 @@ The difficulty lies in the premise. A Jones vector assumes that the two componen
 
 Light from a real source keeps its amplitude ratio and phase difference fixed only over short intervals of the order of the coherence time. Over longer times they often wander. Conversely, light that keeps them fixed, such as light fresh from a polarizer, is fully polarized however short its coherence time. The larger the wandering, the further the state drifts from "one fully polarized ellipse." A Jones vector has nowhere to put that wandering. An unpolarized state, such as natural light, in which the phase relation between $E_x$ and $E_y$ is entirely random, cannot be written as a Jones vector at all.
 
+Before going further, the sign conventions of this post are collected in one place. Textbooks sometimes take the handedness of circular light and the sense of angles in opposite ways. Without a stated convention, the same matrix gives answers of opposite sign.
+
+| Item | Convention in this post |
+| --- | --- |
+| Time factor | $e^{j\omega t}$, as in post 1. The physical field has the form $\cos(\omega t - kz + \phi)$, as in section 1 |
+| Phase difference | $\delta = \phi_{e,y}-\phi_{e,x}$ |
+| Viewing direction | Looking into the source: x points right, y points up, and the light comes toward the viewer |
+| Handedness | Clockwise rotation in this view is right-circular. $\delta=+\pi/2$ is right-circular and corresponds to $S_3>0$ in section 3 |
+| Azimuth | Measured from the x axis toward the y axis, i.e. counterclockwise in this view (section 5) |
+| Retarder angle | The azimuth of the fast axis (section 6) |
+| Link to p and s | x is the p direction and y the s direction. The sample Mueller matrix in [post 3](/en/posts/ellipsometry-thin-film-multilayer-reflectance/) uses the same assignment |
+
+This handedness convention is the one used in optics and ellipsometry textbooks such as Born & Wolf, Azzam & Bashara and Fujiwara. The IEEE convention, which judges handedness looking along the direction of travel, swaps the names right and left.
+
 ## 3. Why is the Stokes vector defined by intensities?
 
 If the wandering phase cannot be stored, what should polarization be written in terms of? The Stokes vector uses the quantity a detector actually measures: intensity. Instead of handling the field directly, it defines the polarization state through combinations of the intensities transmitted by four polarization filters.
@@ -73,7 +73,7 @@ $$ S_0 = \lvert E_x \rvert^2 + \lvert E_y \rvert^2, \qquad S_1 = \lvert E_x \rve
 
 $$ S_2 = 2\lvert E_x \rvert \lvert E_y \rvert \cos(\phi_{e,y}-\phi_{e,x}), \qquad S_3 = 2\lvert E_x \rvert \lvert E_y \rvert \sin(\phi_{e,y}-\phi_{e,x}) $$
 
-$S_0$ is the total intensity. $S_1$ is the intensity difference between the horizontal (0°) and vertical (90°) components, $S_2$ that between the $+45°$ and $135°$ components, and $S_3$ that between the right- and left-circular components. The handedness of circular light follows the convention of section 1.
+$S_0$ is the total intensity. $S_1$ is the intensity difference between the horizontal (0°) and vertical (90°) components, $S_2$ that between the $+45°$ and $135°$ components, and $S_3$ that between the right- and left-circular components. The handedness of circular light follows the convention at the end of section 2.
 
 All four components are combinations of intensities transmitted through particular polarization filters. What matters is that a detector can measure them directly. The absolute phase of the field contained in the components of a Jones vector cannot be measured directly. The components of a Stokes vector, in contrast, follow in principle from four intensity measurements.
 
@@ -118,7 +118,7 @@ $$ M_R(\Omega) = \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & \cos 2\Omega & \sin 2\Omeg
 
 The angle enters as $2\Omega$, not $\Omega$. The reason is that a linear state returns to itself after only $180°$ of azimuth. $E$ and $-E$ oscillate along the same line. The Stokes components $(S_1,S_2)$ therefore turn through twice the azimuth, $2\Omega$, and $180°$ of azimuth makes one full period. Below, placing a polarizer or retarder at an arbitrary azimuth $\Omega$ always appears as sandwiching its reference-orientation Mueller matrix: $M_R(-\Omega)\,(\cdot)\,M_R(\Omega)$.
 
-One number confirms the sense of rotation. Set the polarizer of section 6 at $\Omega_P=45°$ and send in unpolarized light: the output is $\tfrac{1}{2}[1, 0, 1, 0]^T$, linear polarization at $+45°$ with $S_2>0$. The azimuth is thus measured from the x axis toward the y axis, as the convention of section 1 states.
+One number confirms the sense of rotation. Set the polarizer of section 6 at $\Omega_P=45°$ and send in unpolarized light: the output is $\tfrac{1}{2}[1, 0, 1, 0]^T$, linear polarization at $+45°$ with $S_2>0$. The azimuth is thus measured from the x axis toward the y axis, as the convention at the end of section 2 states.
 
 ## 6. What do the polarizer and retarder matrices correspond to in hardware?
 
@@ -191,7 +191,7 @@ Two components, a polarizer and a retarder, and three numbers, two azimuths and 
 
 This post examined the difference in expressive power between the two languages for polarization. The Jones vector can represent only fully polarized states but keeps the arithmetic compact. The Stokes vector, defined through measurable intensities, extends to partial polarization and to unpolarized light. Ellipsometer equations are usually set up in Jones calculus. Situations that break the fully polarized assumption, such as surface roughness and depolarization, do occur, however, and there Mueller calculus becomes necessary.
 
-On that foundation, the Mueller matrices of the polarizer and the retarder were defined, with the rotation matrix expressing azimuth and the retardance formula expressing wavelength dependence. The polarizer matrix contains Malus's law, and the retarder matrix a rotation of the $(S_2, S_3)$ plane. Signs follow the convention of section 1: light that turns clockwise as seen looking into the source is right-circular, with $S_3>0$.
+On that foundation, the Mueller matrices of the polarizer and the retarder were defined, with the rotation matrix expressing azimuth and the retardance formula expressing wavelength dependence. The polarizer matrix contains Malus's law, and the retarder matrix a rotation of the $(S_2, S_3)$ plane. Signs follow the convention at the end of section 2: light that turns clockwise as seen looking into the source is right-circular, with $S_3>0$.
 
 [Post 3](/en/posts/ellipsometry-thin-film-multilayer-reflectance/) computes the reflection coefficients $r_p, r_s$ of thin-film multilayers. It treats how the Fresnel coefficients of post 1 combine with multiple reflection inside a film, and uses the resulting $r_p, r_s$ to build the sample Mueller matrix $M_{sample}$ at the centre of this post's chain (post 3, section 7).
 

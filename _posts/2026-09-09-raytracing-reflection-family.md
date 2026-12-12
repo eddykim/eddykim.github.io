@@ -141,11 +141,11 @@ def _vertex_normal(x0, y0, x1, y1, x2, y2, xc, yc, dup_point):
 <img src="/assets/img/posts/raytracing-reflection-family/fig2-vertex-normal-typo.png" alt="꼭짓점 법선 계산의 영향" width="600">
 _그림2. 대칭 꼭짓점 (0, 50)(이웃 점 (−100, 0)과 (100, 0))에 위에서 수직으로 광선을 쏘았다. 세 번째 점을 재사용하면(빨간 실선) 법선이 12.1° 틀어져 반사 방향은 그 두 배인 24.2° 달라진다. 세 점을 모두 쓰면(파란 점선) 입사 경로를 그대로 되짚으므로, 파란 점선이 회색 입사광과 겹쳐 보인다._
 
+반사 공식은 매질과 무관해서 하나로 충분하다. 그 대신 정확성은 전부 법선을 찾는 방법에 달려 있다. `ArbitraryMirror`에서 봤듯이 변에 부딪히는 경우와 꼭짓점에 부딪히는 경우는 법선을 구하는 계산 방식 자체가 다르다. 그래서 이 절에서 본 꼭짓점 처리가 정확도를 좌우한다.
+
 ## 4. 이 구현이 다루지 않는 것
 
-반사 공식은 매질과 무관해서 하나로 충분하다. 그 대신 정확성은 전부 법선을 찾는 방법에 달려 있다. `ArbitraryMirror`에서 봤듯이 변에 부딪히는 경우와 꼭짓점에 부딪히는 경우는 법선을 구하는 계산 방식 자체가 다르다. 그래서 3절의 꼭짓점 처리가 정확도를 좌우한다.
-
-반사율도 다루지 않는다. `BeamSplitter`조차 반사광과 투과광을 세기 배분 없이 각각 완전한 광선으로 만든다. 실제 빔 분할기에서는 반사:투과 비율(예: 50:50)대로 두 광선의 세기가 나뉜다. 그림3은 80 %를 반사하도록 알루미늄을 입힌 판형 빔 분할기다.
+이 구현은 반사율을 다루지 않는다. `BeamSplitter`조차 반사광과 투과광을 세기 배분 없이 각각 완전한 광선으로 만든다. 실제 빔 분할기에서는 반사:투과 비율(예: 50:50)대로 두 광선의 세기가 나뉜다. 그림3은 80 %를 반사하도록 알루미늄을 입힌 판형 빔 분할기다.
 
 <img src="/assets/img/posts/raytracing-reflection-family/ext-plate-beamsplitter.jpg" alt="초록 레이저가 알루미늄을 입힌 유리판 빔 분할기에서 갈라지는 모습" width="600">
 _그림3. 80 %를 반사하도록 알루미늄을 입힌 판형 빔 분할기에 초록 레이저를 비춘 모습이다. 왼쪽에서 들어온 빔이 판에 닿은 한 점에서 갈라진다. 판에는 눈에 보이는 두께가 있지만, 코드는 이 판을 두께 없는 선분으로 다룬다. (출처: Zaereth, [Flat metal-coated beamsplitter](https://commons.wikimedia.org/wiki/File:Flat_metal-coated_beamsplitter.png), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en))_

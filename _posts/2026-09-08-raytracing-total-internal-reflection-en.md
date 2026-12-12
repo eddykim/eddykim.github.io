@@ -77,12 +77,12 @@ face=(0.0,300.0)-(519.6,0.0)  theta_in=60.000deg  total internal reflection (TIR
 face=(519.6,0.0)-(0.0,-300.0)  theta_in=0.000deg  transmitted  theta_out=0.000deg
 ```
 
-The reason is simple. At 750 nm the refractive index of N-BK7 is $n=1.511835$, and its critical angle is $\theta_c = \arcsin(1/n) = 41.41°$. The apex angle of an equilateral prism is 60°. A ray entering normal to the first face continues undeviated, so it strikes the next face at exactly $60° - 0° = 60°$. Since $60° > 41.41°$, total internal reflection is unavoidable.
-
 What the critical angle means is easiest to see in a picture. When light passes from a denser to a less dense medium, the refraction angle is larger than the angle of incidence. As the angle of incidence grows, the refracted ray tilts towards the surface, and when the refraction angle reaches 90° it grazes along it (Fig 2). The critical angle is the angle of incidence at which the refracted ray grazes the surface. Beyond it there is no refracted ray left to carry the light away, so all of it comes back. In the code, that is the case `abs(sin_out) > 1`.
 
 <img src="/assets/img/posts/raytracing-total-internal-reflection/ext-critical-angle-diagram.png" alt="Rays at increasing angles of incidence, from refraction through grazing exit to total reflection" width="700">
 _Fig 2. Rays leaving a denser medium (below, n1) for a less dense one (above, n2) at increasing angles of incidence. At θ1 the ray refracts out at θ2; at the critical angle θc the refracted ray grazes the surface at 90°; beyond it the light is totally reflected. The faint lines are the partially reflected light. (Source: Jfmelero (adapted by Gavin R Putland), [ReflexionTotal en](https://commons.wikimedia.org/wiki/File:ReflexionTotal_en.svg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0))_
+
+The reason the ray in Figure 1 is totally reflected is simple. At 750 nm the refractive index of N-BK7 is $n=1.511835$, and its critical angle is $\theta_c = \arcsin(1/n) = 41.41°$. The apex angle of an equilateral prism is 60°. A ray entering normal to the first face continues undeviated, so it strikes the next face at exactly $60° - 0° = 60°$. Since $60° > 41.41°$, total internal reflection is unavoidable.
 
 The higher the index, the smaller the critical angle. At 589 nm it is 48.6° for water (n = 1.333), 43.3° for fused quartz (1.4584), 41.2° for N-BK7 (1.5168 at the d line) and 24.4° for diamond (2.417), using the indices in Hecht's Table 4.1 and the SCHOTT datasheet.
 

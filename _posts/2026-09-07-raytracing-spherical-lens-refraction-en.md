@@ -93,6 +93,8 @@ To see what `offset` is, one more property of the surface is needed. A sphere is
 
 The `offset` is 1 % of this sag, 0.32 mm. A point sitting exactly on the lens boundary can be judged to lie outside it because of floating-point error. The `offset` is a margin that prevents this.
 
+In this calculation the surface the ray meets first is R2, not R1. Since the rays travel from $+x$ toward $-x$, one might expect them to meet R1, the surface defined first, but `find_entry_surface` reports surface 2 (R2) as the entry surface. R1 and R2 are merely the order of the parameters in the lens definition; they do not correspond to physical left and right as seen from the source. This lens has R1=1000 (convex) and R2=-1000 (convex), and with $t$ the centre thickness, computing the vertex coordinates of the two surfaces directly places the R1 surface at $x=-t/2$ and the R2 surface at $x=+t/2$. A ray arriving from the $+x$ side therefore meets R2 first. This sign convention returns in the reversibility check of section 3.
+
 ## 2. Which way does the ray bend at that point?
 
 With the intersection found, the next question is how much the ray bends there. Snell's law answers it.
@@ -119,8 +121,6 @@ A real lens behaves the same way. Figure 3 shows an experiment in which five par
 
 <img src="/assets/img/posts/raytracing-spherical-lens-refraction/ext-laser-biconvex-lens.jpg" alt="Five parallel laser beams entering a thin biconvex lens and crossing near one spot" width="700">
 _Fig 3. Parallel beams from a five-line laser source (left) pass through a thin biconvex lens, cross near one spot and spread out again. The beams converging toward a point behind the lens is the same behaviour as in Figure 2. (Source: Карас Студио, [28. Сферна аберација со ласери](https://commons.wikimedia.org/wiki/File:28._%D0%A1%D1%84%D0%B5%D1%80%D0%BD%D0%B0_%D0%B0%D0%B1%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%98%D0%B0_%D1%81%D0%BE_%D0%BB%D0%B0%D1%81%D0%B5%D1%80%D0%B8.ogv), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), frame from the video, cropped)_
-
-In this calculation the surface the ray meets first is R2, not R1. Since the rays travel from $+x$ toward $-x$, one might expect them to meet R1, the surface defined first, but `find_entry_surface` reports surface 2 (R2) as the entry surface. R1 and R2 are merely the order of the parameters in the lens definition; they do not correspond to physical left and right as seen from the source. This lens has R1=1000 (convex) and R2=-1000 (convex), and computing the vertex coordinates of the two surfaces directly places the R1 surface at $x=-t/2$ and the R2 surface at $x=+t/2$. A ray arriving from the $+x$ side therefore meets R2 first. This sign convention returns in the reversibility check of section 3.
 
 ## 3. Is the calculation right?
 
@@ -171,7 +171,7 @@ Here $n$ is the index of the glass relative to air and $t$ is the centre thickne
 
 How much difference does the thickness make? Treated as a thin lens, this lens would have $f$ = 976.9 mm, 16.8 mm (1.7 %) shorter than the 993.7 mm obtained with the 100 mm thickness included. The BFD (960.1 mm) is in turn 33.6 mm shorter than $f$. That difference is how far the rear principal plane sits inside the lens from the rear vertex. A ruler laid from the back of the lens to the focus therefore measures the BFD, not $f$.
 
-In the BFD expression, $R_1$ is the radius of the surface the light reaches first. As established in section 2, in this arrangement that surface is R2, but the lens is symmetric, $\lvert R_1 \rvert = \lvert R_2 \rvert$, so the BFD is the same from either side.
+In the BFD expression, $R_1$ is the radius of the surface the light reaches first. As established in section 1, in this arrangement that surface is R2, but the lens is symmetric, $\lvert R_1 \rvert = \lvert R_2 \rvert$, so the BFD is the same from either side.
 
 These formulae are derived under the paraxial-ray approximation. A paraxial ray is one that travels very close to the optical axis. The ray trace computes the true geometry with no such approximation. There is therefore no reason for a ray well off axis, least of all the marginal ray at the edge of the beam, to agree with them exactly. Exact agreement would in fact be the suspicious outcome. The discrepancy is spherical aberration.
 

@@ -144,11 +144,11 @@ A ray sent vertically from above onto a symmetric vertex ought to retrace its ow
 <img src="/assets/img/posts/raytracing-reflection-family/en/fig2-vertex-normal-typo.png" alt="Effect of the vertex normal calculation" width="600">
 _Fig 2. A ray falls vertically onto the symmetric vertex (0, 50), whose neighbours are (−100, 0) and (100, 0). Reusing the third point (red solid) tilts the normal by 12.1°, which turns the reflected ray by twice that, 24.2°. Using all three points (blue dashed) retraces the incident path, so the blue dashed line hides the grey incident ray._
 
+The reflection formula is independent of the medium, so one copy of it suffices. The accuracy, in exchange, rests entirely on how the normal is found. As `ArbitraryMirror` shows, an edge hit and a vertex hit compute the normal in quite different ways. That is why the vertex handling of this section decides the accuracy.
+
 ## 4. What does this implementation leave out?
 
-The reflection formula is independent of the medium, so one copy of it suffices. The accuracy, in exchange, rests entirely on how the normal is found. As `ArbitraryMirror` shows, an edge hit and a vertex hit compute the normal in quite different ways. That is why the vertex handling of section 3 decides the accuracy.
-
-Reflectance is not modelled either. Even `BeamSplitter` emits the reflected and transmitted rays as two full-strength rays. A real beam splitter divides the intensity according to its reflection-to-transmission ratio, such as 50:50. The one in Fig 3 is aluminium-coated to reflect 80 %.
+This implementation does not model reflectance. Even `BeamSplitter` emits the reflected and transmitted rays as two full-strength rays. A real beam splitter divides the intensity according to its reflection-to-transmission ratio, such as 50:50. The one in Fig 3 is aluminium-coated to reflect 80 %.
 
 <img src="/assets/img/posts/raytracing-reflection-family/ext-plate-beamsplitter.jpg" alt="A green laser beam splitting at an aluminium-coated glass plate" width="600">
 _Fig 3. A green laser on a plate beam splitter aluminium-coated to reflect 80 %. The beam entering from the left splits at the single point where it meets the plate. The plate has a visible thickness, whereas the code treats it as a line segment of zero thickness. (Source: Zaereth, [Flat metal-coated beamsplitter](https://commons.wikimedia.org/wiki/File:Flat_metal-coated_beamsplitter.png), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en))_
