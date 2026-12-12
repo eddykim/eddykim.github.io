@@ -91,6 +91,8 @@ The three errors so far, together with the polarization-dependent sensitivity of
 | Detector attenuation $\eta$ | $0.999$ | $2.5°$ in $\Delta$ at $\Delta = 3°$ | depth of the minimum of $R(P)$ | residual, regression | 3 |
 | Polarization-dependent sensitivity $\epsilon$ | $0.25$ | if unmodelled, $\eta$ becomes $1.0865$ and $\Psi$ shifts by $-0.65°$ | MSE of the regression fit | include it in the model | 5 |
 
+The calibration methods are taken up in turn in Section 4 (residual), Section 6 (regression) and Section 7 (including the effect in the model).
+
 The conclusion is plain. An analyzer dial off by only $0.1°$ costs $0.3°$ on a sample with $\Delta \approx 90°$, and a one-part-in-a-thousand detector attenuation grows to several degrees in the unfavourable regions. Calibration is not optional.
 
 ## 4. How does residual calibration read three numbers off one curve?

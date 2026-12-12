@@ -66,6 +66,8 @@ The denominator also holds $V^{*}$. At a fixed current, then, electrons of diffe
 
 ## 3. What path does an electron take through a weak magnetic lens?
 
+### How is the trajectory calculated?
+
 Equations alone are hard to feel, so integrate them. For the field, the analytically convenient Glaser bell model $B_z(z) = B_0 / (1 + (z/a)^2)$ serves. $$B_0$$ is the peak field, and $a$ is the half-width at half maximum (HWHM), the distance over which the field falls to half its peak. A real objective has a peak field of about 2 T and $a$ of 1–2 mm. To make the trajectory easy to see, this model takes a much weaker lens, $B_0 = 0.3$ T and $a = 5$ mm.
 
 ```python
@@ -87,9 +89,13 @@ _Fig 2. Paraxial electron trajectories in a Glaser bell field ($$B_0$$ = 0.3 T, 
 
 The left panel is the axial field of the model, and the shading in the centre panel marks the ±10 mm over which the field exceeds a fifth of its peak. In the centre panel, electrons entering parallel to the axis at three heights meet at one point. The rays are symmetric above and below, so there are six of them. The focal length is 18.0 mm, and the electrons meet about 17 mm behind the lens centre.
 
+### How far does the thin-lens formula differ from the integrated trajectory?
+
 How good is the thin-lens formula? Putting the same field into the thin-lens formula of section 2 gives 15.4 mm, so even this weak lens is off by about 15 %. At the level of a real objective, 2 T peak and $a$ = 1.5 mm, the thin-lens formula gives 1.15 mm against 2.27 mm from the integrated trajectory, a factor of two. The shorter and stronger the lens, the more the thin-lens formula becomes a rough estimate.
 
 A real high-resolution objective has a focal length of about 2 mm, so the model is a weak lens roughly ten times longer. A stronger, narrower field brings it down to that scale. That the rays meet at precisely one point regardless of entry height follows from solving the paraxial equation. It is not a statement about real lenses. The paraxial approximation keeps only the first-order term in $r$, and as the height grows the discarded third-order term revives and pulls the focus forward. That discrepancy is spherical aberration, and everything from section 4 onward is the price of the discarded term.
+
+### Why does the image rotate about the axis?
 
 The right-hand panel shows what the Larmor frame cost. Seen along the axis, the electron spirals into the axis rather than running straight, turning through 70° between the left edge of the plot (z = −30 mm) and the focus. With the field's tails included it turns about 75°.
 

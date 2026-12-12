@@ -43,17 +43,23 @@ The principle Post 6 relied on, that azimuth rotates the polarization axes, is d
 
 ## 2. How does one diameter of the back focal plane get into a spectrograph?
 
+### How is the optical path laid out?
+
 The optical path runs as follows. A white LED is collimated and passes a polarizer ($0°$) and a multi-order quartz retarder ($45°$). A beam splitter reflects the light into a $100\times$ objective with NA 0.95, which focuses it on the sample. The returning light goes back through the objective and the beam splitter and then through the analyzer. A relay lens images the back focal plane onto a slit, and the light passing the slit enters a line-scan spectrograph (LSS).
 
 The spectrograph consists of an adjustable slit, a collimating lens, a transmission grating, a focusing lens and a CCD. The slit is $40\ \mu m$ wide and the grating has 830 grooves/mm. The spectral resolution is 1.92 nm over a band of 475–675 nm.
 
 The retarder is $t = 4092.3\ \mu m$ thick. The diffraction-limited illumination spot is about $0.8\ \mu m$, and a CCD exposure of 6.5 ms is enough. Nothing moves.
 
+### What do the two axes of the detector image mean?
+
 The slit accepts only one diameter of the back focal plane, so the two axes of a single CCD frame divide as follows.
 
 - Along the slit, the axis is position on that diameter, that is, the angle of incidence $\theta$. The range used in the analysis runs from $-60°$ to $60°$. The mapping from position to angle follows the sine condition of Post 6, Section 3, and the scale is set at the Brewster angle as in Post 6, Section 8.
 - Along the dispersion, the axis is the wavelength spread by the grating, that is, the wavenumber $\sigma = 1/\lambda$.
 - In the fringes within the dispersion axis, the retardance $$\phi(\sigma) = 2\pi B_{\rm eff}\,t\,\sigma = 2\pi L\sigma$$ acts as a carrier for $a$ and $b$ (Post 5, Section 1).
+
+### What form does the detected signal take?
 
 The slit lies along the diameter at azimuth $\Omega = 90°$. Post 6 wrote the azimuth of the back focal plane as $\phi$; here $\phi$ is reserved for the retardance and the azimuth is written $\Omega$, following the journal paper. The origin of the azimuth, however, follows Post 6. The journal paper takes a different origin and describes this line as perpendicular to the diameter along $\Omega = 90°$. The spectrum detected along this line is
 
@@ -67,6 +73,8 @@ The analyzer angle is written differently. The journal paper gives it as $45°$,
 Because the slit takes the whole diameter, the $\theta < 0$ half ($\Omega = 270°$) also comes in. Mueller-matrix rotation has a period of $180°$, so ideally the two halves give the same signal. The $\pm\theta$ symmetry therefore serves as a check on the centre of the back focal plane and the slit alignment.
 
 Why does the retarder sit at $45°$? Polarizer $0°$, retarder $45°$ and analyzer $-45°$ is the combination Lee and co-workers identified as theoretically minimizing the error. Equation 5 of the journal paper shows that when the retarder azimuth $C$ is $45°$, the normalizing denominator becomes 1 and the baseline signal carries no trace of $\Psi$ or $\Delta$. Only the source intensity and the reflectance remain in it.
+
+### What does the calculated signal image show?
 
 <img src="/assets/img/posts/ellipsometer-snapshot-acse-system/en/fig1-signal-image.png" alt="Combined signal image spread over angle of incidence and wavelength" width="780">
 _Figure 1. Calculation for a 300 nm SiO₂ film on silicon in this configuration. (a) The detected image divided by the baseline signal, with angle of incidence vertical and wavelength horizontal. (b) Detected intensity along the $0°$, $25°$ and $55°$ lines; the grey dashed curve is the $0°$ line when the beam splitter is given a diattenuation of 0.04._

@@ -157,6 +157,8 @@ The construction inverts the equation of section 1. In a wedge of birefringent c
 
 ## 6. How Are the Source, Detector and Spectrometer Chosen?
 
+### Which Light Sources Are Used?
+
 The classical source was a gas-discharge lamp. Mercury-arc lamps were used extensively, the strong 5461 Å mercury green line in particular. A discharge source also emits a continuum between its strong resonance lines, which makes it useful for spectroscopic work when paired with a monochromator. Lasers offer ideal monochromaticity and collimation, but the polarization state of the output must be stable, and unpolarized output is preferred, although linearly polarized output can easily be made circular with a suitable quarter-wave plate.
 
 What do today's spectroscopic ellipsometers use? From the visible into the near ultraviolet, a high-pressure xenon lamp is the usual choice. Its output falls off steeply above 4 eV (310 nm), though, and the measurement noise on the ultraviolet side grows with it. Instruments that reach the deep ultraviolet around 6 eV (207 nm) therefore add a deuterium (D$_2$) lamp to the xenon lamp (Figure 7). In short: a laser for a single wavelength, a xenon lamp from the visible to the near ultraviolet, and a deuterium lamp on top of it to go deeper. An instrument that only covers 400–700 nm can get by with a white light-emitting diode (LED), as the reference ellipsometer in the author's dissertation does.
@@ -164,9 +166,13 @@ What do today's spectroscopic ellipsometers use? From the visible into the near 
 <img src="/assets/img/posts/ellipsometer-components/ext-deuterium-lamp.jpg" alt="A deuterium arc lamp with a metal shield box inside a glass bulb" width="380">
 _Figure 7. A deuterium arc lamp. The discharge light comes out through a small hole in the metal shield inside the glass bulb, and it fills in the ultraviolet where a xenon lamp weakens. (Source: Latente Flickr, [Deuterium arc lamp](https://commons.wikimedia.org/wiki/File:Deuterium_arc_lamp.jpg), [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0))_
 
+### What Decides the Choice of Detector?
+
 Detectors are chosen by spectral range. Photomultiplier tubes (PMTs) served visible ellipsometry for a long time and sometimes need cooling to stay stable; silicon photodiodes are widely used as well. But the spectral response curve is not the only thing to look at when choosing a detector. Its noise characteristic directly governs the precision of the measurement.
 
 The previous sentence answers post 1 from the component side. Null ellipsometry never uses an absolute intensity, so in principle it is free of detector nonlinearity. How precisely the null can be located still depends on detector noise, which is why the Azzam–Bashara sentence above sits in their section on the null ellipsometer. Photometric methods trust the intensity reading and are fast in return, and the limit of that trust shows up as the noise characteristic of the detector.
+
+### How Does a Spectrometer Separate Wavelengths?
 
 Spectrometers moved from prisms to diffraction gratings. The $m$-th order of a grating interferes constructively at angles satisfying
 
@@ -178,6 +184,8 @@ Figure 8 shows the inside of a simple spectrometer built around a reflection gra
 
 <img src="/assets/img/posts/ellipsometer-components/ext-grating-spectrometer-inside.jpg" alt="White light split into colour bands inside an opened grating spectrometer" width="600">
 _Figure 8. The inside of a simple grating spectrometer with its lid off. White light from the source on the left passes the mirrors and grating in the box and is split by wavelength, landing as colour bands on a part near the top and on the right-hand wall. The grating equation's message, that the same white light leaves in a different direction for each wavelength, is plain to see. (Source: Tigerzeng, [Simple grating spectrometer inside](https://commons.wikimedia.org/wiki/File:Simple_grating_spectrometer_inside.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))_
+
+### What Gets Decided When You Design a Spectrometer Yourself?
 
 What choosing components actually involves is clearest in a concrete design. In the author's dissertation, a line-scan spectrometer was designed specifically to capture angle-resolved data from a back focal plane (BFP) in a single shot. The conditions were a 6.144 mm effective detector length, a 400–700 nm band and a grating of 830 grooves per millimetre. Under these conditions the ideal focal lengths work out to 22.1 mm for the focusing lens and 24.6 mm for the collimating lens. The spread of diffraction angles calls for a minimum numerical aperture (NA) of about 0.12–0.14. The nearest available lenses, 22.5 mm and 25 mm, were chosen as achromatic doublets to suppress chromatic and geometric aberration. The word achromatic, which sorted the methods in post 1, reappears here as the name of a lens.
 
