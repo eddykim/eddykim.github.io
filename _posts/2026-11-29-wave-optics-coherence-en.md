@@ -134,6 +134,8 @@ The larger the source (Figure 6(a)) and the farther apart the holes (Figure 6(b)
 <img src="/assets/img/posts/wave-optics-coherence/en/fig6-spatial-coherence.png" alt="Young's fringes for different source sizes and the spatial degree of coherence of sunlight" width="780">
 _Figure 6. (a) Fringes on a screen 1 m behind two holes 50 µm apart lit at 550 nm by a uniform disc source of various angular diameters. (b) Visibility versus hole separation for sunlight (angular diameter 0.53°). Circles are measured by adding in intensity the patterns of the points of the source; the dashed line is the result of the van Cittert–Zernike theorem. The visibility first reaches zero at a separation of 73 µm._
 
+### How does the visibility fall as the holes move apart?
+
 Figure 6(b) shows the visibility measured with sunlight as the hole separation varies. How does the visibility fall with separation? For a uniformly bright disc source the visibility is
 
 $$ \lvert g\rvert = \left\lvert \frac{2J_1(x)}{x} \right\rvert, \qquad x = \frac{\pi d\,\theta_s}{\lambda} $$
@@ -142,7 +144,9 @@ Here $d$ is the separation of the two holes, $\theta_s$ the angular diameter of 
 
 What about light coming directly from an extended surface? Light just in front of a hot filament is an example. Such light has a coherence area of the order of the wavelength squared. So it is effectively incoherent [3].
 
-The shape of this formula will return in the next part. The amplitude of the diffraction pattern of a circular aperture, the Airy pattern, is $2J_1(x)/x$. This is no coincidence.
+### How does an incoherent source gain coherence?
+
+This formula has the same shape as the amplitude of the diffraction pattern of a circular aperture, the Airy pattern, $2J_1(x)/x$. This is no coincidence.
 
 Van Cittert (1934) and Zernike (1938) showed the following [2]. The spatial degree of coherence produced far away by a source made of independent points is the Fourier transform of the source's intensity distribution. Mathematically it is the same as the diffraction amplitude of coherent light through an aperture of the same shape. This is the van Cittert–Zernike theorem. Even an incoherent source gains coherence as its light spreads out. That is why light from very distant stars is coherent over a wide region on the ground [3].
 

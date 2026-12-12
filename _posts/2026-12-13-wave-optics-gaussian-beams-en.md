@@ -34,6 +34,8 @@ The answer is the Gaussian. Figure 2 shows a photograph of a commercial green la
 <img src="/assets/img/posts/wave-optics-gaussian-beams/en/fig2-tem00-profile.png" alt="Photograph of a green laser pointer beam cross-section and a Gaussian fit to its intensity profile" width="780">
 _Figure 2. (a) Beam cross-section of a 5 mW green laser pointer. (b) The green channel of the photograph read along the dashed line (green) and a Gaussian fit (black dashes). The standard deviation of the residual is 0.8 % of the peak, so the shape is nearly identical to a Gaussian. The camera's gamma correction raises intensity to a power, which keeps the Gaussian shape but may change the width. (Photo source: Zaereth, [Green laser pointer TEM00 profile](https://commons.wikimedia.org/wiki/File:Green_laser_pointer_TEM00_profile.JPG), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en))_
 
+### Where does the Gaussian beam come from?
+
 Where does the Gaussian beam come from? Light that travels almost in one direction, like a beam, obeys the paraxial wave equation. The simplest solution of that equation is a spherical wave spreading from a point. In the paraxial case this spherical wave becomes a paraboloidal wave.
 
 Saleh and Teich use a complex source point here [1]. Shifting the source position $z$ by an imaginary amount still gives a solution of the equation. But placing the source at an imaginary position turns the quadratic phase $e^{ikr^2/2z}$ of the paraboloidal wave into a Gaussian amplitude $e^{-r^2/W^2}$ across the cross-section. Here $k$ is the wavenumber, $r$ the distance from the optical axis and $W$ the beam radius. A Gaussian beam is "a spherical wave whose source sits at an imaginary distance".
@@ -51,6 +53,8 @@ W(z) = W_0\sqrt{1 + \left(\frac{z}{z_0}\right)^2},\qquad R(z) = z\left[1 + \left
 $$
 
 $z_0$ is called the Rayleigh range. Out to $z_0$ from the waist the beam radius grows only by a factor of $\sqrt{2}$. Beyond that it grows in proportion to distance. $z_0$ is exactly the boundary where the beam goes from seeming not to spread to spreading.
+
+### How fast does the beam spread far away?
 
 How fast, then, does it spread far away? There the beam spreads along a cone of half-angle
 
@@ -72,6 +76,8 @@ Now let us plug in numbers. Take a 532 nm green beam 1 mm in diameter. Its beam 
 What happens with a thinner beam? Saleh and Teich give the example of a 633 nm He-Ne laser beam with a 0.1 mm waist diameter. Its Rayleigh range is only 12 mm and its full divergence is 8 mrad [1]. When this beam reaches the Moon, its diameter exceeds 3000 km.
 
 Conversely, a wider beam spreads less. Expand the green beam to 1 m in diameter before firing, and diffraction alone would shrink its diameter at the Moon to 260 m. In practice, turbulence in the atmosphere spreads the beam much more than this. That is why a beam meant to travel far is expanded with a telescope before it is fired. This device returns as the beam expander at the end of Section 3.
+
+### Why does the Gaussian shape spread the least?
 
 Why does the Gaussian shape spread the least? Cutting light with an aperture of the same diameter produces the Airy pattern of Part 3, which spreads by a full angle of $2.44\lambda/D$ to the first dark ring. A Gaussian beam with waist diameter $D = 2W_0$ spreads by a full angle of $1.27\lambda/D$ between its $1/e^2$ intensity points [2]. Measured at the same $1/e^2$ level the Airy pattern spreads by $1.64\lambda/D$, so the Gaussian spreads about three quarters as much.
 
@@ -151,6 +157,8 @@ What is the simplest example? Take a symmetric resonator whose two mirrors have 
 
 Hecht gives the example of a confocal He-Ne laser 28 cm long. Its waist radius is 0.168 mm and its full divergence 2.40 mrad [2]. This post's calculation gives the same values.
 
+### Where is the boundary for confining light?
+
 Not every mirror arrangement has such a beam. If the mirrors' curvature is too small or their spacing too long, light leaks out sideways with every round trip. Where is the boundary for confining light?
 
 [Geometrical Optics Foundations 2](/en/posts/geometric-optics-paraxial-abcd/) showed the condition for rays to stay confined in a row of lenses. A resonator is that row of lenses folded up. A mirror is equivalent to a lens whose focal length is half its radius of curvature. Let $g_i = 1 - L/R_i$. Here $L$ is the mirror spacing and $$R_i$$ is the radius of curvature of mirror $i$. The condition for light to stay confined is then [1, 3]
@@ -164,6 +172,8 @@ If $g_1 g_2$ lies between 0 and 1 the resonator is stable; outside that range it
 A resonator on the boundary becomes unstable with the slightest misalignment. According to Fowles, a flat-mirror resonator must be aligned to about one arcsecond, or 1/3600 of a degree, whereas a confocal resonator tolerates misalignment of about a quarter of a degree [3]. Unstable resonators have their uses too. High-gain, high-power lasers such as CO₂ lasers sometimes use unstable resonators deliberately [2].
 
 How far can this inequality be trusted? In this post's calculation, sending rays around 382 randomly chosen resonators, whether they stay confined agrees with the inequality above in every case.
+
+### How does a resonator pick out the Gaussian shape?
 
 But light does not start out Gaussian. How does a resonator pick out the Gaussian shape? In 1961 A. G. Fox and T. Li solved this question on a computer [3, 6]. Bouncing between mirrors is the same as passing through a passage lined with identical apertures at regular intervals. Feed in uniform light and compute the round trips one after another with the diffraction integral. Depending on the resonator, the shape settles within a few dozen to a few hundred passes. After that only its amplitude decays, by a constant fraction per pass. That shape is the resonator's mode.
 

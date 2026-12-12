@@ -27,6 +27,8 @@ What do the diaphragm in a lens and the edge of a sensor each cut off? Openings 
 
 The other is the field stop. It limits how much of the object ends up in the image. In a camera, the edge of the sensor plays this role. The aperture stop sets how much light reaches each image point, and the field stop sets how large the image is [1].
 
+### What Does Phase Space Show?
+
 The phase-space picture of Part 2 makes the difference clear. Phase space is a plane in which each ray, described by its height and angle, appears as a single point. Plot the rays arriving at the image plane by their height $y$ and arrival angle $u$. For a camera photographing a distant scene, the rays converging on an image point $y$ have crossed the lens at different heights, so their arrival angles are spread over a certain range. That range is set by the size of the opening at the lens. All the rays at the image plane therefore form the grey band in Figure 2.
 
 <img src="/assets/img/posts/geometric-optics-stops-pupils-etendue/en/fig2-phase-space-stops.png" alt="How the aperture stop and the field stop cut a ray bundle in phase space" width="760">
@@ -34,9 +36,13 @@ _Figure 2. The rays arriving at the image plane of a 50 mm lens imaging a distan
 
 Closing the aperture stop thins this band vertically (Figure 2(a)). Every image height survives; only the number of rays arriving at each height falls. The whole picture therefore darkens evenly. Narrowing the field stop cuts the band horizontally (Figure 2(b)). The remaining heights still receive all their rays, but the outer heights vanish altogether. The image is cropped.
 
+### Why Do Openings Cut Angles and Heights Separately?
+
 Why does one opening cut angles and another cut heights? The reason was shown in Section 6 of Part 2. The matrix between focal planes swaps position and angle. A plane conjugate to the image plane is a plane where an image forms, and an opening there cuts heights. An opening in a plane where position and angle have been swapped relative to that plane cuts angles.
 
 In a camera photographing a distant scene, the lens plane and the sensor plane are exactly such a pair. The height at which a ray crosses the lens becomes its arrival angle at the sensor, and the angle at which it came in from the scene becomes its height at the sensor. So the diaphragm in the lens cuts angles and the edge of the sensor cuts heights. An optical system contains these two kinds of plane, alternating along its length.
+
+### How Are the Two Sets of Planes Arranged in a Microscope?
 
 The microscope shows this structure most clearly. Murphy and Davidson arrange the planes of a microscope into two sets [4]. One set is the field planes, where images form. The field diaphragm of the illuminator, the specimen, the intermediate image inside the eyepiece and the retina belong here. The other set is the aperture planes. The lamp filament, the condenser diaphragm, the back focal plane (BFP) of the objective and the pupil of the eye belong here. This back focal plane is the same plane as the one in Section 7. The two sets interleave (Figure 3).
 
@@ -145,7 +151,7 @@ Back to the magnifying glass. For an f/1 magnifier, with a diameter equal to its
 
 In a lossless passive optical system, no arrangement of lenses and mirrors can concentrate sunlight into a spot hotter than the surface of the Sun. If it could, heat would flow on its own from a colder body to a hotter one, violating the second law of thermodynamics. The area conservation of geometrical optics meshes exactly with thermodynamics.
 
-The microscope brightness law $(\mathrm{NA}/M)^2$ of Section 4 tells the same story. The étendue an objective can collect is proportional to the specimen area times NA², and that light is spread over an image magnified by $M$, an area $M^2$ times larger.
+Seen through étendue, the microscope brightness law $(\mathrm{NA}/M)^2$ of Section 4 tells the same story.
 
 ## 7. Where Should the Stop Go to Measure Size Correctly When the Focus Is Off?
 

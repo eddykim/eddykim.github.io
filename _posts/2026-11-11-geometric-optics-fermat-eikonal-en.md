@@ -110,6 +110,8 @@ Raman's objection falls apart on this curvature formula. Even at the moment a ra
 
 In a stratified medium, where the index depends only on the height $y$, the horizontal component of the ray vector, $n\cos\theta$, is conserved. Here $\theta$ is the angle the ray makes with the horizontal. Rewritten with the angle from the layer normal, this says that $n\sin\theta_\perp$ is constant. It is Snell's law for an infinite stack of infinitely thin layers.
 
+### Where Does the Puddle on the Road Appear?
+
 The mirage can now be computed. The index of air is very close to 1. In the visible, air at 15 °C and 1 atm has $n - 1 \approx 2.8\times10^{-4}$. The Gladstone–Dale relation makes $n - 1$ proportional to the gas density [2]. At constant pressure the density is inversely proportional to absolute temperature. Hotter air therefore has a lower index.
 
 The air above the road is modelled as follows. Take the air just above the ground as 50 °C and the air above as 30 °C, joined by an exponential boundary layer 10 cm thick. The index difference between the ground and eye level (1.5 m) is then $\Delta n = 1.63\times10^{-5}$.
@@ -129,6 +131,8 @@ _Figure 3. (a) Model temperature (solid) and refractive index (dashed). (b) Rays
 
 Because the critical angle scales as $\sqrt{2\Delta n}$, an index difference of order $10^{-5}$ gives a critical angle of only about 0.3°. In A. T. Young's words, mirages are confined to a narrow strip, a fraction of a finger's width at arm's length [7].
 
+### Why Does a Mirage Show an Inverted Image?
+
 Why does a mirage show an inverted image? Look again at Figure 3(b). The blue rays that turn back up cross one another. Light from a single distant point can therefore reach the eye by two paths, a straight one and one that has curved back up. This places an inverted image beneath the upright one.
 
 Such crossings require the ray curvature to change with height. If the index gradient were the same at every height, all rays would bend alike and never cross, and there would be no inverted image [7]. A boundary layer with the gradient concentrated near the ground is what makes the mirage.
@@ -137,6 +141,8 @@ Conversely, when the lower air is colder, as over a cold sea, rays bend downward
 
 <img src="/assets/img/posts/geometric-optics-fermat-eikonal/ext-farallon-mirages.jpg" alt="Inferior mirage, no mirage and superior mirage of the Farallon Islands" width="600">
 _Figure 4. A composite of the same islands (the Farallon Islands) photographed on different days. The top-right panel is an inferior mirage: the island floats above the horizon. The second panel shows a day without a mirage. The two lower panels and the background photograph are superior mirages, in which the island is stretched upwards into towers and stacked in several layers. (Source: Brocken Inaglory, [Farallon Islands at inferior mirage no mirage and superior mirage](https://commons.wikimedia.org/wiki/File:Farallon_Islands_at_inferior_mirage_no_mirage_and_superior_mirage.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0))_
+
+### Why Does the Setting Sun Look Flattened?
 
 On the scale of the whole atmosphere, the index varies with the distance $r$ from the centre of the Earth. In such a spherically symmetric medium, $n r\sin\phi$ is constant along a ray [1]. Here $\phi$ is the angle between the ray and the radial direction. This is Bouguer's formula, the optical counterpart of conservation of angular momentum in mechanics. It is why the Sun remains visible for a while after it has dropped below the horizon [2].
 

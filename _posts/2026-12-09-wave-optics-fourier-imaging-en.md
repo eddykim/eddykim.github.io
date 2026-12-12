@@ -17,13 +17,15 @@ In front of a university building in Jena, Germany, stands a sphere carved from 
 <img src="/assets/img/posts/wave-optics-fourier-imaging/ext-abbe-memorial.jpg" alt="The Ernst Abbe memorial in Jena and the resolution formula carved on its sphere" width="760">
 _Figure 1. The Abbe memorial (1977) in front of the building at Fürstengraben 23, Jena. On the right, the part of the band bearing the formula $d = \lambda/(2n\sin\alpha)$ is cropped and enlarged. (Source: KaurJmeb at the English Wikipedia project, [Ernst Abbe memorial](https://commons.wikimedia.org/wiki/File:Ernst_Abbe_memorial.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), right side cropped and enlarged)_
 
+[Part 3](/en/posts/wave-optics-diffraction/) ended by saying that the pattern of light that has travelled far is the Fourier transform of the aperture, and that a convex lens pulls that pattern into its focal plane. This post starts there.
+
 $d = \lambda/(2n\sin\alpha)$ is the smallest spacing a microscope can resolve. Here $\lambda$ is the wavelength of the light, and $n\sin\alpha$ is the numerical aperture (NA) of the objective. $n$ is the refractive index of the medium between the specimen and the objective, and $\alpha$ is the half-angle of the cone of light the objective accepts.
 
 With 500 nm visible light and an NA 1.4 oil-immersion objective it gives about 0.18 µm. In air NA is below 1, so this value never drops below $\lambda/2$. The 0.18 µm is smaller than $\lambda/2$ = 0.25 µm because the wavelength inside the immersion oil is shorter. However good the lens, two lines closer than that look like one.
 
 Abbe derived this limit in 1873 while designing microscopes in Carl Zeiss's workshop [1, 2]. His idea fits in one sentence. The microscope image is the result of the diffraction pattern made by the specimen interfering again [3].
 
-[Part 3](/en/posts/wave-optics-diffraction/) ended by saying that the pattern of light that has travelled far is the Fourier transform of the aperture, and that a convex lens pulls that pattern into its focal plane. This post starts there and answers the following questions.
+This post answers the following questions.
 
 - Why can't a microscope (in air) see things smaller than half a wavelength? Why is there a 2 in the formula above?
 - Why does an image taken with coherent light, like a laser, differ from one taken with lamp light? Which is sharper?
@@ -138,6 +140,8 @@ $$
 
 Here $s$ is the spatial frequency $\nu$ divided by $2\,\mathrm{NA}/\lambda$. The OTF reaches 0 at $\nu = 2\mathrm{NA}/\lambda$, where the two circles separate completely. The cutoff frequency is twice the coherent one (Figure 5(a)) [2]. In this post's calculation, the FFT of $\lvert h\rvert^2$, a direct calculation of the pupil overlap and the closed form above agree to within 0.1 %.
 
+### What does the MTF (Modulation Transfer Function) measure?
+
 The OTF is in general complex. Its magnitude is called the MTF (modulation transfer function) and its phase the PTF (phase transfer function) [1]. So what does the MTF measure? The meaning is simple. Measure the contrast of a pattern whose brightness varies sinusoidally by its modulation
 
 $$
@@ -148,6 +152,8 @@ and the modulation of the image is the modulation of the object multiplied by th
 
 <img src="/assets/img/posts/wave-optics-fourier-imaging/en/fig5-transfer-functions.png" alt="The coherent amplitude transfer function and the OTF, the pupil-overlap picture, and images of an amplitude-cos object and an |cos| object" width="780">
 _Figure 5. (a) For an aberration-free circular pupil, the amplitude transfer function of coherent illumination (red) and the OTF of incoherent illumination (blue). (b) The OTF is the overlap area of two pupils offset by spatial frequency ν, divided by the pupil area. (c), (d) Images of two objects whose intensity is the same cos². Object A has amplitude cos and object B has amplitude \|cos\|, with an amplitude frequency of 0.75 NA/λ. Under coherent illumination A is imaged perfectly and B as uniform grey. Under incoherent illumination both become the same image with contrast reduced by a factor of 0.14._
+
+### Does twice the cutoff frequency make the image twice as good?
 
 Is incoherent imaging, with twice the cutoff frequency, then twice as good? No [4, 5]. The coherent cutoff applies to the amplitude spectrum and the incoherent cutoff to the intensity spectrum. They are filters acting on different quantities, so comparing their cutoff frequencies is meaningless.
 

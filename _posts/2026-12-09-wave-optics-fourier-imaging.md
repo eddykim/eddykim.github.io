@@ -14,13 +14,15 @@ math: true
 <img src="/assets/img/posts/wave-optics-fourier-imaging/ext-abbe-memorial.jpg" alt="예나의 에른스트 아베 기념비와 구에 새겨진 분해능 공식" width="760">
 _그림1. 예나 퓌르스텐그라벤 23번지 건물 앞의 아베 기념비(1977년). 오른쪽은 구의 띠에 새긴 식 $d = \lambda/(2n\sin\alpha)$ 부분을 잘라 확대한 것이다. (출처: KaurJmeb at the English Wikipedia project, [Ernst Abbe memorial](https://commons.wikimedia.org/wiki/File:Ernst_Abbe_memorial.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), 오른쪽은 잘라 확대함)_
 
+[3편](/posts/wave-optics-diffraction/)은 멀리 간 빛의 무늬가 구멍의 푸리에 변환이고, 볼록렌즈가 그 무늬를 초점면으로 당겨 온다는 말로 끝났다. 이번 글은 거기서 출발한다.
+
 $d = \lambda/(2n\sin\alpha)$는 현미경이 가를 수 있는 가장 작은 간격이다. 여기서 $\lambda$는 빛의 파장이고, $n\sin\alpha$는 대물렌즈의 개구수(numerical aperture, NA)다. $n$은 시편과 대물렌즈 사이 매질의 굴절률이고, $\alpha$는 대물렌즈가 받아들이는 빛 원뿔의 반각이다.
 
 가시광 500 nm와 NA 1.4의 기름 담금 대물렌즈를 넣으면 약 0.18 µm가 나온다. 공기 중에서는 NA가 1보다 작아 이 값이 $\lambda/2$ 아래로 내려가지 않는다. 0.18 µm가 $\lambda/2$ = 0.25 µm보다 작은 것은 기름 담금에서 매질 안의 파장이 짧아지기 때문이다. 아무리 좋은 렌즈를 만들어도 이보다 가까운 두 줄은 한 줄로 보인다.
 
 아베는 칼 차이스(Carl Zeiss)의 공방에서 현미경을 설계하다가 1873년에 이 한계를 이론으로 내놓았다[1, 2]. 그의 생각을 한 문장으로 줄이면 이렇다. 현미경의 상은 시편이 만든 회절 무늬가 다시 간섭한 결과다[3].
 
-[3편](/posts/wave-optics-diffraction/)은 멀리 간 빛의 무늬가 구멍의 푸리에 변환이고, 볼록렌즈가 그 무늬를 초점면으로 당겨 온다는 말로 끝났다. 이번 글은 거기서 출발해 다음 질문들에 답한다.
+이번 글은 다음 질문들에 답한다.
 
 - 현미경은 왜 (공기 중이라면) 파장의 절반보다 작은 것을 못 보는가? 위의 식에 왜 2가 있는가?
 - 레이저처럼 결맞는 빛으로 찍은 상과 전등 빛으로 찍은 상은 왜 다른가? 어느 쪽이 더 선명한가?
@@ -135,6 +137,8 @@ $$
 
 여기서 $s$는 공간 주파수 $\nu$를 $2\,\mathrm{NA}/\lambda$로 나눈 값이다. OTF는 두 원이 완전히 어긋나는 $\nu = 2\mathrm{NA}/\lambda$에서 0이 된다. 차단 주파수가 결맞는 경우의 두 배다(그림5(a))[2]. 이 글의 계산에서는 $\lvert h\rvert^2$의 FFT, 동공 겹침의 직접 계산, 위의 닫힌 식이 서로 0.1 % 안에서 맞는다.
 
+### MTF(Modulation Transfer Function)는 무엇을 재는가
+
 OTF는 일반적으로 복소수다. 크기를 MTF, 위상을 PTF(phase transfer function)라 한다[1]. 그러면 MTF는 무엇을 재는가? 뜻은 단순하다. 밝기가 사인 꼴로 변하는 무늬의 대비를 변조도
 
 $$
@@ -145,6 +149,8 @@ $$
 
 <img src="/assets/img/posts/wave-optics-fourier-imaging/fig5-transfer-functions.png" alt="결맞는 진폭 전달함수와 OTF, 동공 겹침 그림, 진폭 cos 물체와 |cos| 물체의 상" width="780">
 _그림5. (a) 수차 없는 원형 동공에서 결맞는 조명의 진폭 전달함수(빨강)와 결맞지 않는 조명의 OTF(파랑). (b) OTF는 공간 주파수 ν만큼 어긋난 두 동공의 겹친 넓이를 동공 넓이로 나눈 값이다. (c), (d) 세기가 똑같이 cos²인 두 물체의 상. 물체 A는 진폭이 cos, 물체 B는 진폭이 \|cos\|이고, 진폭의 주파수는 0.75 NA/λ다. 결맞는 조명에서는 A가 완벽하게, B는 균일한 회색으로 맺힌다. 결맞지 않는 조명에서는 둘 다 대비가 0.14배로 줄어든 같은 상이 된다._
+
+### 차단 주파수가 두 배면 상도 두 배 좋은가
 
 그러면 차단 주파수가 두 배인 결맞지 않는 결상이 두 배 좋은가? 그렇지 않다[4, 5]. 결맞는 결상의 차단은 진폭 스펙트럼에, 결맞지 않는 결상의 차단은 세기 스펙트럼에 걸린다. 서로 다른 양을 거르는 필터라 차단 주파수끼리 비교하는 것은 의미가 없다.
 

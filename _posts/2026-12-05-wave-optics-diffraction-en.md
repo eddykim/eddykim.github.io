@@ -35,6 +35,8 @@ You can hear sound from behind a wall, but you cannot see light from behind it. 
 
 Water waves behave the same way. When a gap is narrower than the wavelength, the waves spread out in semicircles beyond it. When the gap is much wider than the wavelength, they split into a straight bundle of waves and a calm shadow beside it. Straight-line propagation in geometrical optics is the limit of zero wavelength.
 
+### How is the light behind an aperture calculated?
+
 So how do we calculate the light behind an aperture when the wavelength is finite? In 1678 Christiaan Huygens regarded each point of a wavefront as a small source emitting a new spherical wave. Fresnel added the interference of Part 1 to this. Add up all the small spherical waves from the points of the aperture, keeping their phases, and you obtain the light at any point behind it. This is the Huygens–Fresnel principle. In its modern Rayleigh–Sommerfeld form it reads [3]:
 
 $$
@@ -53,12 +55,16 @@ But does anything in the aperture actually emit light? It does not. The real cau
 
 This theory treats light as a single scalar rather than a vector, and it holds only under a condition. The aperture must be much larger than the wavelength and we must look more than a few wavelengths away from it [3]. This post stays within that range.
 
+### How does the light change shape with distance?
+
 What do we get if we actually carry out the integral? Figure 2 shows a 100 µm wide slit illuminated by a plane wave, with the intensity behind it calculated as a function of distance.
 
 <img src="/assets/img/posts/wave-optics-diffraction/en/fig2-slit-near-to-far.png" alt="Light spreading behind a 100 µm slit with distance, and intensity cross-sections at four distances" width="780">
 _Figure 2. Intensity behind a slit 100 µm wide (half-width a = 50 µm) illuminated by a 0.5 µm plane wave. (a) Side view out to 60 mm behind the slit (square root of intensity, corresponding to the amplitude); the white dashes are the geometric shadow boundary. (b)–(e) Cross-sections at distances where the Fresnel number $$N_F = a^2/\lambda z$$ is 10, 1, 0.5 and 0.1. Grey is the geometrical-optics answer, red is the diffraction calculation and the black dashes are the Fraunhofer approximation. Just behind the slit, ripples sit on the shape of the shadow; further away the shape turns into a sinc² pattern and widens._
 
 Figure 2 reads in three stages. Just behind the slit (b), the light keeps nearly the shape of the slit, with ripples only near the edges. A little further (c), the ripples from the edges spread to the middle and change the shape substantially. Far away (e), the light spreads much wider than the slit, and from then on it only grows in size without changing shape. The first two stages are called Fresnel diffraction and the last Fraunhofer diffraction. They are not different phenomena but the same integral seen at different distances [4].
+
+### Where does "far" begin?
 
 So where does "far" begin? A single number decides which stage applies.
 
@@ -128,12 +134,6 @@ The first fact has a direct practical use. When viewing an edge with coherent li
 
 Methods for reading an edge in an image more precisely than a pixel are covered in [Metrology Image Processing 4](/en/posts/imgproc-edge-subpixel/). When applying them to a coherent image, the reference level has to be set again first.
 
-There is one more principle that pairs with the edge. What patterns do two screens make if they are each other's inverse, such as an aperture and an opaque screen of the same shape? Jacques Babinet pointed out this relation in 1837 [2]. The diffraction integral is linear, so adding the fields made by each screen gives the unobstructed plane wave. In the Fraunhofer region the unobstructed plane wave gathers only at a single point, the geometrical image point, and is zero in all other directions.
-
-Outside that point, therefore, the fields of the two screens have the same magnitude and opposite sign. This means their intensity patterns are identical. This is Babinet's principle. In the Fresnel region only the sum of the fields holds, and the intensity patterns are not the same [1].
-
-Thanks to this principle, the diameter of a hair or a thin wire can be measured with a single laser. Since it makes the same pattern as a slit of the same width, measuring the spacing of the zeros with the slit formula of Section 4 gives the diameter.
-
 ## 4. How does the far-field pattern relate to the aperture?
 
 Light that travelled far, as in Figure 2(e), stopped changing shape. How is that shape related to the aperture? Expanding the distance from an aperture point $(\xi, \eta)$ to an observation point $(x, y, z)$ for large $z$ gives
@@ -163,6 +163,12 @@ $$
 Here $\theta$ is the angle between the observation direction and the axis. The first zero lies at $\sin\theta = \lambda/b$. At this angle, divide the slit into an upper half and a lower half, and pair the light from the two halves. Each pair has a path difference of half a wavelength, so they all cancel [1]. The side lobes fall off quickly, to 4.7 %, 1.6 % and 0.8 % of the centre [2].
 
 More important than the numbers is the shape. The narrower the slit, the wider the pattern. The product of width and spread angle, $b\sin\theta \approx \lambda$, is constant. This is the same Fourier-pair property as the statement in Part 2 that shorter pulses have broader spectra.
+
+There is one more principle that pairs with the slit. What patterns do two screens make if they are each other's inverse, such as an aperture and an opaque screen of the same shape? Jacques Babinet pointed out this relation in 1837 [2]. The diffraction integral is linear, so adding the fields made by each screen gives the unobstructed plane wave. In the Fraunhofer region the unobstructed plane wave gathers only at a single point, the geometrical image point, and is zero in all other directions.
+
+Outside that point, therefore, the fields of the two screens have the same magnitude and opposite sign. This means their intensity patterns are identical. This is Babinet's principle. In the Fresnel region only the sum of the fields holds, and the intensity patterns are not the same [1].
+
+Thanks to this principle, the diameter of a hair or a thin wire can be measured with a single laser. Since it makes the same pattern as a slit of the same width, measuring the spacing of the zeros with the slit formula above gives the diameter.
 
 Figure 5 calculates four aperture shapes and their far-field patterns.
 
@@ -206,6 +212,8 @@ _Figure 8. (a) Far-field intensity of a circle of diameter D and a slit of width
 
 Figures 8(a) and (b) put numbers on the shape of the Airy pattern. The rings have 1.75 %, 0.42 % and 0.16 % of the central brightness, much dimmer than the side lobes of a slit [2]. Of the energy, 84 % lies in the central disk and 91 % inside the second dark ring [2]. So when talking about the sharpness of an image, looking only at the size of the disk is not far wrong. The formula for the energy inside a circle was given by Rayleigh in 1881 [2].
 
+### How far apart must two points be to look like two?
+
 When two stars sit close together, their Airy disks overlap. How far apart must they be to look like two? Rayleigh proposed taking as the boundary the case where the centre of one disk falls on the first dark ring of the other. The dip between the two peaks is then 0.735 of the peak (Figure 8(c)), and the eye can tell the two apart [2]. This is the Rayleigh criterion.
 
 $$
@@ -225,6 +233,8 @@ The values for the eye and the Palomar telescope come from the textbooks [1, 2],
 For microscopes we speak of distance on the specimen instead of angle. The smallest separation at which two incoherently emitting points can be resolved is $0.61\lambda/\mathrm{NA}$ [2]. Here $\mathrm{NA}$ is the numerical aperture of the objective. With green light and an NA 0.95 objective, that is about 0.35 µm. If the specimen is illuminated coherently, the coefficient changes [2]. That difference is also covered in Section 3 of Part 4.
 
 The Strehl ratio and Maréchal criterion of [Geometrical Optics Foundations 4](/en/posts/geometric-optics-aberrations/) take this pattern as their reference. They set the central intensity of the aberration-free Airy disk to 1 and measured how much aberrations cut it. "Diffraction-limited" means that the size of the image is set by this disk, not by aberrations.
+
+### How does the light spread in front of and behind the focus?
 
 The Airy disk is a cross-section in the focal plane. How does the light spread in front of and behind the focus? Figure 8(d) calculates the region near the focus of an aberration-free lens, seen from the side. Following Born and Wolf, the axial distance $z$ and lateral distance $r$ were converted into the optical coordinates $u = k\,\mathrm{NA}^2 z$ and $v = k\,\mathrm{NA}\,r$ [2].
 

@@ -94,6 +94,8 @@ _Figure 4. Focal-plane intensity for $x$-polarized light gathered by an NA 0.9 l
 
 Let us read Figure 4. $E_x$ (a) is nearly the Airy disk of scalar theory. $E_y$ (b) is small, at 0.5 %. The problem is $E_z$ (c). As seen in Section 2, it is zero at the centre and reaches 15 % of the central intensity at two places about 0.4λ off centre along the polarization. Adding these two lumps to $E_x$ stretches the total intensity along the polarization (d).
 
+The longitudinal component $E_z$ in the focus is invisible to an ordinary microscope, but there is work that imaged it directly by converting the polarization [8].
+
 How elongated is the focus? The width between the two points where the intensity is half its maximum is called the full width at half maximum. The full width at half maximum is 0.73λ along the polarization and 0.54λ across it. Compared with scalar theory's 0.57λ, it is 28 % wider along the polarization and actually 6 % narrower across it.
 
 <img src="/assets/img/posts/wave-optics-high-na-vector-focusing/en/fig5-na-dependence.png" alt="Full width at half maximum of the focus and strength of the longitudinal component versus NA" width="780">
@@ -112,7 +114,11 @@ If polarization changes the shape of the focus, can a well-chosen polarization m
 <img src="/assets/img/posts/wave-optics-high-na-vector-focusing/en/fig6-cylindrical-polarizations.png" alt="NA 0.9 foci of circular, radial and azimuthal polarization, and spot area versus annular pupil" width="780">
 _Figure 6. Foci formed by an NA 0.9 lens (each panel normalized to its own maximum; cyan is the half-maximum contour). (a) Circular polarization: round. (b) Total intensity of radial polarization. (c) Only the $$\lvert E_z\rvert^2$$ component of radial polarization. (d) Azimuthal polarization: a doughnut with an empty centre. (e) Half-maximum area with an annular pupil whose centre is blocked. The horizontal axis is the inner NA of the annulus (outer NA 0.9). Stars are the values reported by Dorn et al. (measured for radial, theoretical for linear polarization)._
 
+### Why is the focus of circular polarization round?
+
 Circular polarization (a) gives a round focus. Circular polarization is the sum of $x$ and $y$ polarization with a 90° phase difference. The two foci are elongated in perpendicular directions, so adding them averages out into a round spot. Call the area where the intensity is at least half its maximum the half-maximum area. The half-maximum area for circular polarization is 0.30λ², nearly the same as the 0.31λ² for linear polarization.
+
+### Does radial polarization make a smaller focus?
 
 Radial polarization is a beam whose electric field points outward everywhere in the pupil. In the radial and azimuthal split of Section 2, the whole input is radial, so all of it tilts on the sphere and gains a $z$ component. And this $z$ component has the same sign from every direction, so it reinforces rather than cancels at the centre of the focus. A sharp $E_z$ peak therefore forms at the centre (c). The transverse component $E_\rho$, on the other hand, is zero at the centre and forms a ring around it. Comparing the total intensity (b) with the $E_z$ alone (c), the difference is the ring made by $E_\rho$.
 
@@ -121,6 +127,8 @@ So does radial polarization make a smaller focus? Figure 6(e) gives the answer. 
 But block the centre of the pupil and use only the large angles at its edge, and things change. At large angles the share of the $z$ component grows in proportion to $\sin\theta$, and the transverse component shrinks. Blocking out to an inner NA beyond about 0.6, radial polarization overtakes linear polarization. With a narrow annulus of NA 0.85–0.9, radial polarization gives 0.16λ² and linear polarization under the same conditions gives 0.27λ². These values agree with those reported in 2003 by R. Dorn, S. Quabis and G. Leuchs, who measured 0.16λ² for radial polarization with an annular pupil of outer NA 0.9 and gave 0.26λ² as the theoretical value for linear polarization under the same conditions [3, 4].
 
 "Radial polarization makes a smaller focus" is a statement about high NA with only the edge of the pupil in use. The price is discarding a substantial part of the light.
+
+### Why does azimuthal polarization make a doughnut-shaped focus?
 
 With azimuthal polarization (d), the electric field points around the pupil. The azimuthal component does not tilt, so there is no $z$ component, and the transverse components cancel at the centre, leaving a doughnut with an empty centre.
 
@@ -144,8 +152,6 @@ Murphy and Davidson also give a practical remedy. Closing the condenser diaphrag
 In metrology this effect shows up as an error. An ellipsometer that measures thin films with focused light uses rays up to large angles, and the objective itself changes the polarization of those rays. C. Chen et al. measured the Mueller matrix of an NA 0.95 objective across the pupil. The Mueller matrix describes how an element changes polarization. The centre of the pupil barely touched the polarization, but at the edge retardance approached 30° [7]. For an NA 0.55 lens it was below 1.5°, negligible.
 
 So high-NA metrology first measures the polarization properties of the lens and puts them into the model. This is the same story told in [Ellipsometer Instrumentation 6](/en/posts/ellipsometer-back-focal-plane-micro/), Section 7, which explained that focusing at high NA breaks the plane-wave assumption. The polarization changes of the objective and the vector field in the focus must be handled together.
-
-The longitudinal component $E_z$ in the focus is invisible to an ordinary microscope, but there is work that imaged it directly by converting the polarization [8].
 
 ## Summary
 

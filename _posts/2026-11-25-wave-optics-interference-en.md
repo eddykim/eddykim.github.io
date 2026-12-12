@@ -94,6 +94,8 @@ Figure 4 is Young's experiment done directly with sunlight. Sunlight contains ev
 
 Back to the oil film of Figure 1. Which two beams interfere in this film? Light reflected from the top of the film overlaps light reflected from the bottom. The two surfaces have split the same light by intensity, so this is division of amplitude. The optical path difference between the two is one round trip inside the film, which is $2nt$ at normal incidence. Here $n$ is the film index and $t$ its thickness.
 
+### Why does a very thin film turn dark?
+
 Why does the film turn dark when it becomes very thin? One more thing enters here. Reflection at a boundary from the low-index side and reflection from the high-index side have opposite signs. In a soap film in air, the top reflection goes from air to film and the bottom reflection from film to air. These are exactly the two cases, so an extra phase difference of $\pi$ appears between them [1]. So when the film is thin enough to approach zero thickness, the two reflections cancel and the film looks black.
 
 Hecht explains that this $\pi$ is needed for the reflection to go smoothly to zero as the film thins and disappears [1]. A vertical soap film turns black at the top as it drains and thins for exactly this reason [1]. For an oil film the relation depends on what lies beneath the bottom surface. So this explanation does not apply directly to the photograph in Figure 1.
@@ -169,25 +171,14 @@ Figure 9 computes how the aberrations of Geometrical Optics Foundations 4 look i
 
 Reading the phase quantitatively from fringes was the subject of [Image Processing for Metrology Part 6](/en/posts/imgproc-phase-hilbert-unwrapping/). Phase shifting and unwrapping are the methods for it. Interferometers and wavefront sensors report the measured wavefront as the Zernike coefficients met in Geometrical Optics Foundations 4 [4]. The coefficients tell how large each kind of aberration is.
 
-### How can a length smaller than a proton be measured?
-
-The most extreme use of the Michelson interferometer is the detection of gravitational waves. LIGO in the United States is a Michelson interferometer with 4 km arms (Figure 10). A passing gravitational wave stretches space in one direction and squeezes it in the perpendicular one, changing the difference between the arm lengths.
-
-The first gravitational wave detected, in 2015, changed the length of each arm by about $5\times10^{-22}$ of itself. As a length, that is roughly 2 am (attometres, $10^{-18}$ m), some 400 times smaller than the radius of a proton. With a peak strain of $10^{-21}$, the difference between the two arms was 4 am [3].
-
-<img src="/assets/img/posts/wave-optics-interference/ext-ligo-hanford.jpg" alt="Aerial view of the LIGO Hanford Observatory" width="680">
-_Figure 10. The LIGO Hanford Observatory in Washington State. A 4 km arm runs across the desert from the building at lower right; the other arm runs at right angles to it. (Source: LIGO Laboratory, [LIGO Hanford aerial 05](https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg), public domain)_
-
-To catch such a small change, LIGO places a Fabry–Pérot interferometer of Section 6 inside each arm. The light travels up and down the arm hundreds of times, multiplying the phase difference produced by the same change in length. An arm with a finesse of about 450 amplifies phase changes by $2\mathcal{F}/\pi \approx 286$ [3]. This is the multiple-beam interference of Section 6.
-
 ## 6. How do fringes change when many beams are added?
 
 So far only two beams have overlapped. Two-beam fringes have a $\cos^2$ shape, with bright and dark bands of equal width. What happens when many beams overlap?
 
-Adding $M$ beams that each differ by the same phase step changes the pattern. Only when the step is a multiple of $2\pi$ do the phasors line up and the intensity reach $M^2$ times one beam. For a slight departure the phasors curl round and cancel. The first zero comes at a step of $2\pi/M$ [3]. The more beams, the narrower the bright peaks (Figure 11(a)). The sharp spectral lines of a diffraction grating come from this.
+Adding $M$ beams that each differ by the same phase step changes the pattern. Only when the step is a multiple of $2\pi$ do the phasors line up and the intensity reach $M^2$ times one beam. For a slight departure the phasors curl round and cancel. The first zero comes at a step of $2\pi/M$ [3]. The more beams, the narrower the bright peaks (Figure 10(a)). The sharp spectral lines of a diffraction grating come from this.
 
 <img src="/assets/img/posts/wave-optics-interference/en/fig11-fabry-perot.png" alt="Interference peaks for different numbers of beams and the transmittance of a Fabry–Pérot interferometer" width="780">
-_Figure 11. (a) Intensity from adding 2, 5 and 20 equal beams with the same phase step between neighbours (normalized to the peak). (b) Transmittance of light bouncing between two mirrors of reflectance $R$. Light passes only when the round-trip phase is a multiple of $2\pi$, and the higher the reflectance, the narrower the peaks._
+_Figure 10. (a) Intensity from adding 2, 5 and 20 equal beams with the same phase step between neighbours (normalized to the peak). (b) Transmittance of light bouncing between two mirrors of reflectance $R$. Light passes only when the round-trip phase is a multiple of $2\pi$, and the higher the reflectance, the narrower the peaks._
 
 Trapping light between two parallel mirrors produces such multiple beams naturally. On each round trip between the mirrors a little light leaks out. Let the mirror reflectance be $R$, the mirror spacing $d$, and the refractive index between them $n$. The leaked beams differ in phase by the round-trip path $2nd$ and weaken in amplitude by a factor $R$ each time. Adding them all gives the transmittance
 
@@ -199,11 +190,22 @@ How can we express how sharp the peaks are? The sharpness of the peaks is expres
 
 $$ \mathcal{F} \approx \frac{\pi\sqrt{R}}{1-R} $$
 
-[1, 3]. A reflectance of 0.9 gives a finesse of 30, and 0.98 gives 156 (Figure 11(b)). According to Hecht, ordinary Fabry–Pérot instruments have a finesse of about 30, and curved mirrors with dielectric multilayer coatings reach about 1000 [1].
+[1, 3]. A reflectance of 0.9 gives a finesse of 30, and 0.98 gives 156 (Figure 10(b)). According to Hecht, ordinary Fabry–Pérot instruments have a finesse of about 30, and curved mirrors with dielectric multilayer coatings reach about 1000 [1].
 
-Conversely, with the 4 % reflectance of uncoated glass the finesse is below 1. The pattern is then no different from the gentle two-beam fringes of Figure 5(a). The higher the finesse, the more times light bounces between the mirrors, and the more sensitive the phase becomes to a given change in length. That is why LIGO, seen in Section 5, puts Fabry–Pérot cavities in its arms.
+Conversely, with the 4 % reflectance of uncoated glass the finesse is below 1. The pattern is then no different from the gentle two-beam fringes of Figure 5(a). The higher the finesse, the more times light bounces between the mirrors, and the more sensitive the phase becomes to a given change in length. That is why LIGO, seen at the end of this section, puts Fabry–Pérot cavities in its arms.
 
 With its length fixed, a Fabry–Pérot becomes a filter that selects wavelengths. Peaks appear only at wavelengths for which the round-trip phase is a multiple of $2\pi$. So scanning the mirror spacing finely while measuring the transmitted light reveals the fine structure of spectral lines [1]. Inside a laser, the same principle lets only particular wavelengths survive and be amplified.
+
+### How can a length smaller than a proton be measured?
+
+The most extreme use of the Michelson interferometer of Section 5 is the detection of gravitational waves. LIGO in the United States is a Michelson interferometer with 4 km arms (Figure 11). A passing gravitational wave stretches space in one direction and squeezes it in the perpendicular one, changing the difference between the arm lengths.
+
+The first gravitational wave detected, in 2015, changed the length of each arm by about $5\times10^{-22}$ of itself. As a length, that is roughly 2 am (attometres, $10^{-18}$ m), some 400 times smaller than the radius of a proton. With a peak strain of $10^{-21}$, the difference between the two arms was 4 am [3].
+
+<img src="/assets/img/posts/wave-optics-interference/ext-ligo-hanford.jpg" alt="Aerial view of the LIGO Hanford Observatory" width="680">
+_Figure 11. The LIGO Hanford Observatory in Washington State. A 4 km arm runs across the desert from the building at lower right; the other arm runs at right angles to it. (Source: LIGO Laboratory, [LIGO Hanford aerial 05](https://commons.wikimedia.org/wiki/File:LIGO_Hanford_aerial_05.jpg), public domain)_
+
+To catch such a small change, LIGO places a Fabry–Pérot interferometer inside each arm. The light travels up and down the arm hundreds of times, multiplying the phase difference produced by the same change in length. An arm with a finesse of about 450 amplifies phase changes by $2\mathcal{F}/\pi \approx 286$ [3].
 
 ## Summary
 
