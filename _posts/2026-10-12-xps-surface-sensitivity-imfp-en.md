@@ -117,7 +117,13 @@ _Figure 2. Signal contribution by depth for Si 2p photoelectrons in silicon ($\l
 
 With $\lambda$ = 3.09 nm for Si 2p photoelectrons in silicon, $3\lambda$ = 9.3 nm. That is where "XPS sees the top 10 nm" comes from. Unpacking the assumptions behind the number changes the picture.
 
-First, 95 % is a convention, not something physics dictates. The ISO definition sets the information depth at a "specified percentage" of the signal and gives both 95 % and 99 % as examples. With 99 % the depth becomes $4.6\lambda$, about 14 nm. Second, $\lambda$ depends on the peak and the material. The same calculation gives $3\lambda$ = 8.8 nm for O 1s in SiO₂ and 4.7 nm for Au 4f in gold. For a gold sample, XPS sees only about half of the "10 nm." Third, as Section 2 showed, including elastic scattering makes the real information depth shallower. Fourth, normal emission was assumed. Section 5 deals with that.
+First, 95 % is a convention, not something physics dictates. The ISO definition sets the information depth at a "specified percentage" of the signal and gives both 95 % and 99 % as examples. With 99 % the depth becomes $4.6\lambda$, about 14 nm.
+
+Second, $\lambda$ depends on the peak and the material. The same calculation gives $3\lambda$ = 8.8 nm for O 1s in SiO₂ and 4.7 nm for Au 4f in gold. For a gold sample, XPS sees only about half of the "10 nm."
+
+Third, as Section 2 showed, including elastic scattering makes the real information depth shallower.
+
+Fourth, normal emission was assumed. Section 5 deals with that.
 
 More important is that the signal is a weighted average, with weights that fall exponentially with depth. Figure 2(a) shows the share of each 1 nm slice: 28 % from the top nanometre, 20 % from the next, then 14 % and 10 %. The first nanometre weighs nearly twice as much as the third. For gold the top nanometre accounts for 47 %. The composition XPS reports is not "the average composition of the top 10 nm" but an average weighted heavily toward the outermost layer. For a sample whose composition varies with depth, the difference changes the result.
 

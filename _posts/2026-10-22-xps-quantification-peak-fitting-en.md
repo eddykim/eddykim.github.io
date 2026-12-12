@@ -43,12 +43,16 @@ The trouble is that there is more than one table. RSF tables are built in three 
 
 The fact that the transmission function differs between instruments is especially important. Part 1 noted that survey scans use a high pass energy and high-resolution scans a low one, and deferred the reason to here.
 
+### 2.1 How a hemispherical analyser works
+
 Most XPS spectrometers use a concentric hemispherical analyser (CHA). Electrons from the sample are first retarded by a lens to a set pass energy $E_p$ and then sent between two hemispheres held at a potential difference. Only electrons with kinetic energy near $E_p$ make it through to the exit slit.
 
 With the inner hemisphere positive and the outer one negative, electrons are pulled inwards and follow an arc. An electron with more kinetic energy than $E_p$ swings round on a larger radius and lands towards the outer hemisphere. One with less lands towards the inner one. The two hemispheres act as a prism that spreads electrons out by energy (Figure 1). Scanning the retarding voltage while keeping $E_p$ fixed is called FAT (fixed analyser transmission) mode, the standard mode for XPS.
 
 <img src="/assets/img/posts/xps-quantification-peak-fitting/ext-hemispherical-analyzer-principle.png" alt="Cutaway of a hemispherical analyser: electrons entering the slit bend between the two hemispheres and are spread out by kinetic energy on the detector" width="560">
 _Figure 1. The structure of a hemispherical analyser. Electrons entering the slit at the lower right bend between the two hemispheres and reach the detector at the lower left. On the detector, position along the slit (x) is preserved, while kinetic energy ($$E_k$$) is spread out in the perpendicular direction. The three coloured bands are groups of electrons with different kinetic energies, and the width of each band along the slit direction ($$x$$) is the range of positions at the entrance. (Source: Ponor, [Hemispherical electron energy analyzer working principle](https://commons.wikimedia.org/wiki/File:Hemispherical_electron_energy_analyzer_working_principle.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))_
+
+### 2.2 How pass energy sets resolution and sensitivity
 
 The energy resolution of this analyser is proportional to the pass energy. With entrance slit width $W$ and mean hemisphere radius $R$, the resolution is roughly $\Delta E \approx E_p \, W/(2R)$ plus a term from the angular spread of incoming electrons. Even electrons of the same energy land at different points on the exit if they enter at slightly different angles (Figure 2).
 
@@ -60,6 +64,8 @@ In FAT mode the resolution is constant across the spectrum, but the transmission
 
 <img src="/assets/img/posts/xps-quantification-peak-fitting/ext-hemispherical-analyzer-trajectories.png" alt="Calculated trajectories of electrons with five kinetic energies and five entrance angles inside a hemispherical analyser" width="680">
 _Figure 2. Calculated electron trajectories in a hemispherical analyser. At the entrance slit on the lower left, five groups of electrons with different kinetic energies (yellow to red) each enter at five angles, bend between the inner hemisphere ($$V_1$$, +) and the outer one ($$V_2$$, −), and reach the exit on the right. $\alpha$ is the spread of entrance angles. Electrons landing further out have more kinetic energy. Trajectories of the same colour also spread at the exit according to their angle and overlap with neighbouring colours; this overlap is the angular term in the resolution formula. (Source: Ponor, [Hemispherical electron energy analyzer - calculated trajectories for different energies and initial angles](https://commons.wikimedia.org/wiki/File:Hemispherical_electron_energy_analyzer_-_calculated_trajectories_for_different_energies_and_initial_angles.svg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))_
+
+### 2.3 Practical conclusion
 
 The practical conclusion is this. XPS quantification is strong for relative comparisons and weak for absolute values. Trends among samples measured on the same instrument under the same conditions are trustworthy. Comparing decimals against literature values obtained on other instruments with other RSF tables, however, is meaningless.
 

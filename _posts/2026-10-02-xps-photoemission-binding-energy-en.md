@@ -161,9 +161,7 @@ This is the same concern as in [Ellipsometry Foundations 1](/en/posts/ellipsomet
 
 ## Summary
 
-This post traced how the XPS energy scale is built. The energy-conservation equation of the photoelectric effect, $E_K = h\nu - E_B - \phi_{sp}$, gives the binding energy, and the sample work function drops out because the sample and spectrometer Fermi levels are aligned. In an insulator that premise fails and charging appears.
-
-X-rays are used to reach the core levels that fingerprint each element, and a monochromator narrows the linewidth at the cost of intensity. The measured binding energy is not an orbital energy; because of relaxation, it is smaller than the Koopmans value. The factors that move the binding energy divide into initial-state and final-state effects. The chemical shift comes mainly from the former, with a contribution from the latter.
+This post traced how the XPS energy scale is built. X-rays are used to reach the core levels that fingerprint each element, and a monochromator narrows the linewidth at the cost of intensity. The measured binding energy is not an orbital energy; because of relaxation, it is smaller than the Koopmans value. The factors that move the binding energy divide into initial-state and final-state effects. The chemical shift comes mainly from the former, with a contribution from the latter.
 
 The [next part](/en/posts/xps-surface-sensitivity-imfp/) questions a premise this post took for granted. Measured by the distance over which their intensity falls to 1/e, Al K$\alpha$ X-rays penetrate about 8 µm into silicon, and more than 0.2 µm even into a heavy element such as gold. Why, then, is XPS called a technique that sees only the top few nanometres? The answer lies with the electrons, not the X-rays. Part 2 covers the distance a photoelectron can travel through a solid without losing energy, the inelastic mean free path (IMFP), and the information depth defined from it.
 

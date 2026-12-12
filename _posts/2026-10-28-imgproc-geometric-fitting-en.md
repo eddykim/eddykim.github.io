@@ -157,16 +157,16 @@ Every point has so far been assumed to come from the same circle. Real images do
 
 Least squares sums squared residuals, so a few badly misplaced points outweigh hundreds of good ones. Such points are called outliers, and the standard way to screen them out is random sample consensus (RANSAC).
 
-<img src="/assets/img/posts/imgproc-geometric-fitting/en/fig5-ransac.png" alt="Least squares compared with RANSAC on a point set containing outliers" width="750">
-_Fig 7. Left: an example in which 30 of 120 points on a circle of radius 40 were turned into outliers, with the least-squares circle fitted to all points (red) and the RANSAC circle (green). Right: the mean radius error over 120 trials as the outlier fraction rises from 0 to 40 %. Least squares is dragged into a larger radius by the outliers, while RANSAC holds the true value even at 40 %._
-
-The radius error was measured as the outlier fraction rose from 0 to 40 %. Least squares is already at $+0.47$ with 5 % outliers and reaches $+3.66$ at 40 %. The RANSAC result stays at $-0.006$ even at 40 %.
-
 The logic is simple. Instead of using every point, draw the three points that minimally determine a circle, build the model, and count how many points, the inliers, fall within a set distance of it. Repeat a few hundred times, keep the model with the most agreement, then refit precisely using only those points.
 
 What, then, has to be chosen by hand? The number of iterations is a parameter too, but it needs no deliberation. Once the inlier fraction $w$ and the desired success probability $p$ are fixed, the number of iterations follows from $N = \log(1-p)/\log(1-w^3)$. Even with 60 % inliers, 19 draws reach $p=0.99$, so a few hundred is generous.
 
 The knob that actually has to be chosen is the distance threshold. A threshold of about twice the inlier scatter is the starting point; for Gaussian noise, 1.96 times keeps 95 % of the inliers. That scatter is exactly what Post 4 measured for subpixel edge points. Too tight and inliers are discarded; too loose and outliers are embraced.
+
+<img src="/assets/img/posts/imgproc-geometric-fitting/en/fig5-ransac.png" alt="Least squares compared with RANSAC on a point set containing outliers" width="750">
+_Fig 7. Left: an example in which 30 of 120 points on a circle of radius 40 were turned into outliers, with the least-squares circle fitted to all points (red) and the RANSAC circle (green). Right: the mean radius error over 120 trials as the outlier fraction rises from 0 to 40 %. Least squares is dragged into a larger radius by the outliers, while RANSAC holds the true value even at 40 %._
+
+The radius error was measured as the outlier fraction rose from 0 to 40 %. Least squares is already at $+0.47$ with 5 % outliers and reaches $+3.66$ at 40 %. The RANSAC result stays at $-0.006$ even at 40 %.
 
 The computation behind Fig 7 sets a generous threshold of 1.5, or 3.75 times the noise of 0.4, because most outliers lie far from the circle. At this threshold practically no Gaussian inlier is discarded. In the example on the left, 30 outliers were planted and RANSAC classified 93 points as inliers. That is all 90 true inliers plus 3 outliers that happened to land within the threshold.
 

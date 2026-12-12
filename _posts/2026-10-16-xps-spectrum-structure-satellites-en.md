@@ -81,7 +81,7 @@ Multiplets are what practitioners most need to watch for. Fit Fe 2p or Mn 2p wit
 
 ## 4. Why Do Metal Peaks Have a Long Tail on One Side?
 
-A metal holds a sea of conduction electrons that are not bound to any atom. That sea takes energy from the photoelectron in two ways: one while the photoelectron travels through it, the other at the instant the core hole forms.
+A metal holds a sea of conduction electrons that are not bound to any atom. That sea takes energy from the photoelectron in two ways: one while the photoelectron travels through it, the other at the instant the core hole forms. The first produces loss peaks set apart from the main peak, and the second the long tail of the main peak itself.
 
 The first is plasmon loss. A plasmon is a collective oscillation of the whole conduction-electron gas, and its energy is fixed by the electron density. Each time a photoelectron excites a plasmon, it loses exactly that amount of energy. Loss peaks therefore line up at regular intervals on the high-binding-energy side of the main peak.
 

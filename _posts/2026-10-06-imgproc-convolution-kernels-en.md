@@ -13,13 +13,13 @@ math: true
 
 Suppose you need the position of an edge, a contour where brightness changes abruptly, in a noisy image. Averaging neighbouring pixels to reduce the noise should make the position scatter less. But the more you average, the more the contour itself blurs. Can deliberately blurring an image make the edge position more accurate? If so, how much blur is right?
 
-[Post 1](/en/posts/imgproc-sampling-noise-model/) fixed what a single pixel value counts and how much it scatters. This post mixes those values. Almost every operation that combines neighbouring pixels reduces to convolution, and smoothing, differentiation and edge detection all come down to choosing one kernel.
+This post mixes pixel values. Almost every operation that combines neighbouring pixels reduces to convolution, and smoothing, differentiation and edge detection all come down to choosing one kernel.
 
 Mixing has a price. Averaging neighbours to suppress noise blurs edges; differentiating to sharpen edges brings the noise back. This post does not settle for describing that trade in words. It measures it. The goal is a concrete answer to the question of how wide the smoothing kernel should be.
 
 ## 1. Why mix neighbours at all?
 
-Section 5 of Post 1 said that the way to reduce noise is to capture several frames and average them. What if the specimen is moving, or only one exposure is allowed? The only remaining option is to average over space instead of time.
+Section 5 of [Post 1](/en/posts/imgproc-sampling-noise-model/) said that the way to reduce noise is to capture several frames and average them. What if the specimen is moving, or only one exposure is allowed? The only remaining option is to average over space instead of time.
 
 Spatial averaging carries an assumption: that neighbouring pixels are looking at roughly the same thing. On a flat surface the assumption holds well. On an edge it fails completely. The rest of this post is, in effect, an accounting of what that failure costs.
 
