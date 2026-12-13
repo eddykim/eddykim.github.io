@@ -21,6 +21,39 @@
     - /posts/ellipsometry-electromagnetic-fresnel/
     - /posts/ellipsometry-thin-film-multilayer-reflectance/
     - /posts/ellipsometry-polarization-mueller-matrix/
+    - /posts/ellipsometer-oblique-rotating-element/
+    - /posts/optimization-gradient-descent/
+    - /posts/wave-optics-interference/
+  # 글 도입 끝(첫 ## 앞)에 이 도구로 가는 한 줄을 붙일 글. _plugins/tool-link-hook.rb 가 읽는다.
+  # query 는 그 글의 예를 그대로 연 계산기 상태(비우면 기본 상태), example 은 그 예의 짧은 설명.
+  # 값의 출처는 각 글 본문과 _code. 확인 기록은 .claude/plan/ops-improvement.md 단계 E3.
+  in_posts:
+    - post: /posts/ellipsometry-electromagnetic-fresnel/
+      query: "axis=aoi&from=0&to=89&pts=357&wl=633&aoi=70&stack=air%7Cconst:n1.5:k0"
+      example:
+        ko: 공기에서 유리(n = 1.5)로 들어가는 빛의 반사율을 입사각에 따라 본 것
+        en: reflectance of light entering glass (n = 1.5) from air, against the angle of incidence
+    - post: /posts/ellipsometry-polarization-mueller-matrix/
+    - post: /posts/ellipsometry-thin-film-multilayer-reflectance/
+      query: "axis=thickness&from=0&to=600&pts=601&wl=633&aoi=70&stack=air%7Csio2-flat:d100%7Csi-633"
+      example:
+        ko: 633 nm, 입사각 70°에서 Si 위 SiO2 두께를 바꾸면 Ψ·Δ가 283.2 nm마다 되풀이되는 것
+        en: Ψ and Δ repeating every 283.2 nm as the SiO2 thickness on Si changes, at 633 nm and 70°
+    - post: /posts/ellipsometer-oblique-rotating-element/
+      query: "axis=aoi&from=0&to=89&pts=357&wl=632.8&aoi=70&stack=air%7Cconst:d2:n1.457:k0%7Cconst:n3.882:k0.019"
+      example:
+        ko: Si 위 SiO2 2 nm 시편의 Ψ·Δ를 입사각에 따라 본 것
+        en: Ψ and Δ of a 2 nm SiO2 film on Si, against the angle of incidence
+    - post: /posts/optimization-gradient-descent/
+      query: "axis=wavelength&from=450&to=750&pts=300&wl=633&aoi=0&stack=air%7Csio2-flat:d1490%7Cconst:n3.9:k0.02"
+      example:
+        ko: 피팅 대상인 Si 위 SiO2 1490 nm의 450~750 nm 수직 입사 반사율
+        en: the normal-incidence reflectance of 1490 nm SiO2 on Si from 450 to 750 nm, the spectrum this post fits
+    - post: /posts/wave-optics-interference/
+      query: "axis=thickness&from=0&to=600&pts=601&wl=589&aoi=0&stack=air%7Cconst:d111:n1.33:k0%7Cair"
+      example:
+        ko: 공기 중 물막(n = 1.33)의 반사율을 589 nm에서 두께에 따라 본 것
+        en: reflectance of a free-standing water film (n = 1.33) at 589 nm, against its thickness
 
 - id: arxps-thickness
   status: planned
