@@ -7,6 +7,7 @@
 
 점검하는 것 (한국어판 `ko`, 영문판 `en`):
   caption   캡션 `_그림N. …_` / `_Fig N. …_` 은 마침표로 끝난다 (출처 괄호로 끝나는 것은 통과)
+  figref    영문판의 그림 참조는 캡션·본문 모두 `Fig N` / `Figs N and M` (`Figure N`, `Fig. N` 은 안 쓴다. 2026-12-12)
   unit      숫자와 단위 사이를 띄운다 (1540 nm, 35 %)
   heading   한국어 소제목(##, ###)은 물음표로 끝나지 않는다 (영문은 해당 없음)
   closing   맺음 절은 `## 정리` / `## Summary` 하나. `정리 및 다음 편 예고`, 따로 선 `다음 편` 절은 안 쓴다
@@ -130,6 +131,21 @@ def caption_issue(line):
     return body[-24:]
 
 
+FIGREF = re.compile(r"\b(?:Figure(s?)|Fig(s?)\.)(?=\s?\d)")
+
+
+def fix_figrefs(text):
+    """영문판의 `Figure N`, `Fig. N` 을 `Fig N` 으로. 코드·수식·태그·링크 주소 안은 건드리지 않는다."""
+    return "".join(
+        FIGREF.sub(lambda m: "Figs" if (m.group(1) or m.group(2)) else "Fig", s) if k == "text" else s
+        for k, s in pieces(text)
+    )
+
+
+def count_figrefs(text):
+    return sum(len(FIGREF.findall(s)) for k, s in pieces(text) if k == "text")
+
+
 HEAD = re.compile(r"^(#{2,3}) (.*)$")
 
 
@@ -171,7 +187,7 @@ def closing_issues(body, lang):
 
 
 def check(detail):
-    rules = {k: [] for k in ("caption", "unit", "heading", "closing", "title", "pair")}
+    rules = {k: [] for k in ("caption", "figref", "unit", "heading", "closing", "title", "pair")}
     for f, slug, lang in posts():
         text, _ = read(f)
         fm, body = split_fm(text)
@@ -180,6 +196,10 @@ def check(detail):
             r = caption_issue(ln)
             if r:
                 rules["caption"].append(f"{tag}  …{r}")
+        if lang == "en":
+            n = count_figrefs(body)
+            if n:
+                rules["figref"].append(f"{tag}  {n}곳")
         n = count_units(body)
         if n:
             rules["unit"].append(f"{tag}  {n}곳")
@@ -215,7 +235,7 @@ def fix():
     for f, slug, lang in posts():
         text, crlf = read(f)
         fm, body = split_fm(text)
-        new = fix_body(body, lang)
+        new = fix_body(fix_figrefs(body) if lang == "en" else body, lang)
         new = fix_units(new)
         if lang == "ko":
             new = re.sub(r"^## (?:\d+\. )?(?:정리 및 다음 편 예고|정리와 한계|정리: .*)$", "## 정리", new, flags=re.M)
