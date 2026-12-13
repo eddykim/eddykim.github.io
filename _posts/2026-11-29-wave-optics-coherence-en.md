@@ -12,12 +12,12 @@ description: "Coherence measures how long and over how wide a region the phase o
 math: true
 ---
 
-Shine a laser pointer on a white wall and the spot is not evenly bright. Up close it is a dense tangle of bright and dark grains. The grains wriggle as you move your head (Figure 1). Light the same wall with a flashlight and no grains appear. The wall is the same; only the light has changed. Why does laser light make this pattern, and why does flashlight light not?
+Shine a laser pointer on a white wall and the spot is not evenly bright. Up close it is a dense tangle of bright and dark grains. The grains wriggle as you move your head (Fig 1). Light the same wall with a flashlight and no grains appear. The wall is the same; only the light has changed. Why does laser light make this pattern, and why does flashlight light not?
 
 <img src="/assets/img/posts/wave-optics-coherence/ext-laser-speckle.jpg" alt="Speckle pattern from laser light scattered by a rough surface" width="420">
 _Figure 1. Speckle pattern on a wall from laser light scattered off a plastic surface. (Source: Epzcaw, [Objective speckle](https://commons.wikimedia.org/wiki/File:Objective_speckle.jpg), public domain)_
 
-[Part 1](/en/posts/wave-optics-interference/) left two puzzles. In Young's experiment with sunlight, only a few central fringes were visible before they faded. Two lamps in a room produced no fringes at all. The grains of Figure 1 are a third puzzle. Laser light still interferes after scattering from a rough wall and forms a pattern; light from a flashlight practically does not.
+[Part 1](/en/posts/wave-optics-interference/) left two puzzles. In Young's experiment with sunlight, only a few central fringes were visible before they faded. Two lamps in a room produced no fringes at all. The grains of Fig 1 are a third puzzle. Laser light still interferes after scattering from a rough wall and forms a pattern; light from a flashlight practically does not.
 
 All three have one answer. Part 1 treated light as a perfect sine wave, a wave whose phase stays orderly forever and everywhere. Real light is not like that. The time and the region over which its phase stays orderly are limited, and those limits decide when interference can be seen. The degree of this order is called coherence [1, 2, 3].
 
@@ -38,13 +38,13 @@ At $\tau = 0$, $\lvert g\rvert = 1$; as $\tau$ grows the phases at the two times
 <img src="/assets/img/posts/wave-optics-coherence/en/fig2-random-light-coherence-time.png" alt="Field, degree of coherence and spectrum of two random light waves with different spectral widths" width="780">
 _Figure 2. Two random light waves that differ only in spectral width. (a), (d) Field (colour) and envelope (black). (b), (e) Degree of coherence versus delay. Lines are measured directly on the generated waves; circles are computed by Fourier transforming the spectrum. (c), (f) Power spectra. A spectrum ten times broader gives a coherence time ten times shorter._
 
-Figure 2 makes this visible. The top row is light with a narrow spectrum, the bottom row light with a spectrum ten times broader. The narrow-band light has a slowly undulating envelope and keeps its sinusoidal shape for tens of periods. The broad-band light changes amplitude and phase every few periods. The widths of the two degrees of coherence differ by the same factor of ten.
+Fig 2 makes this visible. The top row is light with a narrow spectrum, the bottom row light with a spectrum ten times broader. The narrow-band light has a slowly undulating envelope and keeps its sinusoidal shape for tens of periods. The broad-band light changes amplitude and phase every few periods. The widths of the two degrees of coherence differ by the same factor of ten.
 
 ## 2. Why does a broader spectrum shorten the coherence?
 
-The two kinds of light in Figure 2 differ only in spectral width, yet their coherence times differ tenfold. How are the spectrum and coherence connected?
+The two kinds of light in Fig 2 differ only in spectral width, yet their coherence times differ tenfold. How are the spectrum and coherence connected?
 
-The degree of coherence in Figure 2 was obtained in two ways: by measuring the autocorrelation of the generated random wave (lines) and by Fourier transforming the spectrum (circles). The two coincide, and not by accident. The autocorrelation of light and its power spectrum are Fourier transforms of each other; this is the Wiener–Khinchin theorem [1, 3]. Since the coherence time and the spectral width are the widths of a Fourier pair, they are inversely proportional [3]:
+The degree of coherence in Fig 2 was obtained in two ways: by measuring the autocorrelation of the generated random wave (lines) and by Fourier transforming the spectrum (circles). The two coincide, and not by accident. The autocorrelation of light and its power spectrum are Fourier transforms of each other; this is the Wiener–Khinchin theorem [1, 3]. Since the coherence time and the spectral width are the widths of a Fourier pair, they are inversely proportional [3]:
 
 $$ \tau_c \approx \frac{1}{\Delta\nu}, \qquad l_c = c\,\tau_c \approx \frac{\lambda^2}{\Delta\lambda} $$
 
@@ -62,7 +62,7 @@ This relation gives the coherence length of each source [3].
 | Multimode helium–neon laser | 0.67 ns | 20 cm |
 | Single-mode helium–neon laser | 1 µs | 300 m |
 
-The coherence length of sunlight is 0.8 µm, comparable to its wavelength. That is why the sunlight fringes in Figure 4 of Part 1 faded after a few fringes. Once the path difference exceeds the coherence length the fringes wash out. The number of visible fringes is roughly $l_c/\lambda = \nu_0/\Delta\nu$ [3]. Here $$\nu_0$$ is the centre frequency. A single-mode laser, by contrast, has a coherence length of hundreds of metres; in a laboratory-sized interferometer it is effectively a perfect sine wave.
+The coherence length of sunlight is 0.8 µm, comparable to its wavelength. That is why the sunlight fringes in Fig 4 of Part 1 faded after a few fringes. Once the path difference exceeds the coherence length the fringes wash out. The number of visible fringes is roughly $l_c/\lambda = \nu_0/\Delta\nu$ [3]. Here $$\nu_0$$ is the centre frequency. A single-mode laser, by contrast, has a coherence length of hundreds of metres; in a laboratory-sized interferometer it is effectively a perfect sine wave.
 
 Increasing the coherence time is simple: trim the spectrum with a narrow-band filter. The price is intensity. Every frequency thrown away takes its light with it [3].
 
@@ -77,7 +77,7 @@ $$ V = \frac{2\sqrt{I_1 I_2}}{I_1 + I_2}\,\lvert g\rvert $$
 <img src="/assets/img/posts/wave-optics-coherence/en/fig3-michelson-interferograms.png" alt="Michelson interferograms of an LED, the sodium doublet and white light, and the spectrum recovered by Fourier transform" width="780">
 _Figure 3. Computed output of a Michelson interferometer versus path difference. (a) LED: fringes only within about ±10 µm of path difference. (b) Sodium D doublet: the fringes are so dense they appear as a filled band, and its edge (black), the visibility, drops to zero and returns every 0.58 mm. (c) White light: only a few central fringes. (d) Spectrum recovered by Fourier transforming the interferogram of (b). Scanning to 1.8 mm separates the 589.0 nm and 589.6 nm lines; scanning only to 0.3 mm merges them into one._
 
-In Figure 3(a) the LED fringes exist only within about ±10 µm of path difference. The white light of (c) shows only two or three central fringes. The path difference at which the fringes vanish is the coherence length; in terms of the mirror, it is half that distance of travel.
+In Fig 3(a) the LED fringes exist only within about ±10 µm of path difference. The white light of (c) shows only two or three central fringes. The path difference at which the fringes vanish is the coherence length; in terms of the mirror, it is half that distance of travel.
 
 With the sodium lamp of (b), the fringes disappear and then reappear. Why? The yellow light of sodium consists of two lines, at 589.0 nm and 589.6 nm. Each is nearly a pure sine wave, but their wavelengths differ slightly, so as the path difference grows their fringe patterns slide apart.
 
@@ -85,7 +85,7 @@ Assume the two lines are equally strong. At a path difference of $\lambda^2/(2\D
 
 ### How does an interferogram give a spectrum?
 
-Read the Wiener–Khinchin theorem backwards and the spectrum can be obtained by Fourier transforming the interferogram recorded while moving the mirror [3]. This is Fourier transform spectroscopy. Figure 3(d) transforms the sodium interferogram of (b). Recording out to 1.8 mm of path difference separates the two lines distinctly. Ripples of the Fourier transform remain on either side. Recording only to 0.3 mm merges the two lines into one.
+Read the Wiener–Khinchin theorem backwards and the spectrum can be obtained by Fourier transforming the interferogram recorded while moving the mirror [3]. This is Fourier transform spectroscopy. Fig 3(d) transforms the sodium interferogram of (b). Recording out to 1.8 mm of path difference separates the two lines distinctly. Ripples of the Fourier transform remain on either side. Recording only to 0.3 mm merges the two lines into one.
 
 How far must the recording go to separate the two lines? The smallest resolvable wavenumber difference is roughly the inverse of the scanned path difference. Recording to 0.3 mm gives 1/(0.3 mm) = 33 cm⁻¹. This exceeds the 17 cm⁻¹ separation of the two lines, so they are not resolved. Scanning further increases the resolution.
 
@@ -104,19 +104,19 @@ The oil and soap films of Part 1 showed colours only when thin. A thick window p
 <img src="/assets/img/posts/wave-optics-coherence/en/fig4-thin-film-coherence.png" alt="Reflectance of a water film seen by the eye and by a spectrometer, and reflection spectra of thicker films" width="780">
 _Figure 4. (a) Reflectance of a water film in air versus thickness, viewed through a broad band like the eye (150 nm FWHM, red) and a narrow band like one spectrometer pixel (2 nm FWHM, blue). For the eye the fringes vanish beyond about 1 µm; for the spectrometer they remain at 30 µm. (b) Reflection spectra of films 5 µm and 30 µm thick. The thicker the film, the denser the fringes._
 
-Look at the same film with a spectrometer, however, and the fringes return (Figure 4). Each spectrometer pixel receives only a narrow band of wavelengths, so the light it sees has a long coherence length. A 2 nm band has a coherence length of about 0.15 mm, enough for the two reflections from a film tens of micrometres thick to interfere. The fringes now appear along the wavelength axis rather than the thickness axis (Figure 4(b)).
+Look at the same film with a spectrometer, however, and the fringes return (Fig 4). Each spectrometer pixel receives only a narrow band of wavelengths, so the light it sees has a long coherence length. A 2 nm band has a coherence length of about 0.15 mm, enough for the two reflections from a film tens of micrometres thick to interfere. The fringes now appear along the wavelength axis rather than the thickness axis (Fig 4(b)).
 
 The thicker the film, the denser the fringes in wavelength, and their spacing gives the thickness. Spectral reflectometers that measure film thickness in semiconductor processing read the thickness this way. [Ellipsometers](/en/posts/ellipsometry-thin-film-multilayer-reflectance/) include the same interference effect in their model to find the thickness. Conversely, a very thick layer such as a substrate washes out the fringes even within one spectrometer pixel. So multilayer calculations add the two reflections from such a layer by intensity, not by amplitude [5].
 
 ### How does short coherence measure depth?
 
-The white-light fringes of Figure 3(c) exist only near zero path difference. Turned around, this locates "zero path difference" very sharply. A white-light interferometer uses the specimen surface as one arm of a Michelson and moves the reference mirror. Meanwhile, for each pixel it finds the mirror position at which the fringes are strongest and takes that as the height of the pixel. A laser interferometer repeats its fringes every half wavelength, so it cannot tell apart steps that differ by more than half a wavelength. White light has only one fringe packet and no such ambiguity.
+The white-light fringes of Fig 3(c) exist only near zero path difference. Turned around, this locates "zero path difference" very sharply. A white-light interferometer uses the specimen surface as one arm of a Michelson and moves the reference mirror. Meanwhile, for each pixel it finds the mirror position at which the fringes are strongest and takes that as the height of the pixel. A laser interferometer repeats its fringes every half wavelength, so it cannot tell apart steps that differ by more than half a wavelength. White light has only one fringe packet and no such ambiguity.
 
-Applying the same principle inside tissue gives optical coherence tomography (OCT) [3]. As the reference mirror moves, the reference light is made to interfere with light returning from boundaries inside the specimen. Each boundary then produces a fringe packet about one coherence length wide (Figure 5) [3]. The position of the packet gives the depth of the boundary, and its size the strength of the reflection. Since the depth resolution is set by the coherence length, a broader spectrum resolves depth more finely. For a Gaussian spectrum the full width at half maximum of the fringe packet is
+Applying the same principle inside tissue gives optical coherence tomography (OCT) [3]. As the reference mirror moves, the reference light is made to interfere with light returning from boundaries inside the specimen. Each boundary then produces a fringe packet about one coherence length wide (Fig 5) [3]. The position of the packet gives the depth of the boundary, and its size the strength of the reflection. Since the depth resolution is set by the coherence length, a broader spectrum resolves depth more finely. For a Gaussian spectrum the full width at half maximum of the fringe packet is
 
 $$ \Delta z = \frac{2\ln 2}{\pi}\,\frac{\lambda_0^2}{\Delta\lambda} $$
 
-Here $$\lambda_0$$ is the centre wavelength and $\Delta\lambda$ the full width at half maximum of the spectrum. For a source centred at 840 nm with a 50 nm FWHM, this is 6.2 µm. That is why two boundaries 8 µm apart are resolved in Figure 5.
+Here $$\lambda_0$$ is the centre wavelength and $\Delta\lambda$ the full width at half maximum of the spectrum. For a source centred at 840 nm with a 50 nm FWHM, this is 6.2 µm. That is why two boundaries 8 µm apart are resolved in Fig 5.
 
 OCT is widely used in clinical medicine. Instead of moving the reference mirror, one can also measure the spectrum with a wavelength-swept source or a spectrometer. These frequency-domain schemes offer better sensitivity and speed [3]. It is the same idea as the Fourier transform spectroscopy of Section 3.
 
@@ -129,14 +129,14 @@ So far we have asked how orderly the phase stays in time at one point. The same 
 
 In Section 3 of Part 1, Young placed one more pinhole in front of the two holes. Spatial coherence is the reason. An extended source is a collection of many mutually independent point sources [2]. Each point source makes its own perfect Young's pattern, but a point at a different position shifts its pattern sideways. Patterns from independent points add in intensity, so the shifted patterns overlap and the contrast blurs [1, 3].
 
-The larger the source (Figure 6(a)) and the farther apart the holes (Figure 6(b)), the more the patterns shift and the more they blur. The pinhole shrinks the source to prevent this blurring. A pinhole imparts spatial coherence but not temporal coherence [3].
+The larger the source (Fig 6(a)) and the farther apart the holes (Fig 6(b)), the more the patterns shift and the more they blur. The pinhole shrinks the source to prevent this blurring. A pinhole imparts spatial coherence but not temporal coherence [3].
 
 <img src="/assets/img/posts/wave-optics-coherence/en/fig6-spatial-coherence.png" alt="Young's fringes for different source sizes and the spatial degree of coherence of sunlight" width="780">
 _Figure 6. (a) Fringes on a screen 1 m behind two holes 50 µm apart lit at 550 nm by a uniform disc source of various angular diameters. (b) Visibility versus hole separation for sunlight (angular diameter 0.53°). Circles are measured by adding in intensity the patterns of the points of the source; the dashed line is the result of the van Cittert–Zernike theorem. The visibility first reaches zero at a separation of 73 µm._
 
 ### How does the visibility fall as the holes move apart?
 
-Figure 6(b) shows the visibility measured with sunlight as the hole separation varies. How does the visibility fall with separation? For a uniformly bright disc source the visibility is
+Fig 6(b) shows the visibility measured with sunlight as the hole separation varies. How does the visibility fall with separation? For a uniformly bright disc source the visibility is
 
 $$ \lvert g\rvert = \left\lvert \frac{2J_1(x)}{x} \right\rvert, \qquad x = \frac{\pi d\,\theta_s}{\lambda} $$
 
@@ -159,20 +159,20 @@ In December 1920 the instrument was mounted on the 2.5 m telescope at Mount Wils
 <img src="/assets/img/posts/wave-optics-coherence/ext-alma-antennas.jpg" alt="ALMA radio telescope antennas on the Chajnantor plateau in Chile" width="680">
 _Figure 7. ALMA's 12 m antennas on the Chajnantor plateau in Chile (about 5000 m altitude); only two antennas are visible in the photograph. The coherence of the signals received by each pair of antennas is measured, and the brightness distribution of the sky is reconstructed. (Source: Iztok Bončina/ESO, [ALMA Antennas on Chajnantor](https://commons.wikimedia.org/wiki/File:ALMA_Antennas_on_Chajnantor.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0))_
 
-Radio astronomy developed this principle into an imaging technique [1]. A radio interferometer spreads many antennas over a wide area (Figure 7) and measures the coherence of the signals received by each pair. By the van Cittert–Zernike theorem, each such value is one point of the Fourier transform of the sky's brightness distribution. The more varied the separations and orientations of the antenna pairs, the more of the Fourier plane is filled. Inverting the transform gives an image.
+Radio astronomy developed this principle into an imaging technique [1]. A radio interferometer spreads many antennas over a wide area (Fig 7) and measures the coherence of the signals received by each pair. By the van Cittert–Zernike theorem, each such value is one point of the Fourier transform of the sky's brightness distribution. The more varied the separations and orientations of the antenna pairs, the more of the Fourier plane is filled. Inverting the transform gives an image.
 
 ## 6. Why does speckle appear, and how is it reduced?
 
-Back to Figure 1. Why does laser light make a grainy pattern on the wall? The wall is rough on the scale of a wavelength. When laser light scatters from it, light from many small patches of the wall reaches each point of the eye along different optical paths. Because the laser's coherence is long, all of this light interferes. The paths are random, so the phases are random.
+Back to Fig 1. Why does laser light make a grainy pattern on the wall? The wall is rough on the scale of a wavelength. When laser light scatters from it, light from many small patches of the wall reaches each point of the eye along different optical paths. Because the laser's coherence is long, all of this light interferes. The paths are random, so the phases are random.
 
 The phasors of Section 1 of Part 1 were arrows whose length is the amplitude and whose direction is the phase. In that picture, this light is many arrows of similar length pointing in random directions, joined head to tail. In some places the sum is long; in others it is nearly zero. This produces bright and dark grains. They are called speckle.
 
 <img src="/assets/img/posts/wave-optics-coherence/en/fig8-speckle.png" alt="Computed speckle pattern, average of several patterns, and intensity distribution" width="780">
 _Figure 8. Computed image, through a lens with a circular pupil, of coherent light scattered by a rough surface. (a) A single speckle pattern: the contrast (standard deviation over mean) is 1. (b) Average of 16 independent speckle patterns: the contrast drops to 1/4. (c) Intensity distribution. A single speckle pattern follows an exponential distribution (dashed), with darkness the most common outcome._
 
-A sum of random arrows has a statistically fixed form. The intensity follows an exponential distribution, and the most probable intensity is zero. The standard deviation equals the mean, so the contrast is 1 (Figure 8(a), (c)). In imaging terms, this means signal and noise are of the same size.
+A sum of random arrows has a statistically fixed form. The intensity follows an exponential distribution, and the most probable intensity is zero. The standard deviation equals the mean, so the contrast is 1 (Fig 8(a), (c)). In imaging terms, this means signal and noise are of the same size.
 
-Why does flashlight light show no speckle? Its temporal coherence is short, and its large source makes its spatial coherence small as well. Components of slightly different wavelength, and components arriving from different directions, each make a different speckle pattern. These speckle patterns add in intensity and average out. Averaging $N$ independent speckle patterns reduces the contrast to $1/\sqrt{N}$ (Figure 8(b)).
+Why does flashlight light show no speckle? Its temporal coherence is short, and its large source makes its spatial coherence small as well. Components of slightly different wavelength, and components arriving from different directions, each make a different speckle pattern. These speckle patterns add in intensity and average out. Averaging $N$ independent speckle patterns reduces the contrast to $1/\sqrt{N}$ (Fig 8(b)).
 
 That is why instruments that image with lasers often reduce coherence deliberately. They rotate a diffuser, or illuminate with several wavelengths or angles, and average independent speckle patterns.
 

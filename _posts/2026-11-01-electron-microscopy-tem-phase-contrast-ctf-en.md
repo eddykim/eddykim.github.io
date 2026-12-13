@@ -78,7 +78,7 @@ The defocus that cancels best is the Scherzer defocus. This post uses the extend
 
 $$ \Delta f_{Sch} = -1.2\sqrt{C_s\lambda} $$
 
-Substituting the $C_s = 0.5$ mm and $\lambda = 2.51$ pm of post 2 gives $-42.5$ nm. The solid red curve of Figure 1 is that condition, and $\sin\chi$ holds negative out to $k = 5.2$ nm$^{-1}$. This band is the Scherzer passband, and its edge is the point resolution.
+Substituting the $C_s = 0.5$ mm and $\lambda = 2.51$ pm of post 2 gives $-42.5$ nm. The solid red curve of Fig 1 is that condition, and $\sin\chi$ holds negative out to $k = 5.2$ nm$^{-1}$. This band is the Scherzer passband, and its edge is the point resolution.
 
 $$ \frac{1}{5.2\ \mathrm{nm^{-1}}} = 0.192\ \mathrm{nm} $$
 
@@ -97,9 +97,9 @@ One is temporal coherence. The gun energy spread of post 1 and instabilities in 
 The other is spatial coherence. The illuminating beam is not a perfect plane wave but carries some convergence, so components arriving at slightly different angles experience different $\chi$.
 
 <img src="/assets/img/posts/electron-microscopy-tem-phase-contrast-ctf/en/fig2-envelopes.png" alt="Damping envelopes and the relation between point resolution and information limit" width="820">
-_Fig 2. The effective transfer function for the conditions of Figure 1 with a focal spread of 5 nm and a beam convergence semi-angle of 0.5 mrad. The temporal coherence envelope falls to $1/e^2$ at 7.1 nm⁻¹ (0.140 nm), the information limit; between the point resolution and the information limit the sign alternates._
+_Fig 2. The effective transfer function for the conditions of Fig 1 with a focal spread of 5 nm and a beam convergence semi-angle of 0.5 mrad. The temporal coherence envelope falls to $1/e^2$ at 7.1 nm⁻¹ (0.140 nm), the information limit; between the point resolution and the information limit the sign alternates._
 
-Figure 2 assumes a focal spread of 5 nm and a convergence semi-angle of 0.5 mrad. The thin grey line is the undamped $\sin\chi$, oscillating at full amplitude to the right edge. The blue dashed and green dotted curves are the two envelopes, and the heavy red curve is what actually transfers. The frequency at which the temporal coherence envelope falls to $1/e^2$ is the information limit, which under these conditions is $k = 7.1$ nm$^{-1}$, a spacing of 0.140 nm.
+Fig 2 assumes a focal spread of 5 nm and a convergence semi-angle of 0.5 mrad. The thin grey line is the undamped $\sin\chi$, oscillating at full amplitude to the right edge. The blue dashed and green dotted curves are the two envelopes, and the heavy red curve is what actually transfers. The frequency at which the temporal coherence envelope falls to $1/e^2$ is the information limit, which under these conditions is $k = 7.1$ nm$^{-1}$, a spacing of 0.140 nm.
 
 The temporal coherence envelope has the form $\exp[-\tfrac{1}{2}(\pi\lambda\Delta)^2 k^4]$, where $\Delta$ is the focal spread. Setting it to $1/e^2$ gives an information limit of $k = \sqrt{2/(\pi\lambda\Delta)}$, inversely proportional to the square root of the focal spread.
 
@@ -126,7 +126,7 @@ img = np.abs(np.fft.ifft2(np.fft.fft2(psi) * transfer)) ** 2
 ```
 
 <img src="/assets/img/posts/electron-microscopy-tem-phase-contrast-ctf/en/fig3-lattice-images.png" alt="Three lattice images synthesized at different defocus compared with the true atom positions; red circles mark the atom sites" width="900">
-_Fig 3. A square lattice of 0.25 nm spacing (peak phase 0.3 rad at the atom sites) imaged under the conditions of Figure 2 with only the defocus changed. All three images share one intensity scale, and red circles mark the atom sites. At the Scherzer defocus the circles enclose dark spots; at −62.5 nm they enclose bright ones._
+_Fig 3. A square lattice of 0.25 nm spacing (peak phase 0.3 rad at the atom sites) imaged under the conditions of Fig 2 with only the defocus changed. All three images share one intensity scale, and red circles mark the atom sites. At the Scherzer defocus the circles enclose dark spots; at −62.5 nm they enclose bright ones._
 
 The leftmost panel is the projected potential, showing where the atoms really are. The other three differ only in defocus, with red circles marking the atom sites. In a square lattice the gaps between atoms form a lattice of the same spacing, so without the markers the figure alone cannot tell whether the bright or the dark spots are the atoms.
 
@@ -140,7 +140,7 @@ All three came from the same specimen, the same lens and the same voltage, with 
 
 A thicker specimen makes matters worse. The phase object approximation itself breaks down as electrons scatter repeatedly inside the specimen, and then contrast inverts with thickness as well. Hence the need to match thickness and defocus together when interpreting HRTEM images.
 
-Real images also include cases where contrast flips with defocus. Figure 4 shows HRTEM images of a hematite crystal taken at different thicknesses and defocus values, with simulated images for the same conditions overlaid.
+Real images also include cases where contrast flips with defocus. Fig 4 shows HRTEM images of a hematite crystal taken at different thicknesses and defocus values, with simulated images for the same conditions overlaid.
 
 <img src="/assets/img/posts/electron-microscopy-tem-phase-contrast-ctf/ext-hrtem-hematite.png" alt="Three HRTEM images of hematite viewed along [001] compared with simulated images" width="760">
 _Fig 4. Real HRTEM images of hematite (α-Fe₂O₃) viewed along [001]. The left panel covers a region of varying thickness; the middle and right panels were taken at a thickness of 5.5 nm with only the defocus changed (60.5 nm and 80.5 nm as given in the source, whose sign convention is not stated). The red boxes hold simulated images for the same conditions with the atomic model overlaid (Fe grey, O teal); the lattice that appears as bright spots in the middle panel turns into dark spots on the right. (Source: Klingm01, [Hrtem hematit](https://commons.wikimedia.org/wiki/File:Hrtem_hematit.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))_
@@ -163,7 +163,7 @@ A thin specimen alters the phase of the electron wave rather than its amplitude,
 
 The defocus and spherical aberration terms of $\chi$ can oppose one another. At the Scherzer defocus of $-42.5$ nm the cancellation opens a passband out to $k = 5.2$ nm$^{-1}$, whose edge is the point resolution of 0.192 nm, the same quantity as post 2's 0.197 nm. Beyond it information still transfers, but $\sin\chi$ mixes signs so that it cannot be read without computation. The information itself is cut off at 0.140 nm, where the temporal coherence envelope falls to $1/e^2$.
 
-Figure 3 carries the central conclusion. For this lattice of 0.25 nm spacing, photographing one specimen at three focus settings makes the atoms come out dark, invisible, or bright. Whether a bright spot is an atom cannot be decided from the image alone. A high-resolution image is not a photograph of an atomic arrangement but the output of a transfer function, and interpreting it requires knowing the conditions that produced it.
+Fig 3 carries the central conclusion. For this lattice of 0.25 nm spacing, photographing one specimen at three focus settings makes the atoms come out dark, invisible, or bright. Whether a bright spot is an atom cannot be decided from the image alone. A high-resolution image is not a photograph of an atomic arrangement but the output of a transfer function, and interpreting it requires knowing the conditions that produced it.
 
 The next post closes the series. Illumination has been a broad beam until now; post 7 converges it back to a point and scans. It covers why reciprocity holds in scanning transmission electron microscopy (STEM), and why a high-angle annular dark field (HAADF) detector, producing contrast that scales as roughly the 1.6th to 2nd power of atomic number, is free of the sign-reversal problem met here. Energy-dispersive X-ray spectroscopy (EDS) and electron energy loss spectroscopy (EELS) for reading composition follow, along with 4D-STEM, which stores whole diffraction patterns and recovers phase by computation, and finally focused ion beam (FIB) specimen preparation and semiconductor metrology applications.
 

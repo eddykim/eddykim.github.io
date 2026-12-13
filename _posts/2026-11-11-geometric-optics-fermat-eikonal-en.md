@@ -12,7 +12,7 @@ description: "Send the wavelength to zero and rays fall out of the wave equation
 math: true
 ---
 
-Look far down a straight asphalt road on a summer afternoon and you will see a pool of water lying across it. Walk towards it and it retreats at the same pace; you never reach it (Figure 1). What the pool reflects is the sky. Light is a wave. Is it fair to explain this scene with a few drawn rays?
+Look far down a straight asphalt road on a summer afternoon and you will see a pool of water lying across it. Walk towards it and it retreats at the same pace; you never reach it (Fig 1). What the pool reflects is the sky. Light is a wave. Is it fair to explain this scene with a few drawn rays?
 
 <img src="/assets/img/posts/geometric-optics-fermat-eikonal/ext-hot-road-mirage.jpg" alt="An inferior mirage that looks like a puddle on a hot road" width="600">
 _Figure 1. An inferior mirage over a hot road. The distant cars appear reflected upside down in the road surface, as if the road were wet. (Source: Brocken Inaglory, [Hot road mirage](https://commons.wikimedia.org/wiki/File:Hot_road_mirage.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/))_
@@ -63,7 +63,7 @@ We obtained it from a scalar wave that ignores polarization, but starting from t
 
 A map makes the equation easy to read. As Section 3 shows, $S$ divided by the speed of light $c$ is the time at which light arrives at a point. $S$ is then a map of arrival times. The surfaces of constant $S$, the contours of equal arrival time, are the wavefronts. Just as closely packed contour lines mark steep ground, a large $\lvert\nabla S\rvert$ marks closely packed wavefronts. The eikonal equation says that the spacing of the wavefronts is inversely proportional to the local slowness $n$. In symbols, the distance between two neighbouring wavefronts $S$ and $S + dS$ is $dS/n$.
 
-Where the index is high, light travels slowly, so it takes less distance to accumulate the same phase. The wavefronts therefore crowd together. Figure 2 shows computed wavefronts from a point source in a medium whose index grows upwards. The index of the medium is set to $n^2 = 1 + 1.5y$. The red wavefronts get closer together towards the top.
+Where the index is high, light travels slowly, so it takes less distance to accumulate the same phase. The wavefronts therefore crowd together. Fig 2 shows computed wavefronts from a point source in a medium whose index grows upwards. The index of the medium is set to $n^2 = 1 + 1.5y$. The red wavefronts get closer together towards the top.
 
 <img src="/assets/img/posts/geometric-optics-fermat-eikonal/en/fig2-wavefronts-rays.png" alt="Wavefronts and rays from a point source in a graded-index medium" width="700">
 _Figure 2. A point source in a medium whose index increases upwards. Red curves are wavefronts, joining points of equal optical path length; blue curves are rays. The two cross at right angles everywhere, and the rays bend upwards towards the higher index._
@@ -88,7 +88,7 @@ $$
 
 What does this quantity measure? Since $n\,ds = (c/v)\,ds = c\,dt$, the optical path length is the travel time multiplied by the vacuum speed of light. It is the distance light would have covered in vacuum in the same time, and also the accumulated phase counted in wavelengths [2].
 
-The wavefronts in Figure 2 were drawn from this definition. Optical path length was accumulated along 26 rays from the source, and the points with equal values were joined. In the curves drawn this way, the wavefronts and rays can be seen to meet at right angles.
+The wavefronts in Fig 2 were drawn from this definition. Optical path length was accumulated along 26 rays from the source, and the points with equal values were joined. In the curves drawn this way, the wavefronts and rays can be seen to meet at right angles.
 
 What about intensity? Setting the $1/k_0$ term from before to zero gives the transport equation $2\nabla A\cdot\nabla S + A\nabla^2 S = 0$. Rearranged, it says that along a thin tube formed by a bundle of rays, the product of intensity and cross-sectional area stays constant [1]. Light brightens where rays converge and dims where they spread. For a point source, the cross-section grows with the square of the distance, which gives the inverse-square law.
 
@@ -122,7 +122,7 @@ $$
 \theta < \theta_c = \arccos\frac{n_{\text{ground}}}{n_{\text{eye}}} \approx \sqrt{2\Delta n} = 5.71\ \text{mrad} = 0.327^\circ
 $$
 
-Figure 3(b) shows the ray equation integrated numerically. Rays looking down at less than 0.327° curve upwards before reaching the ground and head off into the sky. An eye looking in those directions receives sky instead of road. Because the eye assumes light travels straight, the sky appears to lie below the road surface, as if reflected. That is the pool.
+Fig 3(b) shows the ray equation integrated numerically. Rays looking down at less than 0.327° curve upwards before reaching the ground and head off into the sky. An eye looking in those directions receives sky instead of road. Because the eye assumes light travels straight, the sky appears to lie below the road surface, as if reflected. That is the pool.
 
 Rays looking down more steeply hit the road, so the road is what you see. In this model the boundary between the two, where the pool begins, lies about 290 m ahead. What defines the pool is the viewing angle, not the distance. That is why the pool retreats as you approach.
 
@@ -133,11 +133,11 @@ Because the critical angle scales as $\sqrt{2\Delta n}$, an index difference of 
 
 ### Why Does a Mirage Show an Inverted Image?
 
-Why does a mirage show an inverted image? Look again at Figure 3(b). The blue rays that turn back up cross one another. Light from a single distant point can therefore reach the eye by two paths, a straight one and one that has curved back up. This places an inverted image beneath the upright one.
+Why does a mirage show an inverted image? Look again at Fig 3(b). The blue rays that turn back up cross one another. Light from a single distant point can therefore reach the eye by two paths, a straight one and one that has curved back up. This places an inverted image beneath the upright one.
 
 Such crossings require the ray curvature to change with height. If the index gradient were the same at every height, all rays would bend alike and never cross, and there would be no inverted image [7]. A boundary layer with the gradient concentrated near the ground is what makes the mirage.
 
-Conversely, when the lower air is colder, as over a cold sea, rays bend downwards. Objects beyond the horizon then appear lifted. This is a superior mirage (Figure 4).
+Conversely, when the lower air is colder, as over a cold sea, rays bend downwards. Objects beyond the horizon then appear lifted. This is a superior mirage (Fig 4).
 
 <img src="/assets/img/posts/geometric-optics-fermat-eikonal/ext-farallon-mirages.jpg" alt="Inferior mirage, no mirage and superior mirage of the Farallon Islands" width="600">
 _Figure 4. A composite of the same islands (the Farallon Islands) photographed on different days. The top-right panel is an inferior mirage: the island floats above the horizon. The second panel shows a day without a mirage. The two lower panels and the background photograph are superior mirages, in which the island is stretched upwards into towers and stacked in several layers. (Source: Brocken Inaglory, [Farallon Islands at inferior mirage no mirage and superior mirage](https://commons.wikimedia.org/wiki/File:Farallon_Islands_at_inferior_mirage_no_mirage_and_superior_mirage.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0))_
@@ -146,7 +146,7 @@ _Figure 4. A composite of the same islands (the Farallon Islands) photographed o
 
 On the scale of the whole atmosphere, the index varies with the distance $r$ from the centre of the Earth. In such a spherically symmetric medium, $n r\sin\phi$ is constant along a ray [1]. Here $\phi$ is the angle between the ray and the radial direction. This is Bouguer's formula, the optical counterpart of conservation of angular momentum in mechanics. It is why the Sun remains visible for a while after it has dropped below the horizon [2].
 
-How large is the effect? G. G. Bennett's empirical formula [9] gives about 34.5′ (0.57°) of refraction at the horizon in a standard atmosphere. The Sun is about 32′ (0.53°) across. So when the Sun's lower limb appears to touch the horizon, without refraction the whole disc would already be below it. Refraction is stronger lower down. So the lower limb is lifted about 5′ more than the upper one, and the Sun looks about 16 % shorter vertically (Figure 5). The figures vary with temperature and pressure.
+How large is the effect? G. G. Bennett's empirical formula [9] gives about 34.5′ (0.57°) of refraction at the horizon in a standard atmosphere. The Sun is about 32′ (0.53°) across. So when the Sun's lower limb appears to touch the horizon, without refraction the whole disc would already be below it. Refraction is stronger lower down. So the lower limb is lifted about 5′ more than the upper one, and the Sun looks about 16 % shorter vertically (Fig 5). The figures vary with temperature and pressure.
 
 <img src="/assets/img/posts/geometric-optics-fermat-eikonal/ext-flattened-sunset.jpg" alt="The Sun flattened vertically just above the horizon" width="600">
 _Figure 5. The Sun setting over the horizon of the Namib Desert. It looks like an ellipse, shorter than it is wide, because the lower limb is refracted more strongly and lifted further than the upper limb; the ragged lower edge comes from uneven index layers in the air near the ground. (Source: Giles Laurent, [084 Sun setting in the Namib desert Photo by Giles Laurent](https://commons.wikimedia.org/wiki/File:084_Sun_setting_in_the_Namib_desert_Photo_by_Giles_Laurent.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), cropped)_
@@ -181,12 +181,12 @@ $$
 
 Changing variables to $ds = \lvert\dot{\mathbf{r}}\rvert\,d\tau$ recovers the ray equation of Section 4 exactly. The route from the eikonal and the route from the variational principle meet at the same equation.
 
-A flat interface makes a simple check. Let a path run from $S = (0, 1)$ in air to $P = (2, -1)$ in glass ($n = 1.5$), crossing the interface $y = 0$ at $x$. Plotted against $x$, the optical path length has a single minimum (Figure 6(a)). At that point $n_1\sin\theta_1 = n_2\sin\theta_2$ holds to within $10^{-8}$.
+A flat interface makes a simple check. Let a path run from $S = (0, 1)$ in air to $P = (2, -1)$ in glass ($n = 1.5$), crossing the interface $y = 0$ at $x$. Plotted against $x$, the optical path length has a single minimum (Fig 6(a)). At that point $n_1\sin\theta_1 = n_2\sin\theta_2$ holds to within $10^{-8}$.
 
 <img src="/assets/img/posts/geometric-optics-fermat-eikonal/en/fig5-fermat-opl.png" alt="Minimum optical path length for refraction, and reflected optical path lengths for three mirrors" width="780">
 _Figure 6. (a) Optical path length of a path from air into glass. The minimum sits at the point given by Snell's law. (b) Optical path length of reflected paths joining the two foci S and P of an ellipse, plotted against the position of the reflection point. (c) The three mirrors share the same tangent at the vertex Q. For the plane mirror (blue) Q is a minimum; for the elliptical mirror (black) every point gives the same length; for the mirror more curved than the ellipse (red) Q is a maximum._
 
-But does light always take the shortest path? "Least" is not quite right. Figures 6(b) and (c) show reflected paths between the two foci $S$ and $P$ of an ellipse [2]. On an elliptical mirror every reflection point gives the same optical path length, equal to the major axis. A plane mirror tangent to the ellipse at Q makes the path through Q a minimum. A mirror more curved than the ellipse makes it a maximum.
+But does light always take the shortest path? "Least" is not quite right. Figs 6(b) and (c) show reflected paths between the two foci $S$ and $P$ of an ellipse [2]. On an elliptical mirror every reflection point gives the same optical path length, equal to the major axis. A plane mirror tangent to the ellipse at Q makes the path through Q a minimum. A mirror more curved than the ellipse makes it a maximum.
 
 In all three cases the light reflects at Q. The only thing they share is that the first-order change in optical path length vanishes. That is why the modern statement of Fermat's principle says the optical path length is stationary:
 
@@ -213,12 +213,12 @@ Each negative Hessian eigenvalue is one way of wiggling the path that shortens i
 
 Why stationary, of all things? Waves give the answer [2]. Place $S$ and $P$ 10 mm above a plane mirror and 20 mm apart. The wave from $S$ reaches $P$ by way of every point on the mirror. The wave arriving via point $x$ has phase $k\cdot\text{OPL}(x)$. Here $k = 2\pi/\lambda$ is the wavenumber, equal to $k_0$ in air. The field at $P$ is the sum of small arrows, or phasors, with these phases.
 
-Figure 7(a) shows that near the stationary point $x = 0$ the optical path length barely changes, so the phase turns slowly. Farther away, the phase spins rapidly.
+Fig 7(a) shows that near the stationary point $x = 0$ the optical path length barely changes, so the phase turns slowly. Farther away, the phase spins rapidly.
 
 <img src="/assets/img/posts/geometric-optics-fermat-eikonal/en/fig6-phasor-sum.png" alt="Phase of the wave via each mirror point, and the spiral traced by the running phasor sum" width="760">
 _Figure 7. Reflection from a plane mirror, wavelength 0.5 µm. (a) Real part of the phasor, cos(k·OPL), against the reflection point. It varies slowly only near the stationary point (orange band). (b) The running sum of the phasors from the left end (blue) to the right end (red). The region near the stationary point (thick orange line) sets the size of the sum, while each end curls into its own small spiral and circles in place._
 
-Figure 7(b) traces the phasors added one after another. Far from the stationary point, the phasors point every which way and circle in place. Only within ±0.08 mm of the stationary point do they line up and build the sum.
+Fig 7(b) traces the phasors added one after another. Far from the stationary point, the phasors point every which way and circle in place. Only within ±0.08 mm of the stationary point do they line up and build the sum.
 
 What sets this width? It is the distance over which the phase turns by half a cycle, $$\sqrt{\lambda/\text{OPL}''}$$. Here $$\text{OPL}''$$ is the second derivative of the optical path length with respect to the reflection point. In this arrangement $$\text{OPL}'' = 0.0707\ \text{mm}^{-1}$$, giving a width of 0.084 mm. As the wavelength goes to zero the width shrinks to zero and only the stationary path is left. That path is the ray. The magnitude of the total agrees with the stationary-phase estimate $$\sqrt{2\pi/(k\,\text{OPL}'')}$$ to within 4 %.
 
@@ -230,34 +230,34 @@ The terms dropped in Section 2 could be neglected only while the amplitude and t
 
 What kind of place is a caustic? A caustic is the envelope of a family of rays [2]. It is the curve or surface joining the points where neighbouring rays meet. Born and Wolf call it the focal surface of the ray congruence [1]. By the intensity law of Section 3, the cross-section of a ray tube shrinks to zero there, so the intensity should be infinite.
 
-Figure 8 shows a caustic formed by sunlight reflecting off the inside of a gold ring onto paper. It is the same kind of cusped bright curve often seen inside a teacup.
+Fig 8 shows a caustic formed by sunlight reflecting off the inside of a gold ring onto paper. It is the same kind of cusped bright curve often seen inside a teacup.
 
 <img src="/assets/img/posts/geometric-optics-fermat-eikonal/ext-ring-caustic.jpg" alt="A bright curve formed by sunlight reflected inside a gold ring" width="520">
 _Figure 8. A reflection caustic formed by the inner surface of a gold ring. Sunlight entering from one side reflects off the curved wall and traces a bright curve with a sharp point, the cusp. (Source: Bautsch, [Katakaustik.Goldring](https://commons.wikimedia.org/wiki/File:Katakaustik.Goldring.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en))_
 
-Figure 9(a) computes the same situation. Parallel light reflects once off the inside of a circular mirror of radius $R$. The numerically computed envelope of the reflected rays agrees with the closed form of the nephroid, $x = \tfrac{R}{4}(3\cos t - \cos 3t)$, $y = \tfrac{R}{4}(3\sin t - \sin 3t)$, to about $10^{-5}R$. The cusp lies $R/2$ from the centre, at the paraxial focus of a spherical mirror.
+Fig 9(a) computes the same situation. Parallel light reflects once off the inside of a circular mirror of radius $R$. The numerically computed envelope of the reflected rays agrees with the closed form of the nephroid, $x = \tfrac{R}{4}(3\cos t - \cos 3t)$, $y = \tfrac{R}{4}(3\sin t - \sin 3t)$, to about $10^{-5}R$. The cusp lies $R/2$ from the centre, at the paraxial focus of a spherical mirror.
 
 The caustic floats in the space inside the ring rather than lying on the wall where the reflection happens. Berry makes the same point to argue that the caustics of a mirage generally do not coincide with the heights at which the rays turn back [5]. Berry calls the boundary between the heights of a distant scene that show up in the mirage and those that do not the "vanishing line". A scene point lies on it when the caustic of its rays passes through the eye.
 
 <img src="/assets/img/posts/geometric-optics-fermat-eikonal/en/fig8-caustics.png" alt="Reflection caustic of a circular mirror, refraction caustic of a biconvex lens, and ray density across the caustic" width="780">
 _Figure 9. (a) Reflection caustic inside a circular mirror. The computed envelope (red) coincides with the closed-form nephroid (dashed). (b) Refraction caustic behind an N-BK7 biconvex lens (R = ±1000 mm, thickness 100 mm, diameter 200 mm, wavelength 750 nm). Marginal rays cross the axis at 1044.2 mm, near-axis rays at 1060.1 mm. The black bar marks the circle of least confusion, where the blur is smallest, and the grey dotted line is the plane used in (c). z is measured from the front vertex of the lens. (c) Rays counted across the plane z = 1053 mm. The count spikes where the caustic passes (±0.2 mm)._
 
-A lens behaves the same way. Figure 9(b) sends parallel light into an N-BK7 biconvex lens 200 mm in diameter. The glass index is the catalogue value, which is defined relative to air, so the air around the lens is given an index of exactly 1. Near-axis rays cross the axis at 1060.05 mm. This matches the thick-lens formula [4] to $10^{-11}$ mm.
+A lens behaves the same way. Fig 9(b) sends parallel light into an N-BK7 biconvex lens 200 mm in diameter. The glass index is the catalogue value, which is defined relative to air, so the air around the lens is given an index of exactly 1. Near-axis rays cross the axis at 1060.05 mm. This matches the thick-lens formula [4] to $10^{-11}$ mm.
 
 Marginal rays cross at 1044.21 mm, 15.8 mm earlier. This is spherical aberration. The focal shift grows roughly as the square of the ray height [4]. For this lens, the shift divided by the height squared stays constant to within 1.4 % from 10 mm to 100 mm.
 
-The envelope of the rays forms the caustic, and its cusp sits at the paraxial focus [1]. The marginal ray meets the opposite branch of the caustic at 1048.15 mm. The opposite branch is the lower envelope in Figure 9(b). There the cross-section of the bundle is smallest, 0.81 mm across [2]. The position of this circle of least confusion agrees with a direct minimization of the blur to within $10^{-5}$ mm.
+The envelope of the rays forms the caustic, and its cusp sits at the paraxial focus [1]. The marginal ray meets the opposite branch of the caustic at 1048.15 mm. The opposite branch is the lower envelope in Fig 9(b). There the cross-section of the bundle is smallest, 0.81 mm across [2]. The position of this circle of least confusion agrees with a direct minimization of the blur to within $10^{-5}$ mm.
 
-Figure 9(c) counts the heights at which rays cross the plane z = 1053 mm, between the two foci. The ray density spikes at ±0.2 mm, where the caustic passes. According to geometrical optics, the intensity there is infinite.
+Fig 9(c) counts the heights at which rays cross the plane z = 1053 mm, between the two foci. The ray density spikes at ±0.2 mm, where the caustic passes. According to geometrical optics, the intensity there is infinite.
 
-Real light is not. Studying the rainbow in 1838, Airy showed that near a caustic the wave oscillates on one side and dies away exponentially on the other [6]. The function describing this is now called the Airy function. The faint bands stacked inside a rainbow, the supernumerary bows, are exactly these fringes (Figure 10).
+Real light is not. Studying the rainbow in 1838, Airy showed that near a caustic the wave oscillates on one side and dies away exponentially on the other [6]. The function describing this is now called the Airy function. The faint bands stacked inside a rainbow, the supernumerary bows, are exactly these fringes (Fig 10).
 
 How strong, then, is the intensity on the caustic? It is finite. It does, however, grow as the wavenumber $k$ to the power 1/3, while the fringe spacing shrinks as $k^{-2/3}$ [6]. As the wavelength goes to zero, the intensity goes to infinity and the fringe spacing to zero, recovering the geometrical picture. A perfect focus, where a spherical wave collapses to a point, is more extreme still: there the intensity grows as $k^2$ [6]. As Hecht puts it, nature abhors infinities [2]. Geometrical optics fails exactly where it predicts the brightest light. The shape of a focus calls for wave optics.
 
 <img src="/assets/img/posts/geometric-optics-fermat-eikonal/ext-supernumerary-rainbow.jpg" alt="Supernumerary bows, faint coloured bands stacked inside a primary rainbow" width="600">
 _Figure 10. Supernumerary bows stacked inside a primary rainbow. The faint pink and green bands repeating inside the violet edge are the Airy fringes on the bright side of the rainbow caustic, and rays alone cannot account for them. (Source: Mika-Pekka Markkanen, [Supernumerary Rainbows](https://commons.wikimedia.org/wiki/File:Supernumerary_Rainbows.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))_
 
-When, then, does a lens call for wave optics? Compare the blur geometrical optics predicts with the blur diffraction imposes. The lens of Figure 9(b) has an effective focal length of 993.7 mm and a diameter of 200 mm, so its f-number is about 5. At 750 nm, diffraction alone gives a focal disc $2.44\lambda N$ = 9.1 µm across. Here $N$ is the f-number. The 0.81 mm circle of least confusion is 89 times larger. For this lens, rays alone set the blur. Correct the aberrations until the geometrical blur approaches $\lambda N$, and from then on diffraction sets the shape of the focus. Part 4 (aberrations) returns to that boundary, and Wave Optics Foundations 3 (diffraction) treats the diffraction disc itself.
+When, then, does a lens call for wave optics? Compare the blur geometrical optics predicts with the blur diffraction imposes. The lens of Fig 9(b) has an effective focal length of 993.7 mm and a diameter of 200 mm, so its f-number is about 5. At 750 nm, diffraction alone gives a focal disc $2.44\lambda N$ = 9.1 µm across. Here $N$ is the f-number. The 0.81 mm circle of least confusion is 89 times larger. For this lens, rays alone set the blur. Correct the aberrations until the geometrical blur approaches $\lambda N$, and from then on diffraction sets the shape of the focus. Part 4 (aberrations) returns to that boundary, and Wave Optics Foundations 3 (diffraction) treats the diffraction disc itself.
 
 ## Summary
 

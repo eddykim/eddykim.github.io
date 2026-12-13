@@ -11,7 +11,7 @@ description: How Simulated Annealing and Basin-Hopping cross the basin boundarie
 math: true
 ---
 
-The Levenberg-Marquardt (LM) method of [post 3](/en/posts/optimization-levenberg-marquardt/) holds the step back with a damping parameter, and so prevents the divergence that comes from overly large Gauss-Newton steps. Yet the experiment in section 5 of post 3 exposed a failure that damping cannot repair. Started from the wrong initial value, the fit converges to the wrong thickness, and no setting of the damping moves it off that answer. How does a fit escape when it is trapped in the wrong answer?
+The Levenberg-Marquardt (LM) method of [post 3](/en/posts/optimization-levenberg-marquardt/) holds the step back with a damping parameter, and so prevents the divergence that comes from overly large Gauss-Newton steps. Yet the experiment in section 6 of post 3 exposed a failure that damping cannot repair. Started from the wrong initial value, the fit converges to the wrong thickness, and no setting of the damping moves it off that answer. How does a fit escape when it is trapped in the wrong answer?
 
 Take the numbers from post 3 again. Starting from $d_0=1300$ nm, the fit always converged near $d=1293$ nm; starting from $d_0=1690$ nm, always near $d=1689$ nm. Changing $\tau$, which sets the scale of the initial damping, made no difference. Every local method descends only the valley it happens to stand in. Whether a deeper floor lies in the next valley is invisible to it. What, then, has to be added for a local optimizer to see the next valley?
 
@@ -19,7 +19,7 @@ This post takes on that basin problem directly. A basin is one valley, the regio
 
 ## 1. The three basins of the objective landscape
 
-The example is the same as before: a single SiO2 layer on silicon, with a true thickness of 1490 nm and noise generated with seed=0. Look again at the objective $J(d)$, which measures how far the model reflectance departs from the measurement. Replotting Figure 2 of [post 1](/en/posts/optimization-gradient-descent/) over 1200 to 1800 nm on a log scale, with the minima and boundaries marked, shows how many basins there are and where their boundaries lie.
+The example is the same as before: a single SiO2 layer on silicon, with a true thickness of 1490 nm and noise generated with seed=0. Look again at the objective $J(d)$, which measures how far the model reflectance departs from the measurement. Replotting Fig 2 of [post 1](/en/posts/optimization-gradient-descent/) over 1200 to 1800 nm on a log scale, with the minima and boundaries marked, shows how many basins there are and where their boundaries lie.
 
 <img src="/assets/img/posts/optimization-global-heuristics/en/fig1-objective-landscape.png" alt="The objective landscape and its three basins" width="600">
 _Fig 1. The objective landscape (1200–1800 nm, log scale). The red dots are the three local minima and the dashed lines the basin boundaries. Only the central floor at 1490 nm is more than two orders of magnitude deeper._
@@ -91,7 +91,7 @@ SA compares arbitrary points at every step, so it keeps taking small steps even 
 2. Run a local optimization from $$d_0'$$ to convergence, finding that basin's floor $$d'$$
 3. Compare the two floors, $J(d)$ against $$J(d')$$, by the Metropolis criterion, and accept or reject
 
-Why this moves in whole basins becomes clear from the landscape basin-hopping effectively sees. Wales and Doye described the method as a transformation of the landscape: each point $d$ is replaced by the value of the floor that local optimization reaches from it. Applied to the landscape of Figure 1, every point between 1391 nm and 1589 nm takes the same value, 0.0024, because LM started anywhere in that range descends to the 1490 nm floor. The left basin becomes 0.867 and the right 1.059. The landscape turns into flat steps, one per basin, and the barriers between them vanish.
+Why this moves in whole basins becomes clear from the landscape basin-hopping effectively sees. Wales and Doye described the method as a transformation of the landscape: each point $d$ is replaced by the value of the floor that local optimization reaches from it. Applied to the landscape of Fig 1, every point between 1391 nm and 1589 nm takes the same value, 0.0024, because LM started anywhere in that range descends to the 1490 nm floor. The left basin becomes 0.867 and the right 1.059. The landscape turns into flat steps, one per basin, and the barriers between them vanish.
 
 The Metropolis criterion in basin-hopping therefore sees not the barrier height of about 4.25 but only the height of the steps, that is, the floor-to-floor differences of 0.19–0.86. With no barrier to climb, the search moves straight from basin to basin.
 
@@ -117,7 +117,7 @@ for _ in range(n_hops):
         best_d, best_J = d, J
 ```
 
-One perturbation followed by one local optimization is called a hop. The perturbation size (`perturb_sigma`) has to be comparable to the basin width (about 200 nm, Figure 1) to leave any chance of landing in a different basin. It is set to 150 nm here. The neighbouring boundary lies about 100 nm from the 1293 nm floor, so at this size each hop has roughly a 23 % chance of landing in the global basin.
+One perturbation followed by one local optimization is called a hop. The perturbation size (`perturb_sigma`) has to be comparable to the basin width (about 200 nm, Fig 1) to leave any chance of landing in a different basin. It is set to 150 nm here. The neighbouring boundary lies about 100 nm from the 1293 nm floor, so at this size each hop has roughly a 23 % chance of landing in the global basin.
 
 ### 3.3 Why does a high temperature fail?
 
@@ -147,10 +147,10 @@ Neither global method failed within these budgets. Iteration counts and hop coun
 
 ## 5. Basin-hopping seen on the landscape
 
-Take the $T_0=0.05$ run of Figure 3 and plot, on the landscape of Figure 1, the trial floor that LM reached at every hop. The plot makes it plain that what this algorithm does is compare floors. Some trial floors fall outside the search range, so the landscape is drawn over 1000–1900 nm.
+Take the $T_0=0.05$ run of Fig 3 and plot, on the landscape of Fig 1, the trial floor that LM reached at every hop. The plot makes it plain that what this algorithm does is compare floors. Some trial floors fall outside the search range, so the landscape is drawn over 1000–1900 nm.
 
 <img src="/assets/img/posts/optimization-global-heuristics/en/fig5-trajectory-on-landscape.png" alt="Basin-hopping trial floors on the landscape" width="600">
-_Fig 5. Trial floors that LM reached at each hop of the T0 = 0.05 run in Figure 3 (grey band: the 1200–1800 nm search range). Filled dots mark floors with accepted tries, open dots floors whose tries were all rejected; the numbers give the tries and acceptances at each floor. Only one hop, the fourteenth, actually moved the search (arrow)._
+_Fig 5. Trial floors that LM reached at each hop of the T0 = 0.05 run in Fig 3 (grey band: the 1200–1800 nm search range). Filled dots mark floors with accepted tries, open dots floors whose tries were all rejected; the numbers give the tries and acceptances at each floor. Only one hop, the fourteenth, actually moved the search (arrow)._
 
 The blue square is the first floor reached by LM from $d_0=1300$ ($d=1293$); the green star is the global minimum, moved to at the fourteenth hop. The 25 tries landed on six floors. Thirteen came back to the starting 1293 nm floor. Eleven of those came before the move and were accepted with $\Delta J\approx0$; two came after the search had moved to 1490 nm and were rejected with $\Delta J\approx0.86$. The two tries that landed on the 1689 nm floor were both rejected, because that floor is higher than the current one. The four tries that landed on three floors outside the search range (1022 nm, 1130 nm and near 1860 nm) were rejected for the same reason. The only hop that actually moved the search was the fourteenth, the first to land on the 1490 nm floor. In short, basin-hopping does not sweep the landscape; it probes several floors and moves only when a lower one turns up. LM alone would have stayed at the blue square forever.
 

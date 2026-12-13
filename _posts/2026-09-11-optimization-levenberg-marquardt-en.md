@@ -93,7 +93,7 @@ _Fig 2. The damping parameter μ as set by the gain ratio (log scale, d0=1540 nm
 
 Fig 2 shows how $\mu$ changed in the two runs of section 2. In both, $\mu$ shrinks by exactly a factor of 1/3 at every accepted step; these are the straight descending stretches on the log scale. The local quadratic model fits well enough that $\rho$ stays above about 0.94, where the factor hits its floor of 1/3. Values of $\rho$ above 1 fall in this range too.
 
-The blue line ($\tau=10^{-6}$) behaves differently once it reaches the noise floor. From around the fifth step the objective no longer decreases, so steps give $\rho \le 0$ and are rejected, and $\mu$ grows again by 2, 4, 8 times. With nothing left to reduce, the algorithm turns conservative on its own.
+The blue line ($\tau=10^{-6}$) behaves differently once it reaches the noise floor. From around the fifth step the objective no longer decreases, so steps give $\rho \le 0$ and are rejected, and $\mu$ grows again by 2, 4, 8 times. With nothing left to reduce, the algorithm turns conservative on its own. What happens after the noise floor, whether rejections follow and at which iteration the run stops, is governed by rounding error and differs between environments; in some the same code stops at iteration 6 with no rejection.
 
 ## 4. Does damping cost anything on a problem that already converges?
 
@@ -113,20 +113,9 @@ In Fig 3 the green line (GN) and the purple dashed line (LM) overlap from the st
 
 The Newton row gives no thickness, for the reason established in section 3 of post 2. The diverging trajectory passes through regions where $$J''$$ is near zero and amplifies rounding error, so the individual iterates are not reproducible.
 
-With $\tau$ small enough, LM traces a path indistinguishable from GN's. That is as it must be. When $\mu_0$ is several orders of magnitude below $A$, the denominator $A+\mu$ is effectively $A$. The damping is not entirely free, though. Every rejected step needs one more evaluation of the objective, and with several parameters the matrix solve costs extra. The damping does its real work in section 6.
+With $\tau$ small enough, LM traces a path indistinguishable from GN's. That is as it must be. When $\mu_0$ is several orders of magnitude below $A$, the denominator $A+\mu$ is effectively $A$. The damping is not entirely free, though. Every rejected step needs one more evaluation of the objective, and with several parameters the matrix solve costs extra. The damping does its real work in section 5.
 
-## 5. Can stronger damping keep the fit out of a neighbouring basin?
-
-Every local minimum of the objective has a region that drains toward it, called its basin. Stepping cautiously with a large $\mu$ might seem a way to avoid sliding into a neighbouring basin. It is not. $\mu$ changes the conditioning of the normal equation, not the shape of the objective, so the basin problem seen in post 2 survives in LM untouched. Moving $d_0$ to around 1300 nm and 1690 nm, and varying $\tau$ across five orders of magnitude ($10^{-3}$ to $10^{2}$), LM converges to exactly the same neighbouring local minima as GN.
-
-| Initial value $d_0$ | Gauss-Newton | LM ($\tau=10^{-3}$) | LM ($\tau=1$) | LM ($\tau=100$) |
-|---|---|---|---|---|
-| 1300 nm | 1293.12 nm | 1293.12 nm | 1293.12 nm | 1293.12 nm |
-| 1690 nm | 1688.55 nm | 1688.55 nm | 1688.55 nm | 1688.55 nm |
-
-By rejecting large steps, damping only helps the fit descend safely to the minimum of the basin it is in. Which basin it ends up in is still decided by the initial value.
-
-## 6. What happens when the refractive index is wrong?
+## 5. What happens when the refractive index is wrong?
 
 Now let us build a situation in which GN genuinely breaks down: an example with both failure conditions from section 7 of post 2, large residuals and a near-singular Jacobian. It is a demonstration constructed on synthetic data, not a measurement.
 
@@ -150,6 +139,17 @@ What LM prevents, however, is divergence, not slow convergence. An error that sh
 Nor does convergence make the answer right. The 1486.6 nm that LM finds is a local minimum of a model with the wrong refractive index. The residuals reveal this. There the RMS residual is 0.142, about 35 times the noise put into the data (standard deviation 0.004). At the correct model's solution (1490.12 nm) the RMS is 0.0040, equal to the noise. In terms of the objective that is 3.03 against 0.0024. The latter matches the value expected from noise alone over 300 wavelength points, $\frac{1}{2}\times300\times0.004^2=0.0024$.
 
 After convergence, then, the RMS residual should be compared with the noise level. If it is, as a rule of thumb, tens of times larger, suspect the model (refractive index, dispersion, layer structure) rather than the algorithm. LM fixed the convergence, not the model.
+
+## 6. Can stronger damping keep the fit out of a neighbouring basin?
+
+Every local minimum of the objective has a region that drains toward it, called its basin. Stepping cautiously with a large $\mu$ might seem a way to avoid sliding into a neighbouring basin. It is not. $\mu$ changes the conditioning of the normal equation, not the shape of the objective, so the basin problem seen in post 2 survives in LM untouched. Back on the correct model, moving $d_0$ to around 1300 nm and 1690 nm and varying $\tau$ across five orders of magnitude ($10^{-3}$ to $10^{2}$), LM converges to exactly the same neighbouring local minima as GN.
+
+| Initial value $d_0$ | Gauss-Newton | LM ($\tau=10^{-3}$) | LM ($\tau=1$) | LM ($\tau=100$) |
+|---|---|---|---|---|
+| 1300 nm | 1293.12 nm | 1293.12 nm | 1293.12 nm | 1293.12 nm |
+| 1690 nm | 1688.55 nm | 1688.55 nm | 1688.55 nm | 1688.55 nm |
+
+By rejecting large steps, damping only helps the fit descend safely to the minimum of the basin it is in. Which basin it ends up in is still decided by the initial value.
 
 ## Summary
 

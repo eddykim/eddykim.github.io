@@ -77,7 +77,7 @@ $E$ is the electron energy above the Fermi level in eV, $a$ the monolayer thickn
 <img src="/assets/img/posts/xps-surface-sensitivity-imfp/en/fig1-imfp-universal-curve.png" alt="TPP-2M IMFPs for Si, SiO2 and Au with the Seah–Dench universal curve and representative Al Kα peaks" width="640">
 _Figure 1. IMFP versus kinetic energy. Solid lines: the TPP-2M predictive formula (used above 50 eV, less accurate below 200 eV). Dashed line: the Seah–Dench empirical formula (fitted to measured attenuation lengths, so it includes elastic-scattering effects). Circles mark Si 2p (Si), O 1s (SiO₂) and Au 4f (Au) photoelectrons excited by Al K$\alpha$. Near 1.4 keV, $\lambda$ ranges from 1.6 nm (gold) to 3.9 nm (SiO₂), and gold has about half the value of silicon at the same energy._
 
-Figure 1 gives a feel for the numbers. Near 50–100 eV, $\lambda$ is 0.4–0.8 nm, the shortest part of the curve. TPP-2M is less accurate below 200 eV, though, so these values are only rough.
+Fig 1 gives a feel for the numbers. Near 50–100 eV, $\lambda$ is 0.4–0.8 nm, the shortest part of the curve. TPP-2M is less accurate below 200 eV, though, so these values are only rough.
 
 Over the range where Al K$\alpha$ photoelectrons mostly sit, from a few hundred eV to 1.4 keV, the IMFP grows with energy and reaches 1.6 nm (gold) to about 4 nm (SiO₂) at 1.4 keV. Reaching tens of nanometres takes kinetic energies above 10 keV, beyond the range of the figure, the territory of HAXPES (hard X-ray photoelectron spectroscopy), which uses high-energy X-rays. At high energy the IMFP grows roughly as $E^{\,p}$. The high-energy limit of the Seah–Dench formula gives $p = 0.5$, and fits to measured attenuation lengths for various materials give $p$ between 0.54 and 0.81.
 
@@ -85,7 +85,7 @@ That each peak sees a different depth matters immediately for quantification. Co
 
 ### Where Do the Mean Free Path Values Used in Practice Come From?
 
-The values used in practice today are calculated, not empirical. Tanuma, Powell and Penn calculated IMFPs from energy-loss functions derived from optical constants. They then built a predictive formula that reproduces the results from just four material parameters: the number of valence electrons, density, molecular weight and band gap. This is TPP-2M. The solid lines in Figure 1 were computed directly from it.
+The values used in practice today are calculated, not empirical. Tanuma, Powell and Penn calculated IMFPs from energy-loss functions derived from optical constants. They then built a predictive formula that reproduces the results from just four material parameters: the number of valence electrons, density, molecular weight and band gap. This is TPP-2M. The solid lines in Fig 1 were computed directly from it.
 
 ```python
 def tpp2m(E, Nv, rho, M, Eg=0.0):
@@ -125,7 +125,7 @@ Third, as Section 2 showed, including elastic scattering makes the real informat
 
 Fourth, normal emission was assumed. Section 5 deals with that.
 
-More important is that the signal is a weighted average, with weights that fall exponentially with depth. Figure 2(a) shows the share of each 1 nm slice: 28 % from the top nanometre, 20 % from the next, then 14 % and 10 %. The first nanometre weighs nearly twice as much as the third. For gold the top nanometre accounts for 47 %. The composition XPS reports is not "the average composition of the top 10 nm" but an average weighted heavily toward the outermost layer. For a sample whose composition varies with depth, the difference changes the result.
+More important is that the signal is a weighted average, with weights that fall exponentially with depth. Fig 2(a) shows the share of each 1 nm slice: 28 % from the top nanometre, 20 % from the next, then 14 % and 10 %. The first nanometre weighs nearly twice as much as the third. For gold the top nanometre accounts for 47 %. The composition XPS reports is not "the average composition of the top 10 nm" but an average weighted heavily toward the outermost layer. For a sample whose composition varies with depth, the difference changes the result.
 
 ## 5. Why Does Tilting the Detection Angle Make XPS See Shallower?
 
@@ -134,7 +134,7 @@ What should change if we want to look shallower? Changing the X-ray energy is ha
 <img src="/assets/img/posts/xps-surface-sensitivity-imfp/en/fig3-takeoff-angle.png" alt="Escape-path geometry versus detection angle, and cumulative contribution curves by angle" width="720">
 _Figure 3. (a) From the same depth $z$, detection at $\theta$ = 60° doubles the escape path. (b) Cumulative contribution by angle for Si 2p in silicon ($\lambda$ = 3.09 nm). Dots mark the 95 % depth $3\lambda\cos\theta$, which shrinks with tilt to 2.4 nm at 75°. Beyond 60° the single-EAL approximation becomes rough._
 
-Figure 3(b) plots the cumulative contribution at several angles for Si 2p in silicon. The 95 % depth is 9.3 nm at $\theta$ = 0°, 6.6 nm at 45°, 4.6 nm at 60° and 2.4 nm at 75°. The share from the top nanometre grows from 28 % to 48 % at 60° and 71 % at 75°.
+Fig 3(b) plots the cumulative contribution at several angles for Si 2p in silicon. The 95 % depth is 9.3 nm at $\theta$ = 0°, 6.6 nm at 45°, 4.6 nm at 60° and 2.4 nm at 75°. The share from the top nanometre grows from 28 % to 48 % at 60° and 71 % at 75°.
 
 Comparing spectra taken at normal and grazing emission shows which components sit toward the surface. Extending this idea to a series of angles gives angle-resolved XPS (ARXPS), the subject of Part 5.
 
@@ -164,7 +164,7 @@ Bulk information is out of reach at this information depth. Looking deeper takes
 
 The ultra-high vacuum (UHV) that XPS instruments need also follows from surface sensitivity, for two reasons. One is recontamination. The rate at which gas molecules strike a surface is proportional to pressure. At $1.3\times10^{-6}$ mbar ($10^{-6}$ Torr), enough molecules strike in about one second to cover a monolayer if every one sticks. This exposure is called one langmuir. At an analysis-chamber pressure around $10^{-10}$ mbar the same exposure takes about 3.7 hours, so the surface survives the measurement.
 
-The other is gas-phase scattering of the photoelectrons. An electron that loses energy colliding with a gas molecule on its long path to the analyser drops out of the peak just as if it had lost that energy inside the solid. Figure 4 shows an XPS instrument built to meet these conditions.
+The other is gas-phase scattering of the photoelectrons. An electron that loses energy colliding with a gas molecule on its long path to the analyser drops out of the peak just as if it had lost that energy inside the solid. Fig 4 shows an XPS instrument built to meet these conditions.
 
 <img src="/assets/img/posts/xps-surface-sensitivity-imfp/ext-xps-spectrometer.jpg" alt="Photograph of a teaching XPS instrument with a stainless-steel UHV chamber and control rack" width="520">
 _Figure 4. An XPS instrument used for student experiments by the Institute for Experimental Physics of the University of Hamburg at the DESY research centre. All the analysis hardware is attached to one stainless-steel UHV chamber, with power supplies and controllers in the rack on the right. The bolted circular flanges and viewports crowding the chamber are there because, for the two reasons above, the whole chamber must be held at ultra-high vacuum. (Source: MichaelBueker, [Desyxps](https://commons.wikimedia.org/wiki/File:Desyxps.jpg), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0))_

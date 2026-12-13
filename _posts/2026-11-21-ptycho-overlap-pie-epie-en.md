@@ -38,7 +38,7 @@ The probe is the field 200 µm behind a pinhole of radius 12 µm. The wavelength
 
 The specimen carries different images in its amplitude (0.2–1) and phase (0–π). The phase range is this post's choice. The scan is a regular grid with each position jittered by ±1 pixel. Maiden and Rodenburg warned that a perfectly regular grid leaves a periodic pattern in the reconstruction. That story comes in Post 4.
 
-Fig. 1 shows an 8-pixel step, 12 × 12 = 144 positions. The circles on the left mark the regions the probe illuminates, and the three orange circles are positions 1, 2 and 14, whose patterns are shown on the right. Neighbouring circles overlap heavily, and each pattern has a bright central spot ringed by the Fresnel fringes of the probe.
+Fig 1 shows an 8-pixel step, 12 × 12 = 144 positions. The circles on the left mark the regions the probe illuminates, and the three orange circles are positions 1, 2 and 14, whose patterns are shown on the right. Neighbouring circles overlap heavily, and each pattern has a bright central spot ringed by the Fresnel fringes of the probe.
 
 In the language of [Post 1](/en/posts/ptycho-computational-imaging-inverse-problem/), this is again an inverse problem. It works backwards from a measurement to the cause that produced it. The difference is that each pattern draws on a different set of unknowns. The same specimen pixel appears in many patterns, each time multiplied by a different part of the probe. That repetition is what this post is about.
 
@@ -46,7 +46,7 @@ In the language of [Post 1](/en/posts/ptycho-computational-imaging-inverse-probl
 
 Post 2's error reduction (ER) algorithm alternately enforced a constraint in real space and a constraint in the diffraction plane. In the same way, pick a position and form the exit wave from the current estimate. Replacing its magnitude in the diffraction plane with the measurement gives an exit wave $$\psi_j'$$ consistent with the data. Now, how is the specimen extracted from this exit wave?
 
-The first idea is to divide: since $$\psi' = P\,O$$, $$O = \psi' / P$$. But as Rodenburg and Maiden point out, the probe is not a sharp disc. It weakens towards its edge and drops almost to zero in the troughs of its Fresnel fringes, and dividing there diverges. The red curve in Fig. 2 shows how much division amplifies noise: a factor of about 40 just 30 pixels from the centre.
+The first idea is to divide: since $$\psi' = P\,O$$, $$O = \psi' / P$$. But as Rodenburg and Maiden point out, the probe is not a sharp disc. It weakens towards its edge and drops almost to zero in the troughs of its Fresnel fringes, and dividing there diverges. The red curve in Fig 2 shows how much division amplifies noise: a factor of about 40 just 30 pixels from the centre.
 
 <img src="/assets/img/posts/ptycho-overlap-pie-epie/en/fig2-pie-weight.png" alt="Probe amplitude and phase, and the gain of plain division and the PIE weight versus distance from the probe centre" width="900">
 _Fig 2. Instead of dividing by the probe, PIE corrects only as much as the probe is bright. The white and randomly coloured pixels at the edge of the phase panel are the phase where the amplitude is almost zero._
@@ -57,7 +57,7 @@ The remedy is the same too. Multiply numerator and denominator by the probe's co
 
 $$ O(r) \leftarrow O(r) + \frac{\lvert P \rvert}{\lvert P \rvert_{\max}} \frac{P^*}{\lvert P \rvert^2 + \alpha \lvert P \rvert_{\max}^2}\, \beta \left( \psi_j' - \psi_j \right) $$
 
-Here $\beta$ is a constant that sets how much of the correction is applied in one step. What the update does is simple. Of the correction that division would give, it applies a fraction $\lvert P \rvert / \lvert P \rvert_{\max}$. Where the probe is brightest it divides fully, as the probe weakens it corrects less, and where nothing was illuminated it changes nothing. That is why the applied fraction (blue dashes) in Fig. 2 nearly coincides with the $\lvert P \rvert / \lvert P \rvert_{\max}$ curve. The two part only in very dark regions where $\lvert P \rvert^2$ becomes comparable to $$\alpha \lvert P \rvert_{\max}^2$$. Rodenburg and Faulkner used $\alpha = 10^{-4}$ and $\beta = 1$. This post takes $\alpha = 10^{-4}$ in units of $$\lvert P \rvert_{\max}^2$$.
+Here $\beta$ is a constant that sets how much of the correction is applied in one step. What the update does is simple. Of the correction that division would give, it applies a fraction $\lvert P \rvert / \lvert P \rvert_{\max}$. Where the probe is brightest it divides fully, as the probe weakens it corrects less, and where nothing was illuminated it changes nothing. That is why the applied fraction (blue dashes) in Fig 2 nearly coincides with the $\lvert P \rvert / \lvert P \rvert_{\max}$ curve. The two part only in very dark regions where $\lvert P \rvert^2$ becomes comparable to $$\alpha \lvert P \rvert_{\max}^2$$. Rodenburg and Faulkner used $\alpha = 10^{-4}$ and $\beta = 1$. This post takes $\alpha = 10^{-4}$ in units of $$\lvert P \rvert_{\max}^2$$.
 
 How does this update relate to the method of Post 2? If the illumination is a sharp disc, the update amounts to pasting the data-consistent values into the disc. With a single position as well, the original paper states, PIE is mathematically identical to Post 2's ER. Running PIE and ER ten times each with one disc illumination, the exit waves agree to $10^{-12}$. PIE is Post 2's method extended to many positions.
 
@@ -93,7 +93,7 @@ _Fig 4. With a known probe half overlap suffices; recovering the probe as well n
 
 Overlap is one minus the step divided by the probe diameter. PIE with an exactly known probe has plenty of margin. Even at 56 % overlap the error is 0.02.
 
-When overlap nearly vanishes it breaks down. The first image in Fig. 4 is at 33 % overlap. The reconstruction splits into disconnected islands, each with a different brightness. This is because each island was solved on its own, like Post 2's problem, with its own scale and phase.
+When overlap nearly vanishes it breaks down. The first image in Fig 4 is at 33 % overlap. The reconstruction splits into disconnected islands, each with a different brightness. This is because each island was solved on its own, like Post 2's problem, with its own scale and phase.
 
 Why does the table have two overlap columns? They measure the same step with two definitions of the probe diameter. The pinhole diameter is 24 pixels. Taking that as the probe diameter, a step of 24 means no overlap. But the real probe spreads as it propagates, so by the 90 %-energy criterion it still overlaps by 33 %. Maiden and Rodenburg wrote that good results need an overlap of around 60–70 %. Such figures should be read together with how the probe size was defined.
 
@@ -101,7 +101,7 @@ Why does the table have two overlap columns? They measure the same step with two
 
 So far the probe has been known exactly. What about real experiments? Maiden and Rodenburg note that modelling the probe accurately, phase included, is at best very time-consuming and at worst impossible to measure accurately enough. What happens to PIE if the probe is slightly wrong?
 
-Telling PIE that the probe is a featureless disc whose radius is 2 pixels larger than the pinhole's gives the red curve in Fig. 3: the error stays near 0.6. Whatever error the wrong probe introduces through the division goes straight into the specimen.
+Telling PIE that the probe is a featureless disc whose radius is 2 pixels larger than the pinhole's gives the red curve in Fig 3: the error stays near 0.6. Whatever error the wrong probe introduces through the division goes straight into the specimen.
 
 ### The ePIE (Extended PIE) Update
 
@@ -120,11 +120,11 @@ Unlike [gradient descent](/en/posts/optimization-gradient-descent/), which reduc
 <img src="/assets/img/posts/ptycho-overlap-pie-epie/en/fig5-epie-probe.png" alt="Amplitude and phase of the initial disc probe, the probe found by ePIE, and the true probe" width="700">
 _Fig 5. Starting from a disc of roughly the right size, ePIE recovers the probe's fringes and phase._
 
-ePIE started from the same disc follows the green curve in Fig. 3. It is not smooth. The error rises from 0.42 at 10 iterations to 0.49 at 20, then falls to 0.19 at 50, 0.076 at 100, and 0.048 at 200. The probe error reaches 0.065 by 200 iterations.
+ePIE started from the same disc follows the green curve in Fig 3. It is not smooth. The error rises from 0.42 at 10 iterations to 0.49 at 20, then falls to 0.19 at 50, 0.076 at 100, and 0.048 at 200. The probe error reaches 0.065 by 200 iterations.
 
-As Fig. 5 shows, the probe ePIE finds closely matches the true probe down to its Fresnel fringes and concentric phase. All it was given was a disc of roughly the right size. Maiden and Rodenburg also started from a disc about 2 pixels too large in diameter and held the probe fixed for the first iteration. This post enlarges the radius by 2 pixels and likewise holds the probe fixed in the first iteration.
+As Fig 5 shows, the probe ePIE finds closely matches the true probe down to its Fresnel fringes and concentric phase. All it was given was a disc of roughly the right size. Maiden and Rodenburg also started from a disc about 2 pixels too large in diameter and held the probe fixed for the first iteration. This post enlarges the radius by 2 pixels and likewise holds the probe fixed in the first iteration.
 
-The price is overlap. The ePIE column of the table and Fig. 4 show that recovering the probe as well needs much more overlap than PIE. By the 90 % diameter, an overlap of 72 % or more keeps the error below 0.05. At 67 % the error jumps to 0.18, and at 56 % it is 0.66, effectively a failure. Of the ePIE reconstructions in Fig. 4, the one at 83 % overlap uses a 6-pixel step that is not in the table. The one at 67 % shows clear ring-shaped blur. With more unknowns, the measurements need more grip on each other.
+The price is overlap. The ePIE column of the table and Fig 4 show that recovering the probe as well needs much more overlap than PIE. By the 90 % diameter, an overlap of 72 % or more keeps the error below 0.05. At 67 % the error jumps to 0.18, and at 56 % it is 0.66, effectively a failure. Of the ePIE reconstructions in Fig 4, the one at 83 % overlap uses a 6-pixel step that is not in the table. The one at 67 % shows clear ring-shaped blur. With more unknowns, the measurements need more grip on each other.
 
 ### New Ambiguities
 
@@ -134,7 +134,7 @@ More unknowns also bring new ambiguities. New solutions appear that the measurem
 
 Post 2 ended by saying that a single pattern has no redundancy. Does overlap create it?
 
-Counting makes the difference plain. Each of the 144 positions in Fig. 1 gives 64 × 64 = 4096 intensities, about 590,000 measurements in total. The well-illuminated specimen has about 11,000 pixels, or about 23,000 unknowns since they are complex. Measurements outnumber unknowns about 26 to 1, and still 19 to 1 counting the probe as unknown. Counting only patterns where the probe intensity is at least 1 % of its maximum, each specimen pixel appears in 12 different patterns on average.
+Counting makes the difference plain. Each of the 144 positions in Fig 1 gives 64 × 64 = 4096 intensities, about 590,000 measurements in total. The well-illuminated specimen has about 11,000 pixels, or about 23,000 unknowns since they are complex. Measurements outnumber unknowns about 26 to 1, and still 19 to 1 counting the probe as unknown. Counting only patterns where the probe intensity is at least 1 % of its maximum, each specimen pixel appears in 12 different patterns on average.
 
 Does this redundancy help when the photon budget is the same? The number of photons per illuminated specimen pixel was matched. For the single-pattern case, the central 48 × 48 pixels of the same specimen were reconstructed with Post 2's method. HIO was run and then finished with ER, and the median of the results from six starting points was used.
 

@@ -198,7 +198,7 @@ The remedies split three ways.
 
 Okabe's remedy touches Post 4 directly. The goal of ellipsometry is usually not $\Psi$ and $\Delta$ themselves but a thickness or a dielectric function. Those values come from numerical fitting. The effect of the window can therefore be folded into the theoretical model. It is the counterpart of Post 4's regression calibration and its "a model cannot account for what is not in it." Rather than subtracting the instrument's flaw from the data, add it to the model.
 
-As an example of the third approach, the author's dissertation (Chapter 3) introduced the extrema envelope method (EEM) to channeled spectra. A channeled spectrum is a baseline signal with a single harmonic riding on it. Taking the envelopes through the local maxima and through the local minima and averaging them therefore cancels the harmonic and leaves the baseline. Figure 6 shows the shapes of the upper and lower envelopes. The method removes at the source the Gibbs and edge errors a Fourier filter produces at the signal boundaries.
+As an example of the third approach, the author's dissertation (Chapter 3) introduced the extrema envelope method (EEM) to channeled spectra. A channeled spectrum is a baseline signal with a single harmonic riding on it. Taking the envelopes through the local maxima and through the local minima and averaging them therefore cancels the harmonic and leaves the baseline. Fig 6 shows the shapes of the upper and lower envelopes. The method removes at the source the Gibbs and edge errors a Fourier filter produces at the signal boundaries.
 
 Averaging two envelopes to obtain a local mean is an idea Huang and colleagues used first, in empirical mode decomposition (EMD). It has a cost as well. Because it locates extrema directly, it does worse than a Fourier low-pass filter when noise dominates. Metrology Image Processing 3 (the frequency domain) compares the two methods.
 
@@ -217,7 +217,7 @@ $$\begin{bmatrix}a'\\ b'\end{bmatrix}
 = \begin{bmatrix}\cos\delta\phi & \sin\delta\phi\\ -\sin\delta\phi & \cos\delta\phi\end{bmatrix}
 \begin{bmatrix}a\\ b\end{bmatrix}$$
 
-This is a rotation by $\delta\phi$ in the $(a, b)$ plane. The right panel of Figure 5 shows it. The film's locus lies close to the unit circle, so the rotation looks like the locus sliding along the circle. The 800 nm end moves to positions turned by $\delta\phi = 10°$ and $30°$.
+This is a rotation by $\delta\phi$ in the $(a, b)$ plane. The right panel of Fig 5 shows it. The film's locus lies close to the unit circle, so the rotation looks like the locus sliding along the circle. The 800 nm end moves to positions turned by $\delta\phi = 10°$ and $30°$.
 
 Section 2 of Post 4 described how the measured pair $(\alpha, \beta)$ of a rotating-element instrument rotates by $2A_s$ because of the analyzer offset. The matrix has the same form. In a channeled instrument the retardance drift plays that role. What must be undone has moved from an angle to a retardance; the structure is unchanged.
 
@@ -260,7 +260,7 @@ The next post lifts the restriction of viewing the sample at one angle. The back
 - B. Zhang and B. Zhao, "Channeled spectropolarimetry: A review of technological evolution, algorithmic breakthroughs, and diversifying applications," *Opt. Lasers Eng.* **196**, 109421 (2026). A review of the twenty-six years since 1999.
 - V. Dembele, M. Jin, I. Choi, W. Chegal, D. Kim, "Interferometric snapshot spectro-ellipsometry," *Opt. Express* **26**, 1333 (2018), with the follow-up on calibration in *Curr. Opt. Photonics* **4**, 345 (2020). The interferometric branch and the wavelength-scale problem.
 - J. Wang, Q. Xu, L. Peng, J. Yang, H. Zhu, J. Zhu, Y. Shi, O. Zakharov, H. Jiang, M. Xu, J. Liu, S. Liu, "Snapshot Fourier ellipsometry: Pushing to sub-nanometer accuracy for high-throughput thin film metrology," *Adv. Sci. Instrum.* **1**, 100008 (2026). Accuracy and throughput of back-focal-plane snapshot ellipsometry, and the 3D-stacking background.
-- Seung Woo Lee, "Co-axial spectroscopic snapshot ellipsometry for micro-spot measurement using high-frequency modulation and selective detection of spectral signals," Ph.D. dissertation, Seoul National University, 2021.
-- Young Joon Kim, "Development of snapshot angle-resolved ellipsometry using a line-scan spectrograph and back focal plane spectral interference," Ph.D. dissertation, Seoul National University, 2025, Ch. 3. The extrema envelope method.
+- Seung Woo Lee, "Micro-spot co-axial spectroscopic snap-shot ellipsometry using high-frequency modulation and selective measurement of spectral signals," Ph.D. dissertation, Seoul National University, 2021.
+- Young Joon Kim, "Snapshot angle-resolved spectroscopic ellipsometry using line-scan spectrometer and back focal plane spectral interference," Ph.D. dissertation, Seoul National University, 2025, Ch. 3. The extrema envelope method.
 - Y. J. Kim, S. J. Lee, H. J. Pahk, "Snapshot angle-resolved channeled spectroscopic micro-ellipsometry for thin-film characterization," *Appl. Opt.* **64**, 3391 (2025), [doi:10.1364/AO.558576](https://doi.org/10.1364/AO.558576). The journal version of the dissertation.
 - N. E. Huang et al., "[The empirical mode decomposition and the Hilbert spectrum for nonlinear and non-stationary time series analysis](https://doi.org/10.1098/rspa.1998.0193)," *Proc. R. Soc. Lond. A* **454**, 903 (1998). The envelope-mean idea.

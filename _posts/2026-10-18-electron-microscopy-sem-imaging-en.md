@@ -46,11 +46,11 @@ _Fig 1. Schematic of three detector types in an SEM chamber (not to scale). Seco
 
 Energy is what separates them. As post 3 showed, secondary electrons sit below 50 eV, while most backscattered electrons keep an energy close to the incident one. A few tens of eV bends easily in a field of a few hundred volts; a few tens of keV barely notices the same field.
 
-The Everhart–Thornley (ET) detector exploits that difference. Mounted off to the side with a grid held near $+200$ V, it draws in secondary electrons regardless of the direction they left the specimen, as the orange curves in Figure 1 show. Collection efficiency is high as a result, and even electrons emitted away from the detector are captured.
+The Everhart–Thornley (ET) detector exploits that difference. Mounted off to the side with a grid held near $+200$ V, it draws in secondary electrons regardless of the direction they left the specimen, as the orange curves in Fig 1 show. Collection efficiency is high as a result, and even electrons emitted away from the detector are captured.
 
 Backscattered electrons, by contrast, travel straight, so only those heading toward the ET detector enter it. The share they deliver directly is small. Secondaries generated where backscattered electrons leave the specimen surface, or where they strike the pole piece and chamber walls, are drawn in as well, however. An ET signal is a mixture carrying substantial backscatter information.
 
-How do the collected electrons become a current signal? A few electrons of a few eV are far too weak to measure directly. The ET detector converts them to light and amplifies that. The front grid, a Faraday cage, can be biased anywhere from −50 to +250 V. Electrons passing it are accelerated again by the +10 to 12 kV on the scintillator and strike it, producing light. The light travels down a light guide to a photomultiplier tube (PMT), where it becomes a large current (Figure 2). In the end, the ET detector amplifies the signal by turning electrons into light and light back into electrons.
+How do the collected electrons become a current signal? A few electrons of a few eV are far too weak to measure directly. The ET detector converts them to light and amplifies that. The front grid, a Faraday cage, can be biased anywhere from −50 to +250 V. Electrons passing it are accelerated again by the +10 to 12 kV on the scintillator and strike it, producing light. The light travels down a light guide to a photomultiplier tube (PMT), where it becomes a large current (Fig 2). In the end, the ET detector amplifies the signal by turning electrons into light and light back into electrons.
 
 <img src="/assets/img/posts/electron-microscopy-sem-imaging/ext-everhart-thornley-detector.jpg" alt="Cross-section schematic of an ET detector with Faraday cage, scintillator, light guide and photomultiplier" width="700">
 _Fig 2. Cross-section schematic of an ET detector. Secondary electrons from the sample at lower right pass the Faraday cage (+200 V) and strike the scintillator (+10 kV); the light (hν) runs along the optical waveguide to the photocathode and dynodes of the photomultiplier at left, where it becomes a current. (Source: Emmanuel de Chambost (France), [Everhart-Thornley detector](https://commons.wikimedia.org/wiki/File:Everhart-Thornley_detector.JPG), public domain)_
@@ -96,7 +96,7 @@ The difficulty is that the two contrasts mix. Backscattered electrons also respo
 
 Split the ring in half and take the difference instead, and the compositional term cancels while the tilt term survives. Taking the sum and the difference from one detector to obtain separate compositional and topographic images is the standard way of reading BSE signals.
 
-In a real image the difference between the two contrasts is plain to see (Figure 4).
+In a real image the difference between the two contrasts is plain to see (Fig 4).
 
 <img src="/assets/img/posts/electron-microscopy-sem-imaging/ext-se-bse-comparison.jpg" alt="Secondary electron and backscattered electron images of the same area of a tin oxide varistor ceramic" width="760">
 _Fig 4. Secondary electron (left) and backscattered electron (right) images of the same area of a SnO₂ varistor ceramic. In the SE image the grain-boundary edges stand out bright; in the BSE image the same boundaries remain only as thin lines, and the triangular precipitate at upper left appears dark, apparently because its mean atomic number is lower than its surroundings. The slight brightness differences between grains appear to come from crystal orientation, which this post does not cover. (Source: Mateus Gallucci Masteghin & Marcelo Ornaghi Orlandi, [1516-1439-mr-1980-5373-MR-2016-0210-gf02](https://commons.wikimedia.org/wiki/File:1516-1439-mr-1980-5373-MR-2016-0210-gf02.jpg), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0))_
@@ -123,7 +123,7 @@ All three are the same trade among resolution, signal and depth of field. High-r
 
 A quiet assumption has run underneath everything so far: that electrons entering the specimen leave it somewhere. In a metal they drain to ground and cause no trouble. In an insulator?
 
-They accumulate at the surface. The field from that accumulated negative charge repels and deflects the beam that follows. Images bloom, streak, or shift bodily as the beam is thrown off (Figure 5). It is the first wall anyone imaging an insulator meets.
+They accumulate at the surface. The field from that accumulated negative charge repels and deflects the beam that follows. Images bloom, streak, or shift bodily as the beam is thrown off (Fig 5). It is the first wall anyone imaging an insulator meets.
 
 <img src="/assets/img/posts/electron-microscopy-sem-imaging/ext-charging-uncoated.jpg" alt="Charging artefacts in an SEM image of an uncoated red alga gemma" width="600">
 _Fig 5. SEM image of an uncoated gemma of the red alga Hildenbrandia rivularis. The horizontal streaks, the displaced scan lines and the washed-out bright patches are all traces of accumulated charge disturbing the beam and the signal. (Source: Smith609, [Hildenbrandia rivularis gemma SEM](https://commons.wikimedia.org/wiki/File:Hildenbrandia_rivularis_gemma_SEM.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0))_
@@ -137,11 +137,11 @@ _Fig 6. Total yield of SiO₂ (solid) and PMMA (dashed) from the universal yield
 
 The total yield rises at low voltage, peaks at a few hundred eV, and falls again. At low voltage the electron dumps its energy just below the surface and generates many escapable secondaries. At high voltage it penetrates deep, and the secondaries generated there cannot reach the surface. The escape-depth argument of post 3 carries straight over.
 
-The curve therefore crosses one twice, at a lower crossover $E_1$ and an upper crossover $E_2$. Between them $\sigma_T > 1$, more electrons leave than arrive, and the specimen charges positive. This is the shaded band in Figure 6. Outside them $\sigma_T < 1$ and the specimen charges negative.
+The curve therefore crosses one twice, at a lower crossover $E_1$ and an upper crossover $E_2$. Between them $\sigma_T > 1$, more electrons leave than arrive, and the specimen charges positive. This is the shaded band in Fig 6. Outside them $\sigma_T < 1$ and the specimen charges negative.
 
-The model curves of Figure 6 are the Lin–Joy universal yield curve with representative parameters. In this model the upper crossover comes out at 2.72 kV for $\mathrm{SiO_2}$ and 1.54 kV for PMMA. Reported measurements are about 3.0 kV for quartz and about 1.6 kV for PMMA, with wide scatter between methods and specimens.
+The model curves of Fig 6 are the Lin–Joy universal yield curve with representative parameters. In this model the upper crossover comes out at 2.72 kV for $\mathrm{SiO_2}$ and 1.54 kV for PMMA. Reported measurements are about 3.0 kV for quartz and about 1.6 kV for PMMA, with wide scatter between methods and specimens.
 
-Where does the usual 30 kV fall? At the arrow in Figure 6. For the $\mathrm{SiO_2}$ model, $\sigma_T$ is 0.32 there, so 68 % of the incoming electrons stay in the specimen. Even at 5 kV, 28 % stay. At 2 kV, by contrast, $\sigma_T$ is 1.20 and the specimen charges positive. That is why an insulator viewed at 30 kV blooms so quickly.
+Where does the usual 30 kV fall? At the arrow in Fig 6. For the $\mathrm{SiO_2}$ model, $\sigma_T$ is 0.32 there, so 68 % of the incoming electrons stay in the specimen. Even at 5 kV, 28 % stay. At 2 kV, by contrast, $\sigma_T$ is 1.20 and the specimen charges positive. That is why an insulator viewed at 30 kV blooms so quickly.
 
 What makes $E_2$ special is that it is stable. Drop slightly below it and the specimen charges positive, raising the surface potential, which recaptures secondary electrons and reduces the outgoing count until $\sigma_T$ returns to one. Rise slightly above and negative charging decelerates the incoming electrons, pulling their effective landing energy back toward $E_2$. Feedback acts in both directions, converging on $E_2$.
 
@@ -167,8 +167,8 @@ That covers reading signals emitted from a specimen surface. From the next post 
 - L. Reimer, *Scanning Electron Microscopy: Physics of Image Formation and Microanalysis*, 2nd ed., Springer, 1998, ch. 4–6 (angular dependence of secondary electron yield, detector efficiency).
 - J. Yoon, C. Yang, J. Kim and S. Lee, *Scanning Electron Microscopy and X-ray Microanalysis* (in Korean), 2005, ch. 4 (p. 86 depth-of-field estimate, pp. 87–88 structure and bias voltages of the E-T detector).
 - D. C. Joy and C. S. Joy, "Low voltage scanning electron microscopy," *Micron*, vol. 27, pp. 247–263, 1996 (total yield curves and the $E_2$ crossover).
-- Y. Lin and D. C. Joy, "A new examination of secondary electron yield data," *Surface and Interface Analysis*, vol. 37, pp. 895–900, 2005 (the universal yield curve used in Figure 6).
+- Y. Lin and D. C. Joy, "A new examination of secondary electron yield data," *Surface and Interface Analysis*, vol. 37, pp. 895–900, 2005 (the universal yield curve used in Fig 6).
 - H. Seiler, "Secondary electron emission in the scanning electron microscope," *Journal of Applied Physics*, vol. 54, pp. R1–R18, 1983 (standard account of secondary electron emission).
-- M. G. Masteghin and M. O. Orlandi, "Grain-Boundary Resistance and Nonlinear Coefficient Correlation for SnO₂-Based Varistors," *Materials Research*, CC BY 4.0. [SciELO article](https://www.scielo.br/j/mr/a/FQ79NmGxdhMqvxcWkb85F6h/?lang=en) (the SE and BSE images in Figure 4).
+- M. G. Masteghin and M. O. Orlandi, "Grain-Boundary Resistance and Nonlinear Coefficient Correlation for SnO₂-Based Varistors," *Materials Research*, CC BY 4.0. [SciELO article](https://www.scielo.br/j/mr/a/FQ79NmGxdhMqvxcWkb85F6h/?lang=en) (the SE and BSE images in Fig 4).
 - [SEM Detectors: Secondary vs Backscattered Electrons, Tescan](https://tescan.com/news/sem-detectors-secondary-backscattered-electrons) (comparison of detector types).
 - [Different Types of SEM Imaging — BSE and Secondary Electron Imaging, AZoM](https://www.azom.com/article.aspx?ArticleID=14309) (worked examples of topographic and compositional contrast; article supplied by Thermo Fisher Scientific Phenom-World).

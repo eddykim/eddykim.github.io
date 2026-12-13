@@ -51,7 +51,7 @@ The subscript 0 denotes the first component of the Stokes vector, the total inte
 <img src="/assets/img/posts/ellipsometer-oblique-rotating-element/ext-ellipsometer-laas.jpg" alt="A variable-angle ellipsometer with two arms on a circular rail" width="720">
 _Figure 2. A variable-angle ellipsometer (PEM-based instrument). Two arms face each other across the sample stage, mounted on a circular rail. One arm is the polarization state generator and the other the polarization state analyzer; moving them along the rail changes the angle of incidence. (Source: Guillaume Paumier (user:guillom), [Ellipsometer at LAAS](https://commons.wikimedia.org/wiki/File:Ellipsometer_at_LAAS.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0))_
 
-Figure 2 shows a real variable-angle ellipsometer. The PSG and PSA of figure 1 appear as the two arms, and the sample sits on the stage between them.
+Fig 2 shows a real variable-angle ellipsometer. The PSG and PSA of figure 1 appear as the two arms, and the sample sits on the stage between them.
 
 ## 2. How Can a Detector That Reads One Intensity Measure Polarization?
 
@@ -81,9 +81,9 @@ $$\Psi = -A, \qquad \Delta = -2P + 90°$$
 Here $P$ and $A$ are the polarizer and analyzer azimuths read at extinction. Several $(P, A)$ combinations give extinction, and they are sorted into zones; the equation above holds in the zone with $-A > 0$. By this equation, $\Psi$ and $\Delta$ come straight off the dials. No Fourier analysis, no intensity calibration, no detector linearity is required. Judging darkness is something the human eye can do unaided, which is how Drude was able to build an ellipsometer some 130 years ago.
 
 <img src="/assets/img/posts/ellipsometer-oblique-rotating-element/ext-nbs1963-null-ellipsometer.jpg" alt="Layout of a PCSA null ellipsometer from a 1963 NBS paper" width="720">
-_Figure 4. Layout of a PCSA null ellipsometer from a 1963 paper of the US National Bureau of Standards (NBS). Light from the source passes a monochromatic filter, and a polarizer and compensator make it elliptically polarized before it reaches the sample. When the reflected light is linearly polarized, the analyzer extinguishes it, and a photometer connected to a photocell shows whether the intensity is essentially zero. (Source: F. L. McCrackin et al., J. Res. NBS 67A, 363 (1963), Figure 5, public domain, [NIST original](https://nvlpubs.nist.gov/nistpubs/jres/67A/jresv67An4p363_A1b.pdf), cropped and border trimmed)_
+_Figure 4. Layout of a PCSA null ellipsometer from a 1963 paper of the US National Bureau of Standards (NBS). Light from the source passes a monochromatic filter, and a polarizer and compensator make it elliptically polarized before it reaches the sample. When the reflected light is linearly polarized, the analyzer extinguishes it, and a photometer connected to a photocell shows whether the intensity is essentially zero. (Source: F. L. McCrackin et al., J. Res. NBS 67A, 363 (1963), Fig 5, public domain, [NIST original](https://nvlpubs.nist.gov/nistpubs/jres/67A/jresv67An4p363_A1b.pdf), cropped and border trimmed)_
 
-Figure 4 shows the actual parts of a hand-read null ellipsometer. The polarizer and compensator sit on the source side, the analyzer and photocell on the detector side, and the polarizer and analyzer angles are adjusted in turn until the meter needle approaches zero.
+Fig 4 shows the actual parts of a hand-read null ellipsometer. The polarizer and compensator sit on the source side, the analyzer and photocell on the detector side, and the polarizer and analyzer angles are adjusted in turn until the meter needle approaches zero.
 
 Four $(P, A)$ combinations satisfy the null condition, two for each of $C = \pm 45°$. Measuring all four zones and averaging cancels alignment errors in the components. This is four-zone averaging. Because the method never uses an absolute intensity, only the judgment of zero or not zero, null ellipsometry is still regarded as the most accurate approach.
 
@@ -184,7 +184,7 @@ Taken separately the three methods look like different instruments, but set thei
 <img src="/assets/img/posts/ellipsometer-oblique-rotating-element/en/fig5-waveform-comparison.png" alt="Detected intensity and harmonic content for three methods" width="780">
 _Figure 7. One sample (SiO$$_2$$ 100 nm / Si at $75°$ incidence) measured three ways. Left, the detected intensity over one modulation cycle; right, the normalized Fourier coefficient magnitudes of that waveform. RAE shows a bar at $2\omega$ only and RCE at $2\omega$ and $4\omega$, while PME shows $\omega$ and $2\omega$ plus a residual $3\omega$ component._
 
-Figure 7 shows this. For a single sample ($\Psi = 41.2°$, $\Delta = 60.4°$) the waveforms of all three methods were computed and their harmonic content placed side by side. The sample's $\Psi$ and $\Delta$ come from the scattering matrix method of Ellipsometry Foundations post 3. RAE raises a single bar at $2\omega$. RCE raises two, at $2\omega$ and $4\omega$. PME sits mainly at $\omega$ and $2\omega$ but keeps a non-negligible bar at $3\omega$; the higher-order Bessel terms of section 6 show up in the figure as expected.
+Fig 7 shows this. For a single sample ($\Psi = 41.2°$, $\Delta = 60.4°$) the waveforms of all three methods were computed and their harmonic content placed side by side. The sample's $\Psi$ and $\Delta$ come from the scattering matrix method of Ellipsometry Foundations post 3. RAE raises a single bar at $2\omega$. RCE raises two, at $2\omega$ and $4\omega$. PME sits mainly at $\omega$ and $2\omega$ but keeps a non-negligible bar at $3\omega$; the higher-order Bessel terms of section 6 show up in the figure as expected.
 
 | Method | Modulation | Frequencies | What it can measure |
 | --- | --- | --- | --- |
@@ -218,7 +218,7 @@ First, ellipsometer designs are separated by what they cannot measure rather tha
 
 Second, the exchange between accuracy and time determines the configuration. Null ellipsometry declines to trust the detector and pays by hunting for angles at every wavelength; the photometric methods trust the intensity reading and are fast. Why detector nonlinearity and calibration matter so much in rotating-element instruments is the other face of that exchange.
 
-Third, the methods differ in appearance but not in structure. All three modulate, extract Fourier coefficients and read $\Psi$ and $\Delta$. Only the modulation frequencies differ: $2\omega$ for RAE, $2\omega$ and $4\omega$ for RCE, and $\omega$ and $2\omega$ for PME. Figure 7 shows that for one and the same sample the harmonic bars stand in different places.
+Third, the methods differ in appearance but not in structure. All three modulate, extract Fourier coefficients and read $\Psi$ and $\Delta$. Only the modulation frequencies differ: $2\omega$ for RAE, $2\omega$ and $4\omega$ for RCE, and $\omega$ and $2\omega$ for PME. Fig 7 shows that for one and the same sample the harmonic bars stand in different places.
 
 [Post 2](/en/posts/ellipsometer-components/) examines the components that make up this chain one by one: how polarizers, retarders and photoelastic modulators work, what limits each of them carries, and how the achromatic/chromatic split seen at the end of this post turns into constraints on component choice.
 

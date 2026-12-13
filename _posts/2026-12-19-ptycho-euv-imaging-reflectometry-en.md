@@ -30,19 +30,19 @@ The source is available too. A femtosecond laser focused into a gas produces EUV
 
 Why reflection rather than transmission? EUV light does not get far into matter. The distance over which the intensity falls by $1/e$ is called the penetration depth, and it is computed as $\lambda/4\pi\beta$. Here $\lambda$ is the wavelength. At 29.3 nm it is 28 nm for both SiO$_2$ and Si$_3$N$_4$, and 274 nm for Si. These values are distances along the light path. Because the light enters the surface obliquely, the depth measured normal to the surface is smaller.
 
-A wafer cannot be seen through. Reflection, on the other hand, uses this short depth to pick up only the top few tens of nanometres. That is exactly the depth thin-film metrology cares about. Figure 1 shows the instrument of Tanksalvala et al.
+A wafer cannot be seen through. Reflection, on the other hand, uses this short depth to pick up only the top few tens of nanometres. That is exactly the depth thin-film metrology cares about. Fig 1 shows the instrument of Tanksalvala et al.
 
 <img src="/assets/img/posts/ptycho-euv-imaging-reflectometry/ext-tanksalvala2021-setup.jpg" alt="Layout of the EUV imaging reflectometer, the sample structure, phase reconstructions before and after improvements, a wide-field amplitude reconstruction, and reflectivity and reflection phase curves for several materials" width="950">
 _Fig 1. Phase-sensitive EUV imaging reflectometer. (A) Multilayer and ellipsoidal mirrors bring the beam to the sample at a glancing angle; sample and detector rotate in a θ-2θ geometry. (B, C) Phase reconstructions before and after improvements (including the tilted-plane correction). (D) Wide-field amplitude reconstruction. (E, F) Reflectivity and reflection phase of several materials at 30 nm. Source: M. Tanksalvala et al., Science Advances 7, eabd9667 (2021), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)_
 
-In Figure 1(A) the beam meets the surface at a few tens of degrees. In this post, as in Tanksalvala et al., the angle is measured from the surface: the grazing angle $\theta$. The ellipsometry series measured from the normal, so take care.
+In Fig 1(A) the beam meets the surface at a few tens of degrees. In this post, as in Tanksalvala et al., the angle is measured from the surface: the grazing angle $\theta$. The ellipsometry series measured from the normal, so take care.
 
-Why such a glancing angle? EUV reflectivity drops quickly as the beam approaches normal incidence. Figure 2 shows the calculation.
+Why such a glancing angle? EUV reflectivity drops quickly as the beam approaches normal incidence. Fig 2 shows the calculation.
 
 <img src="/assets/img/posts/ptycho-euv-imaging-reflectometry/en/fig2-reflectivity.png" alt="s-polarized reflectivity and reflection phase of Si, Si with native oxide, SiO2 and Si3N4 at 29.3 nm as functions of grazing angle" width="950">
 _Fig 2. Computed s-polarized reflectivity and reflection phase at 29.3 nm. Between 21° and 25° the values separate strongly by material._
 
-Si reflects 77 % at a grazing angle of 15°, but only 9 % at 25° and 1 % at 40°. Adding 1.5 nm of native oxide changes the reflectivity at 21° from 35 % to 23 %. So 1.5 nm of film moves the reflectivity by 12 percentage points. This is why EUV reflection is so sensitive to thin films. The curves agree in magnitude and shape with Figure 1(E, F).
+Si reflects 77 % at a grazing angle of 15°, but only 9 % at 25° and 1 % at 40°. Adding 1.5 nm of native oxide changes the reflectivity at 21° from 35 % to 23 %. So 1.5 nm of film moves the reflectivity by 12 percentage points. This is why EUV reflection is so sensitive to thin films. The curves agree in magnitude and shape with Fig 1(E, F).
 
 These calculated values cannot be taken at face value, however. The Henke tables were built for 50–30,000 eV, and 29.3 nm (42 eV) lies below that range, so their accuracy is reduced. The CXRO database has since replaced Si and Al in this range with measured values. But oxides and nitrides are synthesised from elemental values and are less accurate. Real measurements, like those of Tanksalvala et al., take the measured values as the reference. The numbers here are calculations that show trends.
 
@@ -62,7 +62,7 @@ How does this show up in the reconstructed image? Pixel size is the inverse of t
 
 ### Tilted-Plane Correction
 
-The trouble is that the equation above holds only near the centre. Towards the edge of the detector, $q_x$ is no longer proportional to $u$. Figure 3 shows the exact mapping at 22° for a detector NA of 0.2.
+The trouble is that the equation above holds only near the centre. Towards the edge of the detector, $q_x$ is no longer proportional to $u$. Fig 3 shows the exact mapping at 22° for a detector NA of 0.2.
 
 <img src="/assets/img/posts/ptycho-euv-imaging-reflectometry/en/fig3-geometry.png" alt="Layout of incident beam, specular beam and detector in reflection ptychography, and the curved grid of surface spatial frequencies received by the detector pixels" width="950">
 _Fig 3. Geometry of reflection ptychography (left) and the surface spatial frequencies received by the detector pixels at 22° (right). The grey square is the extent of the uniform grid used in reconstruction._
@@ -71,7 +71,7 @@ The blue lines on the right are the rows and columns of detector pixels. The squ
 
 How can this bent grid be straightened? Before reconstruction, compute where each point of a uniform grid lands on the detector, and interpolate the measured intensity there. This is called the tilted-plane correction.
 
-Points that fall off the detector have no data, so those cells are left free in the reconstruction. In Figure 3 they are the left strip of the grey square outside the blue grid. At 22° and NA 0.2 they make up 21 % of the uniform grid. On the right, conversely, the detector receives spatial frequencies beyond the uniform grid, which the reconstruction cannot use.
+Points that fall off the detector have no data, so those cells are left free in the reconstruction. In Fig 3 they are the left strip of the grey square outside the blue grid. At 22° and NA 0.2 they make up 21 % of the uniform grid. On the right, conversely, the detector receives spatial frequencies beyond the uniform grid, which the reconstruction cannot use.
 
 ### Reconstruction with and without Correction
 
@@ -80,17 +80,17 @@ How much does the correction matter? The same test pattern was reconstructed thr
 <img src="/assets/img/posts/ptycho-euv-imaging-reflectometry/en/fig4-tilted-plane.png" alt="Phase of the true sample and of reconstructions with and without tilted-plane correction, the phase-step bias versus detector oversampling, and reconstruction error versus detector NA" width="950">
 _Fig 4. Reconstructed phase from reflection ptychography at 22° (top); without correction it fails. Bottom left: bias that intensity interpolation in the correction leaves in region phase steps, shrinking as the detector is sampled more finely. Bottom right: reconstruction error versus NA._
 
-At NA 0.2 the corrected reconstruction has an error of 0.059 and the uncorrected one 0.69. Without correction, structures slide along the incidence direction and the phase is scrambled, as in the top right of Figure 4.
+At NA 0.2 the corrected reconstruction has an error of 0.059 and the uncorrected one 0.69. Without correction, structures slide along the incidence direction and the phase is scrambled, as in the top right of Fig 4.
 
 The bottom-right panel varies the NA, with the test pattern kept the same in pixel units. The corrected error stays at 0.055–0.069 regardless of NA. The uncorrected error grows from 0.14 at NA 0.05 to 0.34 at 0.10 and 0.69 at 0.20.
 
 Why does the linear approximation fail even at small NA? The relative size of the nonlinear term at the edge works out to roughly $\mathrm{NA}\cot\theta/2$. Here NA is the numerical aperture of the detector. The smaller the grazing angle, the larger $\cot\theta$ becomes. At 22°, $\cot\theta = 2.5$, so even at NA 0.05 the edge frequencies are off by 6 %. With a 32-pixel half-width, that is a shift of about two pixels. In reflection ptychography, the tilted-plane correction is not optional.
 
-Tanksalvala et al. likewise reported that an exact correction including all three sample rotation angles was critical to image quality. In Figure 1, the distorted image in (B) is before the correction and (C) is after. (C) also includes the total variation (TV) regularization of [post 1](/posts/ptycho-computational-imaging-inverse-problem/). Total variation regularization penalizes the sum of absolute differences between neighbouring pixels, which preserves edges that break like steps.
+Tanksalvala et al. likewise reported that an exact correction including all three sample rotation angles was critical to image quality. In Fig 1, the distorted image in (B) is before the correction and (C) is after. (C) also includes the total variation (TV) regularization of [post 1](/posts/ptycho-computational-imaging-inverse-problem/). Total variation regularization penalizes the sum of absolute differences between neighbouring pixels, which preserves edges that break like steps.
 
 ### Bias Left by Intensity Interpolation
 
-Correction is not the end of the story. Metrology cares less about whether the image looks plausible than about whether region averages are accurate. How accurate are the region averages from corrected data? The bottom-left panel of Figure 4 shows how far the region phase step departs from the truth after reconstruction from corrected, noise-free data with a known probe. The region phase step is defined in section 3. With detector pixels at the same spacing as the reconstruction grid, a bias of 0.04–0.11 rad remains at 22–40°.
+Correction is not the end of the story. Metrology cares less about whether the image looks plausible than about whether region averages are accurate. How accurate are the region averages from corrected data? The bottom-left panel of Fig 4 shows how far the region phase step departs from the truth after reconstruction from corrected, noise-free data with a known probe. The region phase step is defined in section 3. With detector pixels at the same spacing as the reconstruction grid, a bias of 0.04–0.11 rad remains at 22–40°.
 
 The cause is the intensity interpolation. A sharp-edged probe pupil gives the diffraction intensity sharp edges too, and cubic interpolation fails near them. Unlike noise, this error lands on the same side however many times one measures. Sampling the detector twice as finely cuts the bias to 0.006–0.02 rad, and four times as finely to 0.002 rad or less. An accurate correction needs a detector finer than the reconstruction itself requires. All calculations from section 3 on use the fourfold detector.
 
@@ -112,7 +112,7 @@ $$ \Delta\varphi_{\text{height}} = 2k h \sin\theta = \frac{4\pi h \sin\theta}{\l
 
 The factor 2 is there because the light goes down and comes back up. At 29.3 nm and 25°, a height of 2 Å gives 0.036 rad. Bringing the phase noise down to around 0.01 rad makes ångström heights visible, and the axial precision of 2 Å reported by Tanksalvala et al. is of this order.
 
-The other is the reflection phase of the layer stack. Where nitride and oxide are stacked, reflections from the top surface and from the buried interfaces interfere. The result is a phase that depends on material and thickness, as in the right of Figure 2. This is computed with Rouard's method from [Ellipsometry Foundations 3](/posts/ellipsometry-thin-film-multilayer-reflectance/). On the X-ray side it is known as Parratt's (1954) recursion. It starts at the bottom interface and folds the reflection coefficient upward one layer at a time. Here every region is referred to a common plane, the top of the substrate. This puts height differences and stack phases into one expression together.
+The other is the reflection phase of the layer stack. Where nitride and oxide are stacked, reflections from the top surface and from the buried interfaces interfere. The result is a phase that depends on material and thickness, as in the right of Fig 2. This is computed with Rouard's method from [Ellipsometry Foundations 3](/posts/ellipsometry-thin-film-multilayer-reflectance/). On the X-ray side it is known as Parratt's (1954) recursion. It starts at the bottom interface and folds the reflection coefficient upward one layer at a time. Here every region is referred to a common plane, the top of the substrate. This puts height differences and stack phases into one expression together.
 
 ### Measurement Flow and Results
 
@@ -141,7 +141,7 @@ Take three unknowns for the structure: the nitride thickness, the oxide thicknes
 
 Is it? As in [post 1](/posts/ptycho-computational-imaging-inverse-problem/), having more measurements than unknowns does not make a problem easy. What matters is how differently the measurements see different directions in the space of unknowns. The tool for this is the Fisher information matrix. Let $J$ be the Jacobian of the measurements with respect to the unknowns, and $\sigma$ the measurement noise. From these two, form the information matrix $F = J^{\mathsf T}J/\sigma^2$. The diagonal of $F^{-1}$ is then a lower bound: no unbiased estimate can have a smaller variance. This is called the Cramér–Rao lower bound.
 
-The noise $\sigma$ was set for each angle from the spread of the three noise draws in Figure 5. With the same noise, actual fits were also run. Least squares was solved from 20 starting points, and the solution with the lowest cost was kept.
+The noise $\sigma$ was set for each angle from the spread of the three noise draws in Fig 5. With the same noise, actual fits were also run. Least squares was solved from 20 starting points, and the solution with the lowest cost was kept.
 
 <img src="/assets/img/posts/ptycho-euv-imaging-reflectometry/en/fig6-fit.png" alt="Confidence ellipses and fit results for nitride thickness and density factor using amplitude ratio only, phase step only and both, for narrow and wide angle ranges" width="950">
 _Fig 6. 1σ confidence ellipses (information matrix) for nitride thickness and density, with the actual fits. Over a narrow angle range the amplitude ratio alone ties the two together._
@@ -184,7 +184,7 @@ _Fig 7. Pixel-wise phase and log amplitude of a 13.5 nm transmission reconstruct
 
 In the centre panel, pixels of different thickness line up on one straight line per material. The slope of each line is the scattering quotient, and the dashed lines are the tabulated values. The median pixel ratios are 2.88 for Si$_3$N$_4$, 2.03 for SiO$_2$ and $-0.10$ for Al, in agreement with the tables. The reconstruction error was 0.005.
 
-Why leave a vacuum strip? The lines pass through the origin only after the scale, global phase and phase ramp of the reconstruction have been set so that the vacuum region transmits exactly 1. Multiply the same reconstruction by an arbitrary complex constant, and the lines leave the origin, as on the right of Figure 7. The ratios then become 0.85, 0.47 and $-0.91$, which are meaningless. Just as the substrate served as the reference in reflection, vacuum is the reference in transmission. This is the source of a practical rule: when designing the sample, leave an empty hole in the field of view.
+Why leave a vacuum strip? The lines pass through the origin only after the scale, global phase and phase ramp of the reconstruction have been set so that the vacuum region transmits exactly 1. Multiply the same reconstruction by an arbitrary complex constant, and the lines leave the origin, as on the right of Fig 7. The ratios then become 0.85, 0.47 and $-0.91$, which are meaningless. Just as the substrate served as the reference in reflection, vacuum is the reference in transmission. This is the source of a practical rule: when designing the sample, leave an empty hole in the field of view.
 
 Eschen et al. reported that the materials separated cleanly only when the model also allowed the probe to drift during the scan. The mixed states of [post 7](/posts/ptycho-position-correction-mixed-states/) treat the probe as several modes that are reconstructed together. Their method added orthogonal probe relaxation, which lets the probe vary slightly from position to position, to these mixed states. The probe here was fixed, so that effect is not covered.
 

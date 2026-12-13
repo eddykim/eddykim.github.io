@@ -22,7 +22,7 @@ This series starts from the gap between wavelength and resolution. The history o
 - How short is an electron's wavelength, and what sets it? (sections 2 and 3)
 - If the wavelength is eighty times smaller than the spacing between atoms, why can we barely see atoms? (sections 4 and 5)
 - Why are there several kinds of electron gun, and how does one choose? (section 6)
-- Why must the specimen sit in a vacuum? (section 7)
+- Why must the specimen sit in a vacuum? (section 6)
 - Why can a lens made of magnetic field never be concave? ([post 2](/en/posts/electron-microscopy-electron-optics/))
 - If the beam is 1 nm wide, can you see 1 nm detail? ([post 3](/en/posts/electron-microscopy-beam-specimen-interaction/))
 - Why do electron micrographs look three-dimensional in black and white? (post 4)
@@ -123,9 +123,11 @@ Electron optics has no such concave element. Scherzer proved in 1936 that an ele
 
 Post 2 sets up that balance, derives the optimum aperture angle and the resolution it implies, goes through Scherzer's four conditions one by one, and explains what an aberration corrector does to sidestep the theorem.
 
-## 6. How does one choose an electron gun?
+## 6. What else is needed besides wavelength and lens?
 
 With a short wavelength and a good lens, does an image appear? Not yet. Talking only about resolution misses something: forming an image requires enough electrons to arrive.
+
+### How does one choose an electron gun?
 
 A scanning instrument focuses electrons onto a single point on the specimen and counts the signal leaving that point. The smaller the point, the fewer electrons inside it, and a weak signal drowns in noise. A TEM, which floods the whole specimen at once, is no better off: the more the image is magnified, the fewer electrons land on each detector pixel. Either way, resolution without signal produces no image. This is why the quantity that matters for an electron source is not total current but brightness.
 
@@ -147,9 +149,9 @@ Cold field emission for everything, then? There is a price. A thermionic gun ope
 
 Does high brightness mean many electrons? Not necessarily. Brightness is current per unit area per unit solid angle, so a cold field emitter, whose emitting area is extremely small, ranks highest in brightness while falling short of a thermionic gun in total current. That is why Schottky field emission is preferred for analytical work in the SEM, where a wide field must be scanned quickly or enough X-rays generated. In the end, an electron gun is chosen by trading brightness against total current, stability and cost.
 
-## 7. Why must an electron microscope sit in a vacuum?
+### Why must an electron microscope sit in a vacuum?
 
-The previous section noted that a field emission gun needs ultra-high vacuum. Yet the whole column of an electron microscope is evacuated, not just the gun. Why?
+It was noted above that a field emission gun needs ultra-high vacuum. Yet the whole column of an electron microscope is evacuated, not just the gun. Why?
 
 Being charged, electrons scatter readily off gas molecules. The mean free path of a gas, the average distance a molecule travels between collisions with other molecules, is
 

@@ -39,7 +39,7 @@ Three such pairs always exist. The first is the object multiplied by a constant 
 <img src="/assets/img/posts/ptycho-phase-problem-iterative-retrieval/en/fig2-trivial-ambiguities.png" alt="The original object, a translated copy, and its twin image, with their identical diffraction intensity" width="850">
 _Fig 2. The original, the translated copy and the twin image look different, yet the diffraction intensity on the right (log scale) is the same for all three._
 
-In Fig. 2 the first three objects differ in position and orientation, but their diffraction intensity is identical. This matters when results are evaluated. A reconstruction that comes out flipped or shifted is not wrong. Every error in this post is measured after aligning translation, twin image, and global phase. When the author first ran these computations, the alignment was left out, and runs that had found the twin image exactly were tallied as failures with an error of 0.2. Alignment is a necessity in evaluation, not an option.
+In Fig 2 the first three objects differ in position and orientation, but their diffraction intensity is identical. This matters when results are evaluated. A reconstruction that comes out flipped or shifted is not wrong. Every error in this post is measured after aligning translation, twin image, and global phase. When the author first ran these computations, the alignment was left out, and runs that had found the twin image exactly were tallied as failures with an error of 0.2. Alignment is a necessity in evaluation, not an option.
 
 ## 2. Why Is the Answer Not Unique in One Dimension?
 
@@ -48,7 +48,7 @@ Once the trivial ambiguities are set aside, is the answer unique? Not in one dim
 <img src="/assets/img/posts/ptycho-phase-problem-iterative-retrieval/en/fig3-1d-counterexample.png" alt="Two 1D signals with the same support and the same autocorrelation" width="800">
 _Fig 3. In 1D, two non-trivially different signals (left) have the same autocorrelation (right) and therefore the same intensity._
 
-The example is from Shechtman and colleagues. $u = [1, 0, -2, 0, -2]$ and $v = [1-\sqrt{3}, 0, 1, 0, 1+\sqrt{3}]$ have the same length and the same nonzero positions. Neither can be obtained from the other by shifting, flipping, or changing sign. Yet both have the autocorrelation $[-2, 0, 2, 0, 9, 0, 2, 0, -2]$. A direct calculation gives agreement to the last decimal place, which is why the two curves on the right of Fig. 3 coincide.
+The example is from Shechtman and colleagues. $u = [1, 0, -2, 0, -2]$ and $v = [1-\sqrt{3}, 0, 1, 0, 1+\sqrt{3}]$ have the same length and the same nonzero positions. Neither can be obtained from the other by shifting, flipping, or changing sign. Yet both have the autocorrelation $[-2, 0, 2, 0, 9, 0, 2, 0, -2]$. A direct calculation gives agreement to the last decimal place, which is why the two curves on the right of Fig 3 coincide.
 
 Polynomials explain why. The $z$-transform of a 1D signal is a polynomial in $z$, and a polynomial in one variable always factors into linear terms. Pick one factor, flip its root to the other side of the unit circle, and a different signal with the same magnitude spectrum appears. More factors mean more such partners. So in 1D the intensity alone usually does not determine the signal.
 
@@ -60,7 +60,7 @@ A unique answer requires enough measurements. How finely must the diffraction pa
 
 Start by counting. If the object fits inside $s \times s$ pixels and is complex, there are $2s^2$ unknowns. The diffraction pattern supplies $N \times N$ intensities, that is, $N^2$ real numbers. So at least $N^2 \ge 2s^2$ is needed. The area of the computational box divided by the area of the support the object occupies is called the oversampling ratio $\sigma$. In terms of this ratio, $\sigma \ge 2$ is a necessary condition. A real object has half as many unknowns, but its intensity is also centrosymmetric, which halves the independent measurements. So the conclusion is the same.
 
-Sampling theory gives a stricter criterion. Rodenburg and Maiden put it this way. Intensity is amplitude squared, so the fastest fringe in the amplitude becomes a fringe twice as fast in the intensity. In real space it is the same statement. As the left of Fig. 4 shows, the autocorrelation is twice as wide as the object in each direction. To sample the intensity at the Nyquist rate (see [Metrology Image Processing 1](/en/posts/imgproc-sampling-noise-model/)), the object must fit within half the computational box along each axis, which is $\sigma \ge 4$ in area. The uniqueness result summarized by Shechtman and colleagues likewise says that $2s-1$ samples per axis suffice.
+Sampling theory gives a stricter criterion. Rodenburg and Maiden put it this way. Intensity is amplitude squared, so the fastest fringe in the amplitude becomes a fringe twice as fast in the intensity. In real space it is the same statement. As the left of Fig 4 shows, the autocorrelation is twice as wide as the object in each direction. To sample the intensity at the Nyquist rate (see [Metrology Image Processing 1](/en/posts/imgproc-sampling-noise-model/)), the object must fit within half the computational box along each axis, which is $\sigma \ge 4$ in area. The uniqueness result summarized by Shechtman and colleagues likewise says that $2s-1$ samples per axis suffice.
 
 What happens in between, for $2 < \sigma < 4$? The object size was varied, with eight random starts for each size.
 
@@ -74,7 +74,7 @@ _Fig 4. The autocorrelation is twice the size of the object (left, an example at
 | 3.16 | 8/8 | 8/8 | 8/8 | 8/8 |
 | 4.00 | 8/8 | 8/8 | 8/8 | 8/8 |
 
-At $\sigma = 2.12$ not a single run succeeded, even with five times as many iterations. At 2.56 every run failed at 600 iterations, but at 3000 the real object was found 7 times out of 8 and the complex object 4 times. In this test every run succeeded from 3.16 on. This is why the curves on the right of Fig. 4 drop to the floor near σ = 2.
+At $\sigma = 2.12$ not a single run succeeded, even with five times as many iterations. At 2.56 every run failed at 600 iterations, but at 3000 the real object was found 7 times out of 8 and the complex object 4 times. In this test every run succeeded from 3.16 on. This is why the curves on the right of Fig 4 drop to the floor near σ = 2.
 
 What does this result tell us? The counting criterion $\sigma \ge 2$ only says whether an answer can exist. It does not say whether an algorithm can find that answer. Close to the boundary, the path to the answer narrows sharply. That is why twofold sampling per axis ($\sigma \approx 4$) is recommended in practice.
 
@@ -91,7 +91,7 @@ So the two constraints can be enforced in turn. Gerchberg and Saxton did this wh
 <img src="/assets/img/posts/ptycho-phase-problem-iterative-retrieval/en/fig5-er-loop.png" alt="Loop diagram of the ER algorithm" width="700">
 _Fig 5. Gerchberg–Saxton and ER fit the real-space estimate to the magnitude constraint in Fourier space and to the support constraint in real space, in turn._
 
-One turn of the loop in Fig. 5 goes as follows. Fourier transform the current estimate $g$, then replace the magnitude with the measurement while keeping the phase. Transform back, and something will now sit outside the support. Set it to zero. For a real object, set negative values to zero too. Repeat. Both steps are projections. Each moves the current point to the nearest point that satisfies one constraint. Write the modulus projection, which matches the magnitude, as $P_m$, and the support projection, which cuts to the support, as $P_s$. Then ER is one line.
+One turn of the loop in Fig 5 goes as follows. Fourier transform the current estimate $g$, then replace the magnitude with the measurement while keeping the phase. Transform back, and something will now sit outside the support. Set it to zero. For a real object, set negative values to zero too. Repeat. Both steps are projections. Each moves the current point to the nearest point that satisfies one constraint. Write the modulus projection, which matches the magnitude, as $P_m$, and the support projection, which cuts to the support, as $P_s$. Then ER is one line.
 
 $$ g_{k+1} = P_s \, P_m \, g_k $$
 
@@ -106,7 +106,7 @@ And it shares the weakness of gradient descent. On a non-convex objective it sto
 <img src="/assets/img/posts/ptycho-phase-problem-iterative-retrieval/en/fig6-er-vs-hio.png" alt="Error versus iteration for ER and HIO, and reconstructions after 600 iterations" width="900">
 _Fig 6. The ER error stalls near 0.19, while the HIO error wanders before reaching the answer (here, the twin); left, error curves, right, reconstructions after 600 iterations._
 
-The red curve on the left of Fig. 6 is ER. For the real object, the ER error falls quickly from 0.61 after one iteration to 0.28 after 10 and 0.19 after 50, then stops. After 600 iterations it is still 0.185. Out of eight random starts, none reached the answer. This is stagnation. The guarantee that the mismatch never increases does not mean the iteration reaches the answer. The error stops growing, but it need not reach zero.
+The red curve on the left of Fig 6 is ER. For the real object, the ER error falls quickly from 0.61 after one iteration to 0.28 after 10 and 0.19 after 50, then stops. After 600 iterations it is still 0.185. Out of eight random starts, none reached the answer. This is stagnation. The guarantee that the mismatch never increases does not mean the iteration reaches the answer. The error stops growing, but it need not reach zero.
 
 ## 5. How Can the Iteration Escape Stagnation?
 
@@ -120,7 +120,7 @@ Here $S$ is the support, $$g'_k$$ is the output after replacing the magnitude wi
 
 Inside the support it matches ER. The difference is outside. ER erases the outside every time and forgets it, whereas HIO remembers the previous input and subtracts the output from it. If the output keeps appearing outside, the input at that point keeps accumulating in the opposite direction until it pushes the output out. In Fienup's comparison, the algorithm that reduced the error most was HIO with $\beta$ close to 1.
 
-The blue curve in Fig. 6 is HIO. For the first 50 iterations its error is actually larger than ER's and fluctuates. It then falls to 0.014 at 100 iterations and 0.0018 at 200, reaching $4 \times 10^{-4}$ at 600. The reconstruction on the right is flipped. HIO found the twin image, which, as Section 1 explained, is a correct answer indistinguishable from the original by measurement. HIO succeeded from all eight random starts. It scored 8/8 for the real object and for a complex object with both amplitude and phase alike, while ER scored 0/8 on both.
+The blue curve in Fig 6 is HIO. For the first 50 iterations its error is actually larger than ER's and fluctuates. It then falls to 0.014 at 100 iterations and 0.0018 at 200, reaching $4 \times 10^{-4}$ at 600. The reconstruction on the right is flipped. HIO found the twin image, which, as Section 1 explained, is a correct answer indistinguishable from the original by measurement. HIO succeeded from all eight random starts. It scored 8/8 for the real object and for a complex object with both amplitude and phase alike, while ER scored 0/8 on both.
 
 Since the HIO input is not an object estimate, its error does not fall smoothly. Fienup therefore compared algorithms by appending a few ER iterations after the HIO iterations before reading the error. Alternating a few dozen HIO iterations with one ER iteration is still common practice. ER cannot escape stagnation, but it is good at polishing an answer once one is nearby.
 
@@ -164,7 +164,7 @@ So far the measurement has been perfect. What about real measurements that count
 <img src="/assets/img/posts/ptycho-phase-problem-iterative-retrieval/en/fig8-noise.png" alt="Reconstruction error versus total photon count, and amplitude and phase of the reconstructions" width="900">
 _Fig 8. The reconstruction collapses quickly as photons drop; a single pattern has no other measurement to compensate (left, median error over 6 runs; right, amplitude and phase of the best run's reconstructions). The complex object's amplitude is cameraman and its phase is astronaut._
 
-The curve on the left of Fig. 8 climbs as the photon count falls. With $10^9$ photons the error is 0.008. It grows to 0.032 at $10^8$, 0.16 at $10^7$, 0.31 at $10^6$, and 0.43 at $10^5$.
+The curve on the left of Fig 8 climbs as the photon count falls. With $10^9$ photons the error is 0.008. It grows to 0.032 at $10^8$, 0.16 at $10^7$, 0.31 at $10^6$, and 0.43 at $10^5$.
 
 Why does it collapse so quickly? A diffraction pattern is bright at the centre and dark towards the edges. As photons decrease, the high spatial frequencies at the edges should be the first to sink into noise. A single pattern has no other measurement to restore them, that is, no redundancy. Methods that hold on by adding assumptions, like the regularization in Section 4 of Post 1, do exist. But fundamentally the information in a single pattern is fixed. There is no way to save photons and keep the accuracy.
 

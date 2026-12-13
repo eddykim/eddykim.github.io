@@ -95,7 +95,7 @@ Here $C = \omega t$ is the base rotation angle and $I_0$ the dc intensity. $\alp
 <img src="/assets/img/posts/ellipsometer-dual-rotating-compensator-mme/en/fig2-waveform-spectrum.png" alt="Waveform and harmonics for RCE and DRC-MME" width="780">
 _Figure 2. Waveform and harmonics for the same sample matrix (a test matrix with randomly chosen elements) seen with one compensator (top) and with two (bottom). The top case sets the first retardance to zero, reducing the layout to the RCE of post 1; the compensator turning at 3C produces only 6C and 12C, twice and four times its rate. The bottom case turns two 90° compensators at 5:3, and the coefficients are zero at 18C, 24C, 28C and 30C (n = 9, 12, 14, 15)._
 
-Figure 2 places this beside the RCE of post 1. One compensator gives two harmonics; two compensators raise twelve, from $2C$ up to $32C$, or twenty-four coefficients counting cosine and sine. The waveform itself grows visibly more intricate.
+Fig 2 places this beside the RCE of post 1. One compensator gives two harmonics; two compensators raise twelve, from $2C$ up to $32C$, or twenty-four coefficients counting cosine and sine. The waveform itself grows visibly more intricate.
 
 Four of the sixteen positions are empty, however. The eight coefficients at $n$ equal to 9, 12, 14 and 15 vanish. Multiplying the Mueller matrices directly puts those positions at zero to within $10^{-17}$. The same calculation agrees with the coefficient table of Collins and Koh to within $10^{-16}$ for three combinations of retardance and polarizer angle, once both are divided by the dc term as the paper's table is. The twenty-four that remain determine fifteen normalized Mueller elements, which leaves more equations than unknowns. The system is overdetermined.
 
@@ -120,7 +120,7 @@ Computed, 5:1, 5:2, 5:3 and 5:4 have no coinciding positions. Ratios 2:1, 3:1, 4
 <img src="/assets/img/posts/ellipsometer-dual-rotating-compensator-mme/en/fig3-coefficient-map.png" alt="Mueller elements carried by each harmonic" width="780">
 _Figure 3. For the 5:3 layout, the elements carried at each harmonic and the representative factor that sets their strength. Red rows ride on $\sin\delta$ and disappear when a retardance is 0° or 180°; blue rows ride on $s = \sin^2(\delta/2)$. Terms multiplied by the dc share $$c_j$$ are omitted._
 
-Figure 3 attaches strength factors to the same map. Write $\delta_1$ and $\delta_2$ for the two retardances, with $s_j = \sin^2(\delta_j/2)$ and $c_j = \cos^2(\delta_j/2)$. Expanding what the generator contributes to the sample shows where the factors come from.
+Fig 3 attaches strength factors to the same map. Write $\delta_1$ and $\delta_2$ for the two retardances, with $s_j = \sin^2(\delta_j/2)$ and $c_j = \cos^2(\delta_j/2)$. Expanding what the generator contributes to the sample shows where the factors come from.
 
 $$K_j = M_{j1} + \big[c_1\cos 2P' + s_1\cos(4C'_1-2P')\big]M_{j2} + \big[c_1\sin 2P' + s_1\sin(4C'_1-2P')\big]M_{j3} + \big[\sin\delta_1\sin(2C'_1-2P')\big]M_{j4}$$
 
@@ -190,7 +190,7 @@ So what does set the precision?
 <img src="/assets/img/posts/ellipsometer-dual-rotating-compensator-mme/en/fig5-condition-number.png" alt="Condition number against retardance" width="780">
 _Figure 6. Condition number of the data reduction matrix (5:3) as both retardances are swept together. It is 9.45 at 90° and reaches its minimum of 2.49 at 128°, so a quarter-wave plate is not the best choice. The condition number improves 3.8 times, while the actual error drops by about a factor of two (see text)._
 
-The retardance does. Figure 6 sweeps it, and the minimum sits at 128°, not at 90°. A quarter-wave plate gives a condition number of 9.45; a 128° plate gives 2.49. For the same detector noise, the error summed over the sixteen elements drops by about a factor of two. The condition-number ratio bounds the worst case; it is not the ratio of typical errors. Smith likewise said the noise could be cut by more than half. Smith's optimum of 127° is effectively the same answer.
+The retardance does. Fig 6 sweeps it, and the minimum sits at 128°, not at 90°. A quarter-wave plate gives a condition number of 9.45; a 128° plate gives 2.49. For the same detector noise, the error summed over the sixteen elements drops by about a factor of two. The condition-number ratio bounds the worst case; it is not the ratio of typical errors. Smith likewise said the noise could be cut by more than half. Smith's optimum of 127° is effectively the same answer.
 
 128° does not help every element, though. Computing per-element errors for 36 reads per period, moving from 90° to 128° shrinks the error of fifteen elements by 1.3 to 2.7 times, while $M_{44}$ alone grows 1.6 times. $M_{44}$ rides only on $\sin\delta_1\sin\delta_2$ (figure 3), and at 128° that product is 0.62 of its value at 90°. If one circular-polarization element is the goal, 90° is better. The optimum the condition number points to is the optimum for measuring all sixteen evenly.
 

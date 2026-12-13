@@ -157,7 +157,7 @@ The next post covers the tools that describe a polarization state quantitatively
 
 ## References
 
-- Youngjoon Kim, "라인 스캔 분광기와 후초점면 분광 간섭을 이용한 스냅샷 각도 분해 엘립소메트리 개발" [Development of snapshot angle-resolved ellipsometry using a line-scan spectrometer and back-focal-plane spectral interference], Ph.D. dissertation, Seoul National University, 2025 (in Korean), sections 2.1–2.2.
+- Youngjoon Kim, "라인 스캔 분광기와 후초점면 분광 간섭을 이용한 스냅샷 각도 분해 엘립소메트리 개발" [Snapshot angle-resolved spectroscopic ellipsometry using line-scan spectrometer and back focal plane spectral interference], Ph.D. dissertation, Seoul National University, 2025 (in Korean), sections 2.1–2.2.
 - E. Hecht, *Optics*, 5th ed., Pearson, 2017, ch. 3–4 (electromagnetic waves and boundary conditions).
 - M. Born and E. Wolf, *Principles of Optics*, 7th ed., Cambridge University Press, 1999, ch. 1 (the standard derivation of the Fresnel equations).
 - R. M. A. Azzam and N. M. Bashara, *Ellipsometry and Polarized Light*, North-Holland, 1977, §1.4 (time-factor convention) and §5.3.2 (polarizer azimuth calibration at the Brewster angle).

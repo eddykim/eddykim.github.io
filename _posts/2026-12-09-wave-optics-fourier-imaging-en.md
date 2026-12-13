@@ -12,7 +12,7 @@ description: "Treating the lens as a Fourier transformer, this post follows cohe
 math: true
 ---
 
-In front of a university building in Jena, Germany, stands a sphere carved from stone. The pedestal bears the name of Ernst Abbe (1840–1905), and the band around the sphere carries a single formula between diagonal-stripe decorations (Figure 1). What does this formula say, that it mattered enough to be carved in stone?
+In front of a university building in Jena, Germany, stands a sphere carved from stone. The pedestal bears the name of Ernst Abbe (1840–1905), and the band around the sphere carries a single formula between diagonal-stripe decorations (Fig 1). What does this formula say, that it mattered enough to be carved in stone?
 
 <img src="/assets/img/posts/wave-optics-fourier-imaging/ext-abbe-memorial.jpg" alt="The Ernst Abbe memorial in Jena and the resolution formula carved on its sphere" width="760">
 _Figure 1. The Abbe memorial (1977) in front of the building at Fürstengraben 23, Jena. On the right, the part of the band bearing the formula $d = \lambda/(2n\sin\alpha)$ is cropped and enlarged. (Source: KaurJmeb at the English Wikipedia project, [Ernst Abbe memorial](https://commons.wikimedia.org/wiki/File:Ernst_Abbe_memorial.JPG), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), right side cropped and enlarged)_
@@ -56,7 +56,7 @@ Applying the Fourier transform once more returns the original function, inverted
 <img src="/assets/img/posts/wave-optics-fourier-imaging/en/fig2-lens-fourier-4f.png" alt="Structure of the 4f system, the object, the back-focal-plane intensity, and the image passed through the lens aperture" width="780">
 _Figure 2. (a) The 4f system. Light leaving the object plane at different heights in the same direction (red, green) gathers at one point of the Fourier plane. (b) An object made of vertical stripes (period 4 µm), horizontal stripes (period 0.8 µm) and a round hole. (c) Intensity in the Fourier plane (log scale). The vertical stripes make points on the horizontal axis and the horizontal stripes make points on the vertical axis. The cyan dashed circle is the range of spatial frequencies accepted by an NA 0.5 lens (wavelength 0.5 µm). (d) The coherent image made only from the light inside the dashed circle. The points of the 0.8 µm horizontal stripes lie outside the circle, so those stripes vanish from the image._
 
-Let us read Figure 2. In (c) the vertical stripes repeat in the horizontal direction, so they make points on the horizontal axis. With a 4 µm period the points stand every 0.25 cycles/µm. The horizontal stripes have a 0.8 µm period and make points at 1.25 cycles/µm, and these points lie outside the dashed circle. The lens does not accept that light, so in the image of (d) the horizontal stripes turn into a uniform grey. The lens aperture is a threshold in spatial frequency. Section 2 says the same thing in Abbe's language.
+Let us read Fig 2. In (c) the vertical stripes repeat in the horizontal direction, so they make points on the horizontal axis. With a 4 µm period the points stand every 0.25 cycles/µm. The horizontal stripes have a 0.8 µm period and make points at 1.25 cycles/µm, and these points lie outside the dashed circle. The lens does not accept that light, so in the image of (d) the horizontal stripes turn into a uniform grey. The lens aperture is a threshold in spatial frequency. Section 2 says the same thing in Abbe's language.
 
 ## 2. What must a lens accept for stripes to be visible?
 
@@ -78,16 +78,16 @@ $$
 \Lambda_{\min} = \frac{\lambda}{2\,\mathrm{NA}}\qquad (\text{oblique illumination})
 $$
 
-This is the formula carved on the memorial in Figure 1. The 2 in the formula appears because the 0th and 1st orders each use one edge of the lens aperture.
+This is the formula carved on the memorial in Fig 1. The 2 in the formula appears because the 0th and 1st orders each use one edge of the lens aperture.
 
 A calculation at NA 0.5 confirms this. Head-on illumination shows a grating of period 1.05 λ/NA, and makes a 0.95 λ/NA grating perfectly uniform. Illumination tilted to the edge of the pupil, that is, of the lens aperture, shows gratings down to 0.52 λ/NA and becomes uniform at 0.48 λ/NA. In numbers, with an NA 1.4 oil-immersion objective and 500 nm light, the limit is 0.36 µm for head-on illumination and 0.18 µm for oblique illumination.
 
-Abbe's theory was not readily accepted at first. In 1906 Alexander B. Porter showed how the image changes when masks of various shapes are placed in the back focal plane [2, 4]. Figure 3 repeats that experiment by calculation.
+Abbe's theory was not readily accepted at first. In 1906 Alexander B. Porter showed how the image changes when masks of various shapes are placed in the back focal plane [2, 4]. Fig 3 repeats that experiment by calculation.
 
 <img src="/assets/img/posts/wave-optics-fourier-imaging/en/fig3-abbe-porter.png" alt="Images of a mesh object with six different masks in the Fourier plane" width="780">
 _Figure 3. Calculation of the Abbe–Porter experiment. The object is a wire mesh (period 4 µm) with a few specks of dust on it, illuminated with coherent light. Top row: Fourier-plane intensity and the mask (blue is blocked); bottom row: image intensity. (a) All pass. (b) Only the central 0th order and its surroundings pass: the mesh vanishes and only blurry dust remains. (c) Horizontal slit: only the orders on the horizontal axis remain, so only the vertical wires are visible. (d) Only the 0th and ±1st orders pass: the mesh becomes a smooth dot pattern. (e) Only the 0th order blocked: the contrast reverses and the wires become bright. (f) Only the mesh orders blocked: the mesh vanishes and only the dust remains, bright._
 
-A few things stand out in Figure 3. The horizontal slit of (c) passes only horizontal spatial frequencies, so it keeps only the vertical wires, which repeat in the horizontal direction.
+A few things stand out in Fig 3. The horizontal slit of (c) passes only horizontal spatial frequencies, so it keeps only the vertical wires, which repeat in the horizontal direction.
 
 As in (e), blocking just the 0th order reverses the contrast. Why? In a mesh with open fraction $m$, removing the 0th order makes the amplitude $1-m$ at the holes and $-m$ at the wires. For $m > 1/2$ the wires are brighter [1].
 
@@ -95,7 +95,7 @@ As in (e), blocking just the 0th order reverses the contrast. Why? In a mesh wit
 
 ## 3. How does the image change under coherent light?
 
-Can all of image formation be written with the single circle of Figure 2(d)? When the object is illuminated with coherent light, yes. Coherent light is light in which the light at every point of the object keeps a fixed phase relation with the others. The lens passes only those spatial-frequency components of the object field that lie inside the pupil and discards the rest. Without aberrations, the components that pass keep their magnitude and phase [4]. The amplitude spectrum of the image is the object's amplitude spectrum multiplied by
+Can all of image formation be written with the single circle of Fig 2(d)? When the object is illuminated with coherent light, yes. Coherent light is light in which the light at every point of the object keeps a fixed phase relation with the others. The lens passes only those spatial-frequency components of the object field that lie inside the pupil and discards the rest. Without aberrations, the components that pass keep their magnitude and phase [4]. The amplitude spectrum of the image is the object's amplitude spectrum multiplied by
 
 $$
 H_c(\nu) = \begin{cases} 1, & \lvert\nu\rvert \le \mathrm{NA}/\lambda \\ 0, & \lvert\nu\rvert > \mathrm{NA}/\lambda \end{cases}
@@ -105,14 +105,14 @@ Here $\nu$ is the spatial frequency in the object plane, and $H_c$ is called the
 
 In the spatial domain, the image amplitude is the object amplitude convolved with the amplitude point-spread function (PSF). The point-spread function is the image of a single point. This PSF is the Fourier transform of the pupil, the Airy amplitude $2J_1(v)/v$. Goodman's book writes the cutoff as $w/\lambda z_i$ in terms of the lens radius $w$ and image distance $z_i$. Rewritten in terms of the object-side NA, it becomes the formula above.
 
-This filter has an abrupt threshold. An abruptly cut filter leaves ripples in the image. The statement in [Metrology Image Processing 3](/en/posts/imgproc-frequency-domain-filtering/) that cutting frequencies abruptly leaves rings in space happens here in a lens. Figure 4(a) is the result.
+This filter has an abrupt threshold. An abruptly cut filter leaves ripples in the image. The statement in [Metrology Image Processing 3](/en/posts/imgproc-frequency-domain-filtering/) that cutting frequencies abruptly leaves rings in space happens here in a lens. Fig 4(a) is the result.
 
 <img src="/assets/img/posts/wave-optics-fourier-imaging/en/fig4-coherent-incoherent-edge-points.png" alt="Images of an edge, two points and three bars under coherent and incoherent illumination" width="780">
 _Figure 4. An imaging system with NA 0.5 at 0.5 µm. (a) Image of an edge. Coherent illumination (red) passes 1/4 intensity at the boundary, rises to 1.19 and ripples. Incoherent illumination (blue) passes 1/2 at the boundary and rises smoothly. (b) Two points separated by the Rayleigh spacing (0.61 λ/NA). Two incoherent points have a dip of 0.735. For two coherent points, depending on the phase difference, the dip disappears (0), stays the same (π/2) or drops all the way to 0 (π). (c), (d) Three bars spaced 0.7 λ/NA. Illuminated coherently in phase they nearly merge into one lump; illuminated incoherently they separate into three._
 
 The image of the edge resembles the straight edge of Part 3, Section 3. The coherent image has exactly 1/4 intensity at the boundary [4]. Calculation shows that on the bright side it overshoots to a maximum of 1.19. The incoherent image is at 1/2 at the boundary. So in an image taken with coherent illumination, taking the 50 % point as the boundary misreads the linewidth. Goodman points out that this difference matters when measuring linewidths on integrated-circuit masks [4].
 
-How do two nearby points look? The result depends on the coherence of the illumination. Here the dip is the minimum intensity between the two peaks divided by the maximum intensity of the peaks. Two incoherent points add in intensity, so the dip is 0.735 as in the Rayleigh criterion of Part 3, Section 5. Two coherent points add in amplitude, so the phase difference between them changes the result (Figure 4(b)) [4].
+How do two nearby points look? The result depends on the coherence of the illumination. Here the dip is the minimum intensity between the two peaks divided by the maximum intensity of the peaks. Two incoherent points add in intensity, so the dip is 0.735 as in the Rayleigh criterion of Part 3, Section 5. Two coherent points add in amplitude, so the phase difference between them changes the result (Fig 4(b)) [4].
 
 In phase, the amplitudes reinforce in the middle and no dip forms. At a phase difference of π/2 the cross term vanishes and the result is exactly the incoherent one. At a phase difference of π the amplitudes cancel in the middle and the dip falls to 0.
 
@@ -130,7 +130,7 @@ $$
 \mathrm{OTF}(\nu) = \frac{\iint P\!\left(f + \tfrac{\nu}{2}\right) P^*\!\left(f - \tfrac{\nu}{2}\right) df}{\iint \lvert P(f)\rvert^2\, df}
 $$
 
-Here $P$ is the pupil function, a circle of radius $\mathrm{NA}/\lambda$ in the spatial-frequency plane. Without aberrations, the numerator is the overlap area of two circles offset by $\nu$. The OTF is the overlap area divided by the area of one circle (Figure 5(b)).
+Here $P$ is the pupil function, a circle of radius $\mathrm{NA}/\lambda$ in the spatial-frequency plane. Without aberrations, the numerator is the overlap area of two circles offset by $\nu$. The OTF is the overlap area divided by the area of one circle (Fig 5(b)).
 
 Why the overlap area? For a stripe of frequency $\nu$ to appear in the image intensity, light that passed through two places in the pupil separated by $\nu$ must interfere. The number of ways to choose such pairs inside the pupil is the overlap area [4]. For a circular pupil there is a closed form [4]:
 
@@ -138,7 +138,7 @@ $$
 \mathrm{OTF}(\nu) = \frac{2}{\pi}\left[\arccos s - s\sqrt{1-s^2}\right],\qquad s = \frac{\nu}{2\,\mathrm{NA}/\lambda}
 $$
 
-Here $s$ is the spatial frequency $\nu$ divided by $2\,\mathrm{NA}/\lambda$. The OTF reaches 0 at $\nu = 2\mathrm{NA}/\lambda$, where the two circles separate completely. The cutoff frequency is twice the coherent one (Figure 5(a)) [2]. In this post's calculation, the FFT of $\lvert h\rvert^2$, a direct calculation of the pupil overlap and the closed form above agree to within 0.1 %.
+Here $s$ is the spatial frequency $\nu$ divided by $2\,\mathrm{NA}/\lambda$. The OTF reaches 0 at $\nu = 2\mathrm{NA}/\lambda$, where the two circles separate completely. The cutoff frequency is twice the coherent one (Fig 5(a)) [2]. In this post's calculation, the FFT of $\lvert h\rvert^2$, a direct calculation of the pupil overlap and the closed form above agree to within 0.1 %.
 
 ### What does the MTF (Modulation Transfer Function) measure?
 
@@ -157,11 +157,11 @@ _Figure 5. (a) For an aberration-free circular pupil, the amplitude transfer fun
 
 Is incoherent imaging, with twice the cutoff frequency, then twice as good? No [4, 5]. The coherent cutoff applies to the amplitude spectrum and the incoherent cutoff to the intensity spectrum. They are filters acting on different quantities, so comparing their cutoff frequencies is meaningless.
 
-Goodman shows this with one example (Figure 5(c), (d)) [4]. The intensity of both objects is $\cos^2$, and only the sign of the amplitude differs. The amplitude spectrum of object A, whose amplitude is cos, lies at ±0.75 NA/λ and passes the pupil, so the coherent image is perfect. Object B, whose amplitude is \|cos\|, has a fundamental amplitude frequency of 1.5 NA/λ, outside the pupil. So the coherent image of B is a uniform grey with intensity $4/\pi^2 \approx 0.41$.
+Goodman shows this with one example (Fig 5(c), (d)) [4]. The intensity of both objects is $\cos^2$, and only the sign of the amplitude differs. The amplitude spectrum of object A, whose amplitude is cos, lies at ±0.75 NA/λ and passes the pupil, so the coherent image is perfect. Object B, whose amplitude is \|cos\|, has a fundamental amplitude frequency of 1.5 NA/λ, outside the pupil. So the coherent image of B is a uniform grey with intensity $4/\pi^2 \approx 0.41$.
 
 Incoherent illumination sees only intensity, so it cannot tell the two objects apart. Both become the same image, with contrast reduced by the OTF value of 0.14 at the intensity frequency 1.5 NA/λ. In the end, which illumination is better depends on the phase of the object.
 
-The three bars of Figure 4(c), (d) tell the same story. At a spacing of 0.7 λ/NA the coherent image has a dip of 0.83 between the bars and is nearly one lump, while the incoherent image has a dip of 0.63 and separates them. But widen the spacing to 0.9 λ/NA and the order reverses. The dip of the coherent image, 0.14, is deeper than the incoherent image's 0.32. This is because the ripples of the coherent image carve the space between the bars darker.
+The three bars of Fig 4(c), (d) tell the same story. At a spacing of 0.7 λ/NA the coherent image has a dip of 0.83 between the bars and is nearly one lump, while the incoherent image has a dip of 0.63 and separates them. But widen the spacing to 0.9 λ/NA and the order reverses. The dip of the coherent image, 0.14, is deeper than the incoherent image's 0.32. This is because the ripples of the coherent image carve the space between the bars darker.
 
 Goodman's conclusion is practical. If you can, incoherent illumination is the better choice, because it has none of the side effects of coherence such as ripples and speckle. In holography and optical information processing, however, coherence cannot be avoided [4].
 
@@ -184,7 +184,7 @@ With $\sigma = 0$ this is the coherent $\mathrm{NA}/\lambda$, and with $\sigma =
 <img src="/assets/img/posts/wave-optics-fourier-imaging/en/fig6-partial-coherence.png" alt="Images of a bar grating and an edge, and contrast transfer of a weak sinusoid, for condenser NA ratios σ" width="780">
 _Figure 6. Partially coherent imaging with the condenser-diaphragm NA ratio σ set to 0, 0.3, 0.6 and 1 (objective NA 0.5, wavelength 0.5 µm). (a) Image of a bar grating with period 0.8 λ/NA. At σ = 0 the fundamental frequency 1.25 NA/λ lies outside the pupil, so the image is uniform; as σ grows the pattern comes back. (b) Image of an edge. As σ grows the ripples subside. (c) Contrast transfer of a weak sinusoid with 10 % contrast. σ = 0 cuts off abruptly at 1; as σ grows, the cutoff widens to (1 + σ)NA/λ, but contrast is shaved starting from the lower frequencies. At σ = 1 it coincides with the OTF of incoherent imaging (dashes)._
 
-Figure 6 shows the price of closing and opening the condenser diaphragm. Opening it to increase σ reveals finer patterns and calms the ripples at edges (a, b). In exchange, the contrast of medium-fine patterns drops (c). The σ = 0.6 curve passes contrast unchanged up to 0.4 NA/λ and then falls, while the σ = 0 curve keeps contrast 1 right up to the cutoff. This is the microscope user's experience that closing the diaphragm raises contrast and lowers resolution [3].
+Fig 6 shows the price of closing and opening the condenser diaphragm. Opening it to increase σ reveals finer patterns and calms the ripples at edges (a, b). In exchange, the contrast of medium-fine patterns drops (c). The σ = 0.6 curve passes contrast unchanged up to 0.4 NA/λ and then falls, while the σ = 0 curve keeps contrast 1 right up to the cutoff. This is the microscope user's experience that closing the diaphragm raises contrast and lowers resolution [3].
 
 So how far should it be opened? The conclusion first: there is no single right answer. But there is a starting point. Murphy and Davidson advise setting the condenser diaphragm so that about 3/4 of the diameter of the objective's back aperture, that is, 70–75 %, appears lit, then adjusting for the specimen [3]. They also warn against closing the diaphragm to reduce brightness when the image is too bright. Brightness is reduced with the lamp voltage or ND filters, and the diaphragm is used only to balance resolution and contrast [3].
 
@@ -205,7 +205,7 @@ Take the most common aberration, defocus. Defocus is the pupil phase $W_{020}\rh
 <img src="/assets/img/posts/wave-optics-fourier-imaging/en/fig7-defocus-mtf-spoke.png" alt="OTF curves with defocus and images of a spoke target" width="780">
 _Figure 7. (a) OTF of a circular pupil with defocus $$W_{020}$$ set to 0, 0.25, 0.5, 0.75 and 1 λ (incoherent imaging). At 0.75 λ and 1 λ there are ranges where the OTF becomes negative. (b) Image of a target with 36 spokes (in focus). Inside the cyan dashed circle the spokes are spaced more finely than the cutoff frequency and smear into grey. (c) The same target with $$W_{020}$$ = 1 λ. The spokes blur. The region between the two orange dotted rings (radius 3.6–14.7 µm; the outer ring lies outside the image) corresponds to the frequencies where the OTF is negative. The inset at lower right enlarges the quadrant out to a radius of 8 µm. The negative values are small, so the contrast reversal appears only weakly on the blurred spokes._
 
-In Figure 7(a), the more the focus is off, the more the OTF collapses, starting from high frequencies. At 0.25 λ the curve is still gentle. This value is Rayleigh's quarter-wave criterion. At 1 λ the curve already crosses 0 near 1/5 of the cutoff and goes negative.
+In Fig 7(a), the more the focus is off, the more the OTF collapses, starting from high frequencies. At 0.25 λ the curve is still gentle. This value is Rayleigh's quarter-wave criterion. At 1 λ the curve already crosses 0 near 1/5 of the cutoff and goes negative.
 
 What does a negative OTF mean? It means reversed contrast. Places that should be bright are dark and places that should be dark are bright. This can be followed in the spoke target (c). The spokes are thick on the outside and thin on the inside, so the spatial frequency changes along the radius. So in the rings corresponding to frequencies where the OTF is negative, the contrast of the spokes flips [4].
 
@@ -245,13 +245,13 @@ _Figure 8. The same cells seen in brightfield (left) and phase contrast (right).
 <img src="/assets/img/posts/wave-optics-fourier-imaging/en/fig9-phase-contrast.png" alt="Calculation of a weak phase object seen in brightfield, defocus, positive and negative phase contrast, and dark field" width="780">
 _Figure 9. Calculation of a phase object imitating a cell (maximum 0.4 rad) seen with NA 0.5 at 0.5 µm. (a) The phase added by the specimen. (b) Brightfield, in focus. The modulation is 0.003, almost invisible. (c) Brightfield, defocused by 1.5 λ. Outlines and granules appear along with ripples. (d) Positive phase contrast (0th order advanced by λ/4 and its intensity reduced to 1/4). The modulation rises to 0.51; the thick nucleus and granules are dark, and a bright halo forms around the cell. (e) Negative phase contrast (0th order retarded by λ/4). The contrast is reversed. (f) Dark field. The edges glow brightly. (b) and (c) share the same brightness scale; the others each use their own._
 
-Figure 8 shows this effect in a real photograph. Cells whose outlines are barely visible in brightfield show their nuclei and internal structure in phase contrast.
+Fig 8 shows this effect in a real photograph. Cells whose outlines are barely visible in brightfield show their nuclei and internal structure in phase contrast.
 
-The calculation of Figure 9 shows two habits of phase-contrast images. First, a bright band appears around the cell, called the halo. The phase plate covers not only the 0th order but also the very low frequencies around it. The slow phase variation across the whole cell is treated like the 0th order and has its phase shifted too, so a band of opposite contrast forms at the edges of large objects [3]. Second, shade-off, in which the middle of a large object drifts back toward the background brightness. The middle of the cell body in Figure 9(d) shows it, and it arises for the same reason.
+The calculation of Fig 9 shows two habits of phase-contrast images. First, a bright band appears around the cell, called the halo. The phase plate covers not only the 0th order but also the very low frequencies around it. The slow phase variation across the whole cell is treated like the 0th order and has its phase shifted too, so a band of opposite contrast forms at the edges of large objects [3]. Second, shade-off, in which the middle of a large object drifts back toward the background brightness. The middle of the cell body in Fig 9(d) shows it, and it arises for the same reason.
 
 So the brightness of a phase-contrast image is not a map of phase. It should be read as the output of a filter that emphasizes small structures.
 
-Can defocus also make a phase object visible? As Figure 9(c) shows, deliberately defocusing makes a phase object visible. Defocus multiplies the pupil by a phase that differs from frequency to frequency, and at frequencies where that phase is close to 90° it does the same job as the phase plate. This is exactly how an electron microscope sees the phase of atoms.
+Can defocus also make a phase object visible? As Fig 9(c) shows, deliberately defocusing makes a phase object visible. Defocus multiplies the pupil by a phase that differs from frequency to frequency, and at frequencies where that phase is close to 90° it does the same job as the phase plate. This is exactly how an electron microscope sees the phase of atoms.
 
 The contrast transfer function (CTF) and Scherzer defocus of [Electron Microscopy part 6](/en/posts/electron-microscopy-tem-phase-contrast-ctf/) are techniques for producing this 90° over a wide range of frequencies using aberrations and defocus. It is fair to regard them as Zernike phase contrast that uses the aberrations of an electron lens instead of an optical phase plate.
 

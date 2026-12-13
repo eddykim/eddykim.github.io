@@ -50,7 +50,7 @@ $$ t_{total} = \frac{t_{01} t_{12}\, e^{-j\beta_{phase}}}{1 + r_{01} r_{12}\, e^
 
 Both $r_{total}$ and $t_{total}$ carry the thickness $d$ inside $\beta_{phase}$. Measuring the reflectance $R = \lvert r_{total} \rvert^2$ while sweeping wavelength or angle therefore records the thickness as interference fringes. Section 8 computes how those fringes change with thickness.
 
-The same fringes are visible in everyday life. A soap film or an oil film on water shows different colours from place to place because its thickness varies. A different thickness means a different phase thickness $\beta_{phase}$, and so a different wavelength interferes constructively. The colour of the film is a clue to its thickness. Ellipsometry reads the same interference wavelength by wavelength, and reads the phase as well. Figure 2 shows the same effect at a single wavelength.
+The same fringes are visible in everyday life. A soap film or an oil film on water shows different colours from place to place because its thickness varies. A different thickness means a different phase thickness $\beta_{phase}$, and so a different wavelength interferes constructively. The colour of the film is a clue to its thickness. Ellipsometry reads the same interference wavelength by wavelength, and reads the phase as well. Fig 2 shows the same effect at a single wavelength.
 
 <img src="/assets/img/posts/ellipsometry-thin-film-multilayer-reflectance/ext-gasoline-film-589nm.jpg" alt="Bright and dark interference bands of a gasoline film on water under 589 nm light" width="640">
 _Fig 2. A gasoline film on water lit by a 589 nm laser. Each bright or dark band is a contour of equal thickness, and between neighbouring bands the thickness changes by $$\lambda/(2N_1)$$ when viewed near normal incidence. (Source: Zaereth, [Thin film interference gasoline on water @ 589 nm](https://commons.wikimedia.org/wiki/File:Thin_film_interference_gasoline_on_water_%40_589nm.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))_
@@ -59,7 +59,7 @@ _Fig 2. A gasoline film on water lit by a 589 nm laser. Each bright or dark band
 
 The expression above holds for exactly two interfaces, one film, so what becomes hard once there are several layers? Real samples often have several, such as deposited layers stacked on a native oxide. Each added layer multiplies the number of reflection paths. Listing every path and folding it into a geometric series, as in section 1, soon becomes unmanageable.
 
-Practice uses three methods instead. Each gives a different answer to the question of in what order, and in what units, to repeat the folding of section 1. Figure 3 shows the difference at a glance. Rouard's method (left) folds values upward from the bottom, TMM (centre) multiplies matrices in one chain, and SMM (right) alternates two kinds of matrix.
+Practice uses three methods instead. Each gives a different answer to the question of in what order, and in what units, to repeat the folding of section 1. Fig 3 shows the difference at a glance. Rouard's method (left) folds values upward from the bottom, TMM (centre) multiplies matrices in one chain, and SMM (right) alternates two kinds of matrix.
 
 <img src="/assets/img/posts/ellipsometry-thin-film-multilayer-reflectance/en/fig2-methods-comparison.png" alt="Diagram comparing the computational structure of Rouard's method, TMM and SMM" width="720">
 _Fig 3. How the three methods organize the repeated computation. Rouard's method starts from the reflection coefficient at the substrate and folds the equivalent coefficient $\rho$ upward. TMM binds interface and phase into one matrix $$Q_m$$ and multiplies them in order; SMM keeps interface matrices ($I$) and layer matrices ($L$) apart and alternates them._
@@ -76,7 +76,7 @@ $$ \rho_{M+1} = r_{M,M+1}, \qquad \rho_m = \frac{r_{m-1,m} + \rho_{m+1}\, e^{-2j
 
 The recursion starts at the bottom interface coefficient $r_{M,M+1}$, proceeds upward for $m = M, M-1, \dots, 1$, and the surviving $\rho_1$ is the total reflection coefficient. The essential point is what enters the numerator and denominator. It is not the bare coefficient $r_{m,m+1}$ of the interface below, but $\rho_{m+1}$, which has already folded in everything beneath. Substituting $r_{m,m+1}$ breaks the recursion and accounts for only one layer down.
 
-The recursion has the same form as the expression of section 1. Everything from layer $m+1$ down is treated as an "equivalent substrate" with a single layer $m$ on top, and the problem shrinks step by step. The left panel of Figure 3 shows this. The implementation is in `_code/ellipsometry-thin-film-multilayer-reflectance/rouard.py`.
+The recursion has the same form as the expression of section 1. Everything from layer $m+1$ down is treated as an "equivalent substrate" with a single layer $m$ on top, and the problem shrinks step by step. The left panel of Fig 3 shows this. The implementation is in `_code/ellipsometry-thin-film-multilayer-reflectance/rouard.py`.
 
 The only value it updates is one scalar, the equivalent reflection coefficient, so it is simple to implement. For one spectrum at one angle it is the fastest of the three. It is organized around reflection, though. The transmission coefficient needs a second recursion alongside the first (Fujiwara, eqs. 2.91 and 2.93). p- and s-polarization are each computed from scratch.
 
@@ -90,11 +90,11 @@ The total reflection and transmission coefficients are read directly off the mat
 
 $$ T = \begin{pmatrix}1&1\\N_0&-N_0\end{pmatrix}^{-1} Q_1 Q_2 \cdots Q_M \begin{pmatrix}1&1\\N_t&-N_t\end{pmatrix}, \qquad r_{total} = \frac{T_{21}}{T_{11}}, \quad t_{total} = \frac{1}{T_{11}} $$
 
-As the centre panel of Figure 3 shows, this is a chain of matrices multiplied end to end. Each layer's phase change sits inside its own $Q_m$, so the build-up of phase can be followed in the order of the product. That is why TMM dominates optical design problems that ask how much phase each layer needs for a desired interference: anti-reflection coatings, dielectric mirrors, interference bandpass filters, Fabry-Pérot interferometers.
+As the centre panel of Fig 3 shows, this is a chain of matrices multiplied end to end. Each layer's phase change sits inside its own $Q_m$, so the build-up of phase can be followed in the order of the product. That is why TMM dominates optical design problems that ask how much phase each layer needs for a desired interference: anti-reflection coatings, dielectric mirrors, interference bandpass filters, Fabry-Pérot interferometers.
 
 The $N_m$ above is written for normal incidence. At oblique incidence the effective index for s or p, the optical admittance, takes its place and the form carries over unchanged. For p-polarization, however, the $r_p$ read off this way has the opposite sign to post 1's convention and must be flipped once (section 6).
 
-Figure 4 shows an anti-reflection coating of this kind.
+Fig 4 shows an anti-reflection coating of this kind.
 
 <img src="/assets/img/posts/ellipsometry-thin-film-multilayer-reflectance/ext-antireflection-coating.jpg" alt="A window with an anti-reflection coating" width="640">
 _Fig 4. A glass window with an anti-reflection coating. Its reflection changes with the viewing angle, because a larger angle shrinks $\cos\theta$ and moves each layer's phase thickness away from its design value. (Source: Zaereth, [Antireflection coating split pic](https://commons.wikimedia.org/wiki/File:Antireflection_coating_split_pic.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en))_
@@ -136,7 +136,7 @@ and, separately, the layer matrix $L$, which carries only the phase delay inside
 
 $$ L_m = \begin{pmatrix}e^{j\beta_m} & 0\\ 0 & e^{-j\beta_m}\end{pmatrix} $$
 
-The whole structure is obtained by alternating the two kinds: interface, layer, interface, layer (right panel of Figure 3). The components of the resulting scattering matrix $S$ give the total reflection and transmission coefficients.
+The whole structure is obtained by alternating the two kinds: interface, layer, interface, layer (right panel of Fig 3). The components of the resulting scattering matrix $S$ give the total reflection and transmission coefficients.
 
 $$ \begin{pmatrix}E_0^{o+}\\E_0^{o-}\end{pmatrix} = I_{01}L_1 I_{12}L_2 \cdots L_M I_{M,M+1} \begin{pmatrix}E_{M+1}^{i+}\\E_{M+1}^{i-}\end{pmatrix} = \begin{pmatrix}S_{11}&S_{12}\\S_{21}&S_{22}\end{pmatrix}\begin{pmatrix}E_{M+1}^{i+}\\E_{M+1}^{i-}\end{pmatrix}, \qquad r_{total} = \frac{S_{21}}{S_{11}}, \quad t_{total} = \frac{1}{S_{11}} $$
 
@@ -191,7 +191,7 @@ The fringe spacing also gives a quick thickness estimate. At normal incidence, i
 
 $$ d \approx \frac{\lambda_1\lambda_2}{2N_1(\lambda_2-\lambda_1)} $$
 
-The $d=1000$ nm curve of Figure 5 has maxima at 417.2, 486.7, 584.1, 730.1 and 973.6 nm, and every neighbouring pair returns 1000 nm. For $d=300$ nm the two maxima at 438.2 and 876.6 nm return 300 nm.
+The $d=1000$ nm curve of Fig 5 has maxima at 417.2, 486.7, 584.1, 730.1 and 973.6 nm, and every neighbouring pair returns 1000 nm. For $d=300$ nm the two maxima at 438.2 and 876.6 nm return 300 nm.
 
 At $d=100$ nm, by contrast, the band holds no maximum at all, only one minimum near 585 nm, and the formula cannot be used. The estimate therefore works only when at least two maxima are visible. In this band that means from about 300 nm up. Thinner films need the fitting of section 11.
 
@@ -199,7 +199,7 @@ Thinner still, the reflectance becomes almost blind. A 1 nm SiO$_2$ layer on Si 
 
 ## 9. Why measure at more than one angle of incidence?
 
-All the computations so far assumed standard spectroscopic ellipsometry: one fixed angle of incidence, wavelength scanned. Yet for any single curve in Figure 5, there may be several $(d, N_1)$ pairs that produce a nearly indistinguishable reflectance spectrum. Reduce the thickness slightly while raising the index slightly, and the fringe positions barely move.
+All the computations so far assumed standard spectroscopic ellipsometry: one fixed angle of incidence, wavelength scanned. Yet for any single curve in Fig 5, there may be several $(d, N_1)$ pairs that produce a nearly indistinguishable reflectance spectrum. Reduce the thickness slightly while raising the index slightly, and the fringe positions barely move.
 
 When thickness and index are fitted together, this correlation appears as two nearly parallel columns of the Jacobian. The normal equations then approach a singular matrix. The [LM post](/en/posts/optimization-levenberg-marquardt/) showed the normal equations approaching singularity because the Jacobian itself went to zero. That post fitted thickness alone, so the cause differs, but the symptom, an unstable fit, is the same.
 
@@ -228,7 +228,7 @@ def smm_reflectance_tensor(n_list, d_list, theta0, wavelength, pol="s"):
 
 `_interface_matrix` and `_layer_matrix` are the array versions of the interface and layer matrices of section 5, and are included in the full code. From the two resulting tensors $r_p(\theta,\lambda)$ and $r_s(\theta,\lambda)$, computing $\rho$, $\Psi$, $\Delta$ and $M_{sample}$ as in section 7 makes $M_{sample}$ itself a four-dimensional tensor with (angle, wavelength) axes. The PSG-sample-PSA chain of post 2 must then be evaluated not once per angle but for every angle recorded in a single exposure at the same time.
 
-Figure 6 shows $\Psi$ and $\Delta$ computed in one pass over the full grid of 0–85° and 400–1000 nm for the same SiO$_2$(300 nm)/Si structure.
+Fig 6 shows $\Psi$ and $\Delta$ computed in one pass over the full grid of 0–85° and 400–1000 nm for the same SiO$_2$(300 nm)/Si structure.
 
 <img src="/assets/img/posts/ellipsometry-thin-film-multilayer-reflectance/en/fig4-angle-wavelength-map.png" alt="Ellipsometric parameters Psi and Delta over angle and wavelength computed with an SMM tensor" width="760">
 _Fig 6. $\Psi$ (left) and $\Delta$ (right) of a SiO2(300 nm)/Si structure, computed with SMM in one pass over the full angle × wavelength grid. The maximum on the bright band at 446 nm and 70.5° is where $$r_s\approx0$$, the dark spot at 657 nm and 75.6° is where $$r_p\approx0$$, and in the $\Delta$ map the colours wind once around each spot._
@@ -237,7 +237,7 @@ At low angles $\Psi$ varies only gently with wavelength, but around 70–80° tw
 
 At 657 nm and 75.6° the round-trip phase $2\beta_{phase}$ is almost exactly $2\pi$. As section 1 showed, the film then behaves as if absent, and the pseudo-Brewster angle of the Si substrate itself (about 75.6°) shows through. This is the sensitive angular region of section 9.
 
-In the $\Delta$ map the colours wind once around each of the two spots. Each is a phase singularity: going once around it changes $\Delta$ by 360°. Fixing the wavelength and sweeping the angle close to one therefore flips $\Delta$ by nearly 150° within a few degrees (Figure 7(b)). Thickness and index combinations that a wavelength scan can hardly tell apart are likely to separate once the $\Psi$ and $\Delta$ values in this region are compared too.
+In the $\Delta$ map the colours wind once around each of the two spots. Each is a phase singularity: going once around it changes $\Delta$ by 360°. Fixing the wavelength and sweeping the angle close to one therefore flips $\Delta$ by nearly 150° within a few degrees (Fig 7(b)). Thickness and index combinations that a wavelength scan can hardly tell apart are likely to separate once the $\Psi$ and $\Delta$ values in this region are compared too.
 
 ### Do two models that look alike at one angle separate in an angle scan?
 
@@ -274,7 +274,7 @@ Two paths remain. The numerical one, fitting this reflection model to measured d
 
 ## References
 
-- Youngjoon Kim, "라인 스캔 분광기와 후초점면 분광 간섭을 이용한 스냅샷 각도 분해 엘립소메트리 개발" [Development of snapshot angle-resolved ellipsometry using a line-scan spectrometer and back-focal-plane spectral interference], Ph.D. dissertation, Seoul National University, 2025 (in Korean), sections 2.4–2.5.
+- Youngjoon Kim, "라인 스캔 분광기와 후초점면 분광 간섭을 이용한 스냅샷 각도 분해 엘립소메트리 개발" [Snapshot angle-resolved spectroscopic ellipsometry using line-scan spectrometer and back focal plane spectral interference], Ph.D. dissertation, Seoul National University, 2025 (in Korean), sections 2.4–2.5.
 - O.S. Heavens, *Optical Properties of Thin Solid Films*, Dover, 1991 (the standard derivation of the characteristic matrix method).
 - M. Born and E. Wolf, *Principles of Optics*, 7th ed., Cambridge University Press, 1999, ch. 1 (matrix formulation of multilayer reflection and transmission). It uses the time factor $e^{-i\omega t}$, so the sign of the imaginary unit is opposite to this series ($e^{j\omega t}$).
 - R. M. A. Azzam and N. M. Bashara, *Ellipsometry and Polarized Light*, North-Holland, 1977, section 4.6 (the scattering-matrix formalism with interface and layer matrices, eqs. 4.146–4.170).

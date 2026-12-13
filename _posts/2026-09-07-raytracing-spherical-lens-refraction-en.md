@@ -31,7 +31,7 @@ One face of the lens is an arc of a circle with centre $(c_x, c_y)$ and radius o
 
 The difficulty is that only one of them is where the ray physically strikes the lens surface. The other is either the point met by extending the ray backwards, or a point outside the region the lens surface occupies, somewhere on the rest of the sphere. The two are therefore called candidates rather than answers, and the true intersection is picked by whether it falls within the lens boundary.
 
-The code obtains the two candidates from two different trigonometric identities, one using `arccos` and one using `arcsin`. Figure 1(a) shows the case of a ray arriving at height $y=100$ mm. The `arcsin` candidate lies on the lens surface ($x=44.99$ mm); the `arccos` candidate lies on the far side of the same circle ($x=-1944.99$ mm). Only the first falls inside the extent of the lens surface (green box).
+The code obtains the two candidates from two different trigonometric identities, one using `arccos` and one using `arcsin`. Fig 1(a) shows the case of a ray arriving at height $y=100$ mm. The `arcsin` candidate lies on the lens surface ($x=44.99$ mm); the `arccos` candidate lies on the far side of the same circle ($x=-1944.99$ mm). Only the first falls inside the extent of the lens surface (green box).
 
 <img src="/assets/img/posts/raytracing-spherical-lens-refraction/en/fig4-candidates-sag.png" alt="The two intersections of an extended ray with a spherical surface, and the sag measured from the vertex tangent plane" width="760">
 _Fig 1. (a) The line through the $y=100$ mm ray meets the full circle of surface R2 (grey dashed) twice. Only the `arcsin` candidate (filled circle), which lies inside the extent of the lens surface (green box), is kept; the `arccos` candidate on the far side of the circle (open circle) is rejected. (b) Close-up of surface R2, stretched horizontally. Measured from the vertex tangent plane (black dashed), the sag is 31.75 mm at the rim and 5.01 mm at $y=100$ mm, where the ray lands._
@@ -89,7 +89,7 @@ def _pick_candidate(boundary, offset, wc, xc, yc, ws, xs, ys, ref_x, ref_y):
         return ws, xs, ys
 ```
 
-To see what `offset` is, one more property of the surface is needed. A sphere is not a plane. Measured against the plane tangent to the lens at its vertex, the surface falls away from that plane the further one moves from the optical axis. That departure is the sag, and at the rim of the lens ($D/2$) it equals $\mathrm{sag} = R - \sqrt{R^2 - (D/2)^2}$. For the lens in this post ($R=1000$ mm, $D=500$ mm) the sag at the rim is 31.75 mm (Figure 1(b)). A lens 100 mm thick at the centre is therefore only $100 - 2 \times 31.75 = 36.5$ mm thick at the edge.
+To see what `offset` is, one more property of the surface is needed. A sphere is not a plane. Measured against the plane tangent to the lens at its vertex, the surface falls away from that plane the further one moves from the optical axis. That departure is the sag, and at the rim of the lens ($D/2$) it equals $\mathrm{sag} = R - \sqrt{R^2 - (D/2)^2}$. For the lens in this post ($R=1000$ mm, $D=500$ mm) the sag at the rim is 31.75 mm (Fig 1(b)). A lens 100 mm thick at the centre is therefore only $100 - 2 \times 31.75 = 36.5$ mm thick at the edge.
 
 The `offset` is 1 % of this sag, 0.32 mm. A point sitting exactly on the lens boundary can be judged to lie outside it because of floating-point error. The `offset` is a margin that prevents this.
 
@@ -117,10 +117,10 @@ _Fig 2. Eleven parallel rays pass through a biconvex lens (R1=1000 mm, R2=-1000 
 
 The lens sits at the origin, and the source is a bundle of eleven parallel rays 200 mm across, starting at $x=1000$ mm and travelling in the $-x$ direction. The rays appear to meet at a single point near $x \approx -1000$ mm behind the lens. Zoomed in, the outer rays cross the axis slightly earlier. Section 3 measures by how much.
 
-A real lens behaves the same way. Figure 3 shows an experiment in which five parallel laser beams are sent into a thin biconvex lens. This is exactly the scene that the 2D ray tracer of this series computes.
+A real lens behaves the same way. Fig 3 shows an experiment in which five parallel laser beams are sent into a thin biconvex lens. This is exactly the scene that the 2D ray tracer of this series computes.
 
 <img src="/assets/img/posts/raytracing-spherical-lens-refraction/ext-laser-biconvex-lens.jpg" alt="Five parallel laser beams entering a thin biconvex lens and crossing near one spot" width="700">
-_Fig 3. Parallel beams from a five-line laser source (left) pass through a thin biconvex lens, cross near one spot and spread out again. The beams converging toward a point behind the lens is the same behaviour as in Figure 2. (Source: Карас Студио, [28. Сферна аберација со ласери](https://commons.wikimedia.org/wiki/File:28._%D0%A1%D1%84%D0%B5%D1%80%D0%BD%D0%B0_%D0%B0%D0%B1%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%98%D0%B0_%D1%81%D0%BE_%D0%BB%D0%B0%D1%81%D0%B5%D1%80%D0%B8.ogv), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), frame from the video, cropped)_
+_Fig 3. Parallel beams from a five-line laser source (left) pass through a thin biconvex lens, cross near one spot and spread out again. The beams converging toward a point behind the lens is the same behaviour as in Fig 2. (Source: Карас Студио, [28. Сферна аберација со ласери](https://commons.wikimedia.org/wiki/File:28._%D0%A1%D1%84%D0%B5%D1%80%D0%BD%D0%B0_%D0%B0%D0%B1%D0%B5%D1%80%D0%B0%D1%86%D0%B8%D1%98%D0%B0_%D1%81%D0%BE_%D0%BB%D0%B0%D1%81%D0%B5%D1%80%D0%B8.ogv), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), frame from the video, cropped)_
 
 ## 3. Is the calculation right?
 
@@ -154,7 +154,7 @@ position error: 0.00e+00 mm
 
 The entry surface comes back exactly reversed (2 → 1). The retraced ray returns to the original first refraction point (44.987, 100 mm) with zero position error, and recovers its direction, reversed in sign, to within floating-point round-off (1e-16).
 
-In the upper panel of Figure 4 the two paths cannot be told apart. The lower panel shows the height difference between them at the same $x$. It is zero on the exit side, and on the incident side it stays below $3 \times 10^{-13}$ mm even at $x=1000$ mm.
+In the upper panel of Fig 4 the two paths cannot be told apart. The lower panel shows the height difference between them at the same $x$. It is zero on the exit side, and on the incident side it stays below $3 \times 10^{-13}$ mm even at $x=1000$ mm.
 
 <img src="/assets/img/posts/raytracing-spherical-lens-refraction/en/fig2-reversibility.png" alt="Reversibility check: forward and retraced paths, and the height difference between them" width="600">
 _Fig 4. Top: the retrace of the reversed exit ray (red dashed) overlaps the forward path (blue solid) all the way from the lens to x=1000 mm (vertical scale stretched). Bottom: height difference between the two paths at the same $x$ (log scale). Where the difference is exactly zero it is drawn at the floor ($10^{-17}$). The largest difference, $2.8 \times 10^{-13}$ mm, occurs at $x=1000$ mm._
@@ -196,7 +196,7 @@ Rays entering within 20 mm of the axis agree with theory to 0.062 %. The 20 mm i
 
 Rays entering at the edge of the beam, 100 mm off axis, by contrast focus closer to the lens than the paraxial focus. The 15.220 mm in the output is measured from the focus of the $y_0=20$ mm ray; measured from the paraxial theoretical focus it is 15.845 mm. The spherical aberration of a simple biconvex lens is undercorrected, meaning that the focus moves toward the lens as the ray moves outward (Hecht, section 6.3). The simulation departs in the same direction.
 
-How does the shift depend on ray height? Tracing rays at heights $y_0$ in 5 mm steps gives Figure 5.
+How does the shift depend on ray height? Tracing rays at heights $y_0$ in 5 mm steps gives Fig 5.
 
 <img src="/assets/img/posts/raytracing-spherical-lens-refraction/en/fig3-focus-vs-theory.png" alt="Focus shift versus ray height" width="600">
 _Fig 5. Shift of the focus toward the lens, measured from the paraxial theoretical focus, as a function of ray height $$y_0$$ (red dots: ray trace). The blue line is $$k y_0^2$$ with the coefficient $k$ taken from the $$y_0=1$$ mm ray. The points follow the parabola; even at $$y_0=100$$ mm they depart from it by only 1.4 %._
@@ -205,10 +205,10 @@ The points follow a parabola. The shift grows as the square of the ray height. D
 
 The same law explains why the paraxial focus earlier sat 0.625 mm toward the lens from theory. That paraxial focus was measured with the $$y_0=20$$ mm ray, so this ray too had been pulled in by the square law. A working rule follows as well. For this lens over $$y_0\le100$$ mm, halving the beam diameter cuts the spherical aberration to a quarter.
 
-What this aberration looks like in a real lens is shown in Figure 6: a laser beam passing through a plano-convex lens in a scattering medium.
+What this aberration looks like in a real lens is shown in Fig 6: a laser beam passing through a plano-convex lens in a scattering medium.
 
 <img src="/assets/img/posts/raytracing-spherical-lens-refraction/ext-lens-spherical-aberration.jpg" alt="A laser beam passing a plano-convex lens and converging into a caustic rather than a point" width="600">
-_Fig 6. A laser beam entering from the left leaves a plano-convex lens through its convex face (the rounded part in the middle) and becomes visible in a scattering medium. It does not converge to a point: light near the edge comes together first, close to the lens, tracing a sharp caustic. This is the tendency computed in Figure 5, that rays farther from the axis focus closer to the lens, seen with the eye in a different lens. (Source: Adam Gabrys, [Lens spherical aberration RL](https://commons.wikimedia.org/wiki/File:Lens_spherical_aberration_RL.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0))_
+_Fig 6. A laser beam entering from the left leaves a plano-convex lens through its convex face (the rounded part in the middle) and becomes visible in a scattering medium. It does not converge to a point: light near the edge comes together first, close to the lens, tracing a sharp caustic. This is the tendency computed in Fig 5, that rays farther from the axis focus closer to the lens, seen with the eye in a different lens. (Source: Adam Gabrys, [Lens spherical aberration RL](https://commons.wikimedia.org/wiki/File:Lens_spherical_aberration_RL.jpg), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0))_
 
 ## Summary
 

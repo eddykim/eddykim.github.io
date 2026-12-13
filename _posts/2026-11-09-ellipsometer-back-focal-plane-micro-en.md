@@ -42,7 +42,7 @@ The back focal plane is the rear focal plane of the objective. Rays that leave t
 
 In the back focal plane, position means angle. Where the image plane shows where light came from, the back focal plane shows which way it went. The two planes are not conjugate planes. They are related by a Fourier transform, so what is a point in one is a spread distribution in the other.
 
-Microscopists look into the back focal plane through a Bertrand lens to align the illumination, such as the lamp filament and the condenser aperture, for the same reason. That plane shows angles. Figure 1 shows the relation with rays.
+Microscopists look into the back focal plane through a Bertrand lens to align the illumination, such as the lamp filament and the condenser aperture, for the same reason. That plane shows angles. Fig 1 shows the relation with rays.
 
 <img src="/assets/img/posts/ellipsometer-back-focal-plane-micro/ext-conoscopy-relay.png" alt="Ray diagram in which two lenses form a directions image and then an image of the object" width="760">
 _Figure 1. Ray diagram of a two-lens imaging system. Rays leaving different points of the object in the same direction (same colour) meet at one point in the back focal plane of Lens 1, the "Directions Image", and Lens 2 turns that directions image back into an image of the object. (Source: Panjasan, [Cono-2](https://commons.wikimedia.org/wiki/File:Cono-2.png), [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0))_
@@ -66,7 +66,7 @@ Here $r$ is the pupil radius normalized to 1. The centre ($r = 0$) is normal inc
 <img src="/assets/img/posts/ellipsometer-back-focal-plane-micro/en/fig1-bfp-mapping.png" alt="Radius in the back focal plane maps to angle of incidence" width="780">
 _Figure 2. Normalized radius in the back focal plane versus angle of incidence. Left, the curves for several numerical apertures, which steepen towards the rim. Right, iso-angle rings drawn on the back focal plane of an NA 0.90 objective; the rim is at $64.2°$ and the Brewster angle of fused silica (green ring, $55.6°$) lies inside it._
 
-The numerical aperture therefore fixes the range of angles available. NA 0.55 reaches $33.4°$, NA 0.90 reaches $64.2°$, and NA 0.95 reaches $71.8°$. The numerical aperture is engraved on the barrel next to the magnification (Figure 3).
+The numerical aperture therefore fixes the range of angles available. NA 0.55 reaches $33.4°$, NA 0.90 reaches $64.2°$, and NA 0.95 reaches $71.8°$. The numerical aperture is engraved on the barrel next to the magnification (Fig 3).
 
 <img src="/assets/img/posts/ellipsometer-back-focal-plane-micro/ext-objective-100x.jpg" alt="An oil-immersion objective engraved with its magnification and numerical aperture" width="600">
 _Figure 3. An oil-immersion objective engraved with its magnification and numerical aperture. "100×/1,25 Oil" means 100× magnification, NA 1.25 and use in immersion oil; "∞/0.17" means infinity-corrected optics and a 0.17 mm cover glass. A dry objective, used without oil, cannot exceed NA 1, and its practical limit is about 0.95. (Source: QuodScripsiScripsi, [Objective zeiss 100x](https://commons.wikimedia.org/wiki/File:Objective_zeiss_100x.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en))_
@@ -121,13 +121,13 @@ $$\cos 2\Psi = \frac{-\alpha_2}{1+\alpha_4}, \qquad \sin 2\Psi\,\cos\Delta = \fr
 <img src="/assets/img/posts/ellipsometer-back-focal-plane-micro/en/fig3-annular-readout.png" alt="Pupil intensity and annular demodulation" width="780">
 _Figure 5. A synthesized example of annular acquisition (32.9 nm SiO$$_2$$ on Si, 632.8 nm, NA 0.90). Left, pupil intensity with polarizer and analyzer both along $x$. Centre, intensity around the white ring ($46.1°$ incidence) and its $2\phi$ and $4\phi$ components. Right, $\Psi$ and $\Delta$ recovered at each radius. The data are noise-free, so the recovered values (markers) sit on the true values (pale lines)._
 
-Putting the values in Figure 5(b), $\alpha_2 = -0.705$ and $\alpha_4 = 0.904$, into the inversion gives $\Psi = 34.13°$, the true value. The two coefficients of one ring fix $\Psi$ and $\cos\Delta$.
+Putting the values in Fig 5(b), $\alpha_2 = -0.705$ and $\alpha_4 = 0.904$, into the inversion gives $\Psi = 34.13°$, the true value. The two coefficients of one ring fix $\Psi$ and $\cos\Delta$.
 
 The four-lobed pattern on the left is the one Ye's paper describes. Two bright axes and the dark diagonals between them divide the pupil in a cross. Since polarizer and analyzer are both aligned to $x$, the vertical axis is the brighter one.
 
 The right panel shows what the method is worth. Without noise, a single image yields $\Psi$ and $\Delta$ from $6°$ to $64°$ of incidence at once. Work that meant swinging a goniometer and measuring again at each angle becomes a matter of reading a different radius.
 
-What is obtained, though, is $\cos\Delta$. The sign of $\Delta$ is lost here too. This is the very arrangement that Section 2 of Post 3 said misses the fourth row and column when polarizer and analyzer turn together. With no component to produce circular polarization, it cannot read $S_3$, just as the rotating analyzer of Post 1 could not. In addition, $\cos\Delta$ has zero slope near $0°$ and $180°$. Sensitivity to $\Delta$ therefore drops where $\Delta$ hugs $180°$, as it does at small angles in the right panel of Figure 5.
+What is obtained, though, is $\cos\Delta$. The sign of $\Delta$ is lost here too. This is the very arrangement that Section 2 of Post 3 said misses the fourth row and column when polarizer and analyzer turn together. With no component to produce circular polarization, it cannot read $S_3$, just as the rotating analyzer of Post 1 could not. In addition, $\cos\Delta$ has zero slope near $0°$ and $180°$. Sensitivity to $\Delta$ therefore drops where $\Delta$ hugs $180°$, as it does at small angles in the right panel of Fig 5.
 
 What is read in the back focal plane splits the work into three branches.
 
@@ -189,7 +189,7 @@ What the instrument averaged, the model must average too. The idea recurs across
 
 The thesis of [Post 4](/en/posts/ellipsometer-calibration/) was that the angle a dial reports is not the true angle. In Post 5 it was the retardance and the wavelength scale that drifted. In Post 6 it is the angle-of-incidence scale.
 
-Converting radius to angle needs only one number, the numerical aperture. Yet the value engraved on the barrel, as in Figure 3, cannot be trusted. The author's dissertation puts it this way.
+Converting radius to angle needs only one number, the numerical aperture. Yet the value engraved on the barrel, as in Fig 3, cannot be trusted. The author's dissertation puts it this way.
 
 > Because of the internal aperture of the objective, a discrepancy appears between the NA specified by the manufacturer and the NA actually measured.
 
@@ -258,4 +258,4 @@ Across six posts the question was a single one. What cannot be measured, and how
 - G. D. Feke, D. P. Snow, R. D. Grober, P. J. de Groot, L. Deck, "Interferometric back focal plane microellipsometry," *Appl. Opt.* **37**, 1796 (1998). The branch that reads phase.
 - P. R. T. Munro and P. Török, "Properties of high-numerical-aperture Mueller-matrix polarimeters," *Opt. Lett.* **33**(21), 2428 (2008). Jones averaging versus Mueller averaging.
 - J. Liu, Z. Jiang, S. Zhang, T. Huang, H. Jiang, S. Liu, "Calibration of polarization effects for the focusing lens pair in a micro-spot Mueller matrix ellipsometer," *Thin Solid Films* **766**, 139656 (2023). A parametric model for the focusing lens pair.
-- Young Joon Kim, "Development of snapshot angle-resolved ellipsometry using a line-scan spectrograph and back focal plane spectral interference," Ph.D. dissertation, Seoul National University, 2025, §1.3 and §4.1–4.3.
+- Young Joon Kim, "Snapshot angle-resolved spectroscopic ellipsometry using line-scan spectrometer and back focal plane spectral interference," Ph.D. dissertation, Seoul National University, 2025, §1.3 and §4.1–4.3.

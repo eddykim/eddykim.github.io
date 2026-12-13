@@ -12,7 +12,7 @@ description: "How light spreads past apertures and edges, from the Huygens–Fre
 math: true
 ---
 
-Hang a coin-sized disk on a thread and light it with a small point source, and it casts a round shadow on the wall. If light travelled only in straight lines, the whole shadow would be dark. Yet right at its centre there is a bright spot (Figure 1). Why is a place that light apparently cannot reach bright?
+Hang a coin-sized disk on a thread and light it with a small point source, and it casts a round shadow on the wall. If light travelled only in straight lines, the whole shadow would be dark. Yet right at its centre there is a bright spot (Fig 1). Why is a place that light apparently cannot reach bright?
 
 <img src="/assets/img/posts/wave-optics-diffraction/ext-arago-spot.jpg" alt="Photograph of the bright spot (Arago spot) at the centre of a disk's shadow" width="460">
 _Figure 1. The shadow of a disk 5.8 mm in diameter. Sunlight was narrowed through a hole about 0.5 mm across to act as a point source, with 1.53 m from source to disk and 1.83 m from disk to the paper screen. The bright spot at the centre of the shadow is the Arago spot, and rainbow-coloured rings surround the shadow's edge. (Source: Aleksandr Berdnikov, [A photograph of the Arago spot](https://commons.wikimedia.org/wiki/File:A_photograph_of_the_Arago_spot.png), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))_
@@ -57,12 +57,12 @@ This theory treats light as a single scalar rather than a vector, and it holds o
 
 ### How does the light change shape with distance?
 
-What do we get if we actually carry out the integral? Figure 2 shows a 100 µm wide slit illuminated by a plane wave, with the intensity behind it calculated as a function of distance.
+What do we get if we actually carry out the integral? Fig 2 shows a 100 µm wide slit illuminated by a plane wave, with the intensity behind it calculated as a function of distance.
 
 <img src="/assets/img/posts/wave-optics-diffraction/en/fig2-slit-near-to-far.png" alt="Light spreading behind a 100 µm slit with distance, and intensity cross-sections at four distances" width="780">
 _Figure 2. Intensity behind a slit 100 µm wide (half-width a = 50 µm) illuminated by a 0.5 µm plane wave. (a) Side view out to 60 mm behind the slit (square root of intensity, corresponding to the amplitude); the white dashes are the geometric shadow boundary. (b)–(e) Cross-sections at distances where the Fresnel number $$N_F = a^2/\lambda z$$ is 10, 1, 0.5 and 0.1. Grey is the geometrical-optics answer, red is the diffraction calculation and the black dashes are the Fraunhofer approximation. Just behind the slit, ripples sit on the shape of the shadow; further away the shape turns into a sinc² pattern and widens._
 
-Figure 2 reads in three stages. Just behind the slit (b), the light keeps nearly the shape of the slit, with ripples only near the edges. A little further (c), the ripples from the edges spread to the middle and change the shape substantially. Far away (e), the light spreads much wider than the slit, and from then on it only grows in size without changing shape. The first two stages are called Fresnel diffraction and the last Fraunhofer diffraction. They are not different phenomena but the same integral seen at different distances [4].
+Fig 2 reads in three stages. Just behind the slit (b), the light keeps nearly the shape of the slit, with ripples only near the edges. A little further (c), the ripples from the edges spread to the middle and change the shape substantially. Far away (e), the light spreads much wider than the slit, and from then on it only grows in size without changing shape. The first two stages are called Fresnel diffraction and the last Fraunhofer diffraction. They are not different phenomena but the same integral seen at different distances [4].
 
 ### Where does "far" begin?
 
@@ -74,11 +74,11 @@ $$
 
 Here $a$ is the half-width of the aperture, or the radius for a circular aperture. $z$ is the distance from the aperture to the observation plane. This number is called the Fresnel number. The Fresnel number measures the area of the aperture in units of the area $\lambda z$.
 
-If $N_F$ is much larger than 1 we see a shadow, near 1 a Fresnel pattern, and much smaller than 1 a Fraunhofer pattern. The $N_F = 0.5$ of Figure 2(d) is roughly the boundary. At that distance, the far-field spread $\lambda z/2a$ equals the slit's half-width $a$.
+If $N_F$ is much larger than 1 we see a shadow, near 1 a Fresnel pattern, and much smaller than 1 a Fraunhofer pattern. The $N_F = 0.5$ of Fig 2(d) is roughly the boundary. At that distance, the far-field spread $\lambda z/2a$ equals the slit's half-width $a$.
 
 We can now answer half of the first question. Think of the shadow of a hand on a wall 1 m away. Taking the half-width of the hand as 2.5 cm gives $N_F = 1250$. The shadow follows geometrical optics, and fringes appear only in a band about $\sqrt{\lambda z} \approx 0.7$ mm wide at the edge.
 
-Moreover, a lamp is an extended source, so its spatial coherence, discussed in Part 2, is short. The patterns made by different points of the source are slightly offset, and as they overlap even that narrow band is washed out. That is why the photograph in Figure 1 narrowed the sunlight through a 0.5 mm hole.
+Moreover, a lamp is an extended source, so its spatial coherence, discussed in Part 2, is short. The patterns made by different points of the source are slightly offset, and as they overlap even that narrow band is washed out. That is why the photograph in Fig 1 narrowed the sunlight through a 0.5 mm hole.
 
 ## 2. Why is the centre of a shadow bright?
 
@@ -90,28 +90,28 @@ $$
 
 The zone radius grows as the square root of the zone number, and every zone has the same area $\pi\lambda z$. For collimated He-Ne laser light (633 nm) viewed from a point 1.58 m away, the first zone has a radius of 1 mm [1]. The Fresnel number defined in Section 1 is nothing other than the number of zones inside the aperture.
 
-What happens when the contributions of all the zones are added? Neighbouring zones differ on average by half a wavelength in their distance to $P$, so they nearly cancel each other's contributions. Drawn with phasors, this situation becomes Figure 3(a). Within one zone the phase turns from 0 to 180°, so chopping a zone's contribution into small pieces and chaining them gives a semicircle. The next zone draws the other semicircle. As the zones move outward, the obliquity factor $\cos\theta$ and the distance $1/r$ weaken their contributions slightly. So the circle does not close but winds inward into a spiral.
+What happens when the contributions of all the zones are added? Neighbouring zones differ on average by half a wavelength in their distance to $P$, so they nearly cancel each other's contributions. Drawn with phasors, this situation becomes Fig 3(a). Within one zone the phase turns from 0 to 180°, so chopping a zone's contribution into small pieces and chaining them gives a semicircle. The next zone draws the other semicircle. As the zones move outward, the obliquity factor $\cos\theta$ and the distance $1/r$ weaken their contributions slightly. So the circle does not close but winds inward into a spiral.
 
 <img src="/assets/img/posts/wave-optics-diffraction/en/fig3-fresnel-zones-arago.png" alt="Phasor spiral of Fresnel zones, on-axis intensity behind a circular hole, cross-section of a disk's shadow, on-axis intensity of a zone plate" width="780">
-_Figure 3. (a) Phasors chaining the contributions of 60 zones seen from an on-axis point (20λ from the aperture). Red and blue alternate, one zone each. The black arrow is the sum with only the first zone open, the green arrow the sum with nothing blocked. (b) On-axis intensity behind a circular hole of radius 1 mm. The horizontal axis is the Fresnel number, and the numbers are the counts of open zones. (c) Intensity on the screen calculated for the geometry of Figure 1 (disk diameter 5.8 mm, 550 nm point source). The grey band is the geometric shadow, and the inset magnifies the centre. (d) On-axis intensity of a zone plate with only the 20 odd-numbered zones open (log scale). At the focal length f = 10 cm the intensity rises 1600-fold, and foci also appear at f/3, f/5 and f/7._
+_Figure 3. (a) Phasors chaining the contributions of 60 zones seen from an on-axis point (20λ from the aperture). Red and blue alternate, one zone each. The black arrow is the sum with only the first zone open, the green arrow the sum with nothing blocked. (b) On-axis intensity behind a circular hole of radius 1 mm. The horizontal axis is the Fresnel number, and the numbers are the counts of open zones. (c) Intensity on the screen calculated for the geometry of Fig 1 (disk diameter 5.8 mm, 550 nm point source). The grey band is the geometric shadow, and the inset magnifies the centre. (d) On-axis intensity of a zone plate with only the 20 odd-numbered zones open (log scale). At the focal length f = 10 cm the intensity rises 1600-fold, and foci also appear at f/3, f/5 and f/7._
 
-Several things can be read straight off Figure 3(a).
+Several things can be read straight off Fig 3(a).
 
 - With nothing blocked (green), the sum is the arrow from the start of the spiral to its centre. It is half as long as the first zone alone (black). This means that an unobstructed plane wave equals half the contribution of the first zone.
 - With only the first zone open, the amplitude is twice the unobstructed value and the intensity four times. Blocking most of the light with an aperture actually makes the axis four times brighter.
 - With two zones open, the two semicircles almost close the circle and the sum is close to zero. Widening the aperture darkens the axis.
 
-Figure 3(b) shows this as a function of distance. Changing the distance behind a 1 mm radius hole changes the number of open zones $N_F$. The on-axis intensity swings between 4 for odd $N_F$ and 0 for even $N_F$. Moving a screen back and forth behind the aperture makes the centre of the pattern alternately bright and dark.
+Fig 3(b) shows this as a function of distance. Changing the distance behind a 1 mm radius hole changes the number of open zones $N_F$. The on-axis intensity swings between 4 for odd $N_F$ and 0 for even $N_F$. Moving a screen back and forth behind the aperture makes the centre of the pattern alternately bright and dark.
 
 Now return to the disk. The disk blocks the first few zones. The light on the axis comes from the zones outside the disk, and in phasor terms it is the arrow from some point in the middle of the spiral to its centre. Its length is half the contribution of the zone just outside the blocked ones. The zone contributions weaken very slowly, so this value is almost the same as with nothing blocked. The centre of the disk's shadow is as bright as it would be without the disk. This holds however many zones the disk covers.
 
 Computed exactly with the Rayleigh–Sommerfeld formula, the on-axis intensity is $z^2/(z^2+a^2)$. Here $a$ is the radius of the disk, and the value is close to 1 when the disk is far away. Only the one point on the axis is this bright. Move slightly to the side and the contributions of the outer zones fall out of step, so it quickly turns dark. The conclusion Poisson called absurd follows from a single zone picture.
 
-Figure 3(c) calculates the same geometry as Figure 1. The disk covers about 18 zones ($N_F \approx 18$). The intensity at the centre of the shadow is 1.00 times the value without the disk, and the first dark ring of the spot has a radius of 0.13 mm on the screen. The spot in the photograph looks larger than this. The 0.5 mm source hole is imaged as a 0.6 mm blur on the screen, and sunlight contains many wavelengths. The bright fringes outside the shadow also come out of the calculation.
+Fig 3(c) calculates the same geometry as Fig 1. The disk covers about 18 zones ($N_F \approx 18$). The intensity at the centre of the shadow is 1.00 times the value without the disk, and the first dark ring of the spot has a radius of 0.13 mm on the screen. The spot in the photograph looks larger than this. The 0.5 mm source hole is imaged as a 0.6 mm blur on the screen, and sunlight contains many wavelengths. The bright fringes outside the shadow also come out of the calculation.
 
 Knowing the zones also lets us focus light without a lens. Cover all the even-numbered zones and leave only the odd ones open, and the contributions of the remaining zones all add in the same direction. This is called a zone plate. Lord Rayleigh first conceived it in 1871 but left it only in an unpublished note, and Jacques-Louis Soret published it in 1875 [1].
 
-Cut the zone radii as $r_m = \sqrt{m\lambda f}$ and a focus appears at distance $f = r_1^2/\lambda$. Each open zone adds an amplitude of 2, so opening 20 odd zones gives an amplitude of 40 and an intensity 1600 times larger (Figure 3(d)) [1].
+Cut the zone radii as $r_m = \sqrt{m\lambda f}$ and a focus appears at distance $f = r_1^2/\lambda$. Each open zone adds an amplitude of 2, so opening 20 odd zones gives an amplitude of 40 and an intensity 1600 times larger (Fig 3(d)) [1].
 
 The same plate also makes foci at $f/3$, $f/5$, $f/7$, …. Seen from distance $f/3$, each zone of the plate covers three zones at that distance. Two of the three cancel and one remains. The on-axis intensity is therefore the same as at $f$, but the focus is narrower by the same factor and collects less energy. Because the focal length is inversely proportional to the wavelength, the chromatic aberration is also large.
 
@@ -121,14 +121,14 @@ Even so, zone plates replace lenses in the X-ray region. At X-ray wavelengths th
 
 When a knife edge blocks half the light, where exactly is the boundary of its shadow? For anyone measuring the edge of an object in an image taken with coherent light, this is a practical question.
 
-A straight edge has no circular symmetry, so the zones are strips parallel to the edge rather than concentric circles. Chaining the strips' contributions gives the Cornu spiral of Figure 4(c). It is an S-shaped curve joining the two points it spirals into, and these two end points are called the eyes (the white circles in Figure 4(c)).
+A straight edge has no circular symmetry, so the zones are strips parallel to the edge rather than concentric circles. Chaining the strips' contributions gives the Cornu spiral of Fig 4(c). It is an S-shaped curve joining the two points it spirals into, and these two end points are called the eyes (the white circles in Fig 4(c)).
 
 The amplitude at an observation point is the length of the arrow from a point on the curve to the upper eye. As the observation point moves into the shadow, the starting point moves toward the upper eye and the arrow shortens. As it moves into the lit side, the starting point travels along the lower spiral and the arrow length rises and falls.
 
 <img src="/assets/img/posts/wave-optics-diffraction/en/fig4-straight-edge.png" alt="Intensity behind a knife edge, the curve rescaled by √(λz), and the Cornu spiral" width="780">
 _Figure 4. (a) Intensity at three distances behind a straight edge illuminated by a plane wave (0.5 µm). x = 0 is the geometric shadow boundary, and the negative side is the shadow. (b) Rescaling the horizontal axis to $w$, proportional to $\sqrt{\lambda z}$, makes the three curves collapse onto one. The intensity is 1/4 at the boundary and 1.37 at the first maximum. (c) The Cornu spiral. The amplitude at an observation point is the length of the arrow from the marked point to the upper eye (blue: boundary, red: first maximum, green: in the shadow, w = −1)._
 
-Three things can be read from Figure 4. First, the intensity at the geometric boundary (x = 0) is exactly 1/4. At the boundary the starting point sits at the very middle of the spiral, so the arrow is half as long as the unobstructed one, which is 1/4 in intensity. Second, the intensity falls off monotonically into the shadow without fringes. On the lit side it rises to a first maximum of 1.37 and then settles in decaying ripples [2, 5]. Third, the width of the fringes is proportional to $\sqrt{\lambda z}$ (Figure 4(b)). Increasing the distance 25-fold widens the fringes only 5-fold.
+Three things can be read from Fig 4. First, the intensity at the geometric boundary (x = 0) is exactly 1/4. At the boundary the starting point sits at the very middle of the spiral, so the arrow is half as long as the unobstructed one, which is 1/4 in intensity. Second, the intensity falls off monotonically into the shadow without fringes. On the lit side it rises to a first maximum of 1.37 and then settles in decaying ripples [2, 5]. Third, the width of the fringes is proportional to $\sqrt{\lambda z}$ (Fig 4(b)). Increasing the distance 25-fold widens the fringes only 5-fold.
 
 The first fact has a direct practical use. When viewing an edge with coherent light, taking the edge at the 50 % point, where the intensity is half, shifts it away from the shadow. With coherent light the edge is where the amplitude is half, which is where the intensity is 1/4. The same happens when a lens forms the image with coherent illumination, whereas with incoherent illumination 50 % is correct. This difference returns in Section 3 of Part 4 (Fourier imaging).
 
@@ -136,7 +136,7 @@ Methods for reading an edge in an image more precisely than a pixel are covered 
 
 ## 4. How does the far-field pattern relate to the aperture?
 
-Light that travelled far, as in Figure 2(e), stopped changing shape. How is that shape related to the aperture? Expanding the distance from an aperture point $(\xi, \eta)$ to an observation point $(x, y, z)$ for large $z$ gives
+Light that travelled far, as in Fig 2(e), stopped changing shape. How is that shape related to the aperture? Expanding the distance from an aperture point $(\xi, \eta)$ to an observation point $(x, y, z)$ for large $z$ gives
 
 $$
 r \approx z + \frac{x^2+y^2}{2z} - \frac{x\xi + y\eta}{z} + \frac{\xi^2+\eta^2}{2z}
@@ -170,17 +170,17 @@ Outside that point, therefore, the fields of the two screens have the same magni
 
 Thanks to this principle, the diameter of a hair or a thin wire can be measured with a single laser. Since it makes the same pattern as a slit of the same width, measuring the spacing of the zeros with the slit formula above gives the diameter.
 
-Figure 5 calculates four aperture shapes and their far-field patterns.
+Fig 5 calculates four aperture shapes and their far-field patterns.
 
 <img src="/assets/img/posts/wave-optics-diffraction/en/fig5-aperture-far-field.png" alt="A narrow rectangle, a square, a circle and a segmented hexagonal mirror aperture, with their far-field diffraction patterns" width="780">
 _Figure 5. Top row: apertures; bottom row: their far-field intensity (log scale, six decades). (a) A rectangle narrow in the horizontal direction spreads widely in the horizontal direction. (b) A square spreads in a cross perpendicular to its two pairs of sides. (c) A circle makes concentric rings. (d) An aperture made of 18 hexagonal segments and 3 secondary-mirror struts, like the Webb Space Telescope. The segments are placed with their top and bottom edges horizontal. Thick spikes stand perpendicular to the hexagon's straight edges, that is, at ±30° from the horizontal._
 
-Two rules can be read from Figure 5. First, the pattern is wide in the direction in which the aperture is narrow (a). Second, a straight edge sends out a spike perpendicular to itself (b, d). The secondary sources lined up along a straight edge cancel each other in directions parallel to the edge, but not in the direction perpendicular to it. That is also why street lamps shine as stars in night photographs: the straight edges of the camera's aperture blades make the spikes.
+Two rules can be read from Fig 5. First, the pattern is wide in the direction in which the aperture is narrow (a). Second, a straight edge sends out a spike perpendicular to itself (b, d). The secondary sources lined up along a straight edge cancel each other in directions parallel to the edge, but not in the direction perpendicular to it. That is also why street lamps shine as stars in night photographs: the straight edges of the camera's aperture blades make the spikes.
 
 <img src="/assets/img/posts/wave-optics-diffraction/ext-webb-focused-star.jpg" alt="A star imaged by the Webb Space Telescope after mirror alignment, with eight diffraction spikes" width="640">
 _Figure 6. A star imaged by the Webb Space Telescope after it completed primary-mirror alignment (fine phasing) on 11 March 2022. The six thick spikes come from the straight edges of the hexagonal mirror segments, and the two thin horizontal spikes come from the vertical strut. (Source: NASA/STScI, [Webb's First Image of Focused Star](https://commons.wikimedia.org/wiki/File:Webb%27s_First_Image_of_Focused_Star_%28potm2203a%29.tiff), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0))_
 
-Figure 6 is the real thing. Webb's eight spikes are made by the hexagonal mirror segments and the struts [6]. Figure 5(d) was calculated with the hexagons placed in the same orientation as in the photograph. So the thick spikes at ±30° from the horizontal stand in the same directions as in the photograph. The two thin horizontal spikes in the photograph are perpendicular to the vertical strut. The two lower struts run parallel to hexagon edges, so they make no spikes of their own, and theirs partly overlap the spikes from the hexagon edges. For astronomers, the shape of these spikes is a fingerprint of the telescope's aperture.
+Fig 6 is the real thing. Webb's eight spikes are made by the hexagonal mirror segments and the struts [6]. Fig 5(d) was calculated with the hexagons placed in the same orientation as in the photograph. So the thick spikes at ±30° from the horizontal stand in the same directions as in the photograph. The two thin horizontal spikes in the photograph are perpendicular to the vertical strut. The two lower struts run parallel to hexagon edges, so they make no spikes of their own, and theirs partly overlap the spikes from the hexagon edges. For astronomers, the shape of these spikes is a fingerprint of the telescope's aperture.
 
 The link to Part 2 also appears here. The van Cittert–Zernike theorem of Part 2 said that the spatial degree of coherence is the Fourier transform of the source's brightness distribution. This section says that the far field is the Fourier transform of the aperture function. The same mathematics sets coherence on one side and diffraction patterns on the other. That is why the degree of coherence of a round star and the diffraction pattern of a round aperture are both $2J_1(x)/x$. Section 5 is about that round aperture.
 
@@ -198,7 +198,7 @@ $$
 \sin\theta_1 = 1.22\,\frac{\lambda}{D}
 $$
 
-This is 22 % larger than the slit's $\lambda/b$. Why is it larger than for a slit? A circle narrows toward its edge. So it behaves like an effectively narrower aperture than a slit of the same width. When a lens forms this pattern in its focal plane, the angle becomes a distance and the radius of the first ring becomes $1.22\lambda f/D$. Here $f$ is the focal length of the lens. Figure 7 is a real pattern.
+This is 22 % larger than the slit's $\lambda/b$. Why is it larger than for a slit? A circle narrows toward its edge. So it behaves like an effectively narrower aperture than a slit of the same width. When a lens forms this pattern in its focal plane, the angle becomes a distance and the radius of the first ring becomes $1.22\lambda f/D$. Here $f$ is the focal length of the lens. Fig 7 is a real pattern.
 
 <img src="/assets/img/posts/wave-optics-diffraction/ext-pinhole-airy.jpg" alt="Photograph of the Airy pattern of a 0.09 mm pinhole illuminated by a red laser" width="600">
 _Figure 7. The Airy pattern of a 0.09 mm diameter pinhole illuminated by a red laser, photographed 65 mm behind it. The exposure saturates the central disk so that dozens of outer rings show. The photograph is 17.3 mm wide. (Source: Bautsch, [Beugungsscheibchen.k.720](https://commons.wikimedia.org/wiki/File:Beugungsscheibchen.k.720.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en))_
@@ -210,11 +210,11 @@ The absolute size is slightly off. Taking the red laser's wavelength as 635–65
 <img src="/assets/img/posts/wave-optics-diffraction/en/fig8-airy-resolution-focus.png" alt="Cross-sections of the Airy and slit patterns, encircled energy, two points at the Rayleigh spacing, and the intensity near focus" width="780">
 _Figure 8. (a) Far-field intensity of a circle of diameter D and a slit of width D (log scale). The dotted lines are the first three zeros of the Airy pattern. (b) Energy inside a given radius of the Airy pattern. The first, second and third dark rings enclose 83.8 %, 91.0 % and 93.8 %. (c) The image of two mutually incoherent points separated by the radius of the first dark ring (the Rayleigh criterion). The dip in the horizontal cut is 0.735 of the peak. (d) Intensity near the focus of an aberration-free lens (log scale, optical coordinates). The cyan dashes are the geometrical cone of light, and the white circles mark the first zeros on the axis._
 
-Figures 8(a) and (b) put numbers on the shape of the Airy pattern. The rings have 1.75 %, 0.42 % and 0.16 % of the central brightness, much dimmer than the side lobes of a slit [2]. Of the energy, 84 % lies in the central disk and 91 % inside the second dark ring [2]. So when talking about the sharpness of an image, looking only at the size of the disk is not far wrong. The formula for the energy inside a circle was given by Rayleigh in 1881 [2].
+Figs 8(a) and (b) put numbers on the shape of the Airy pattern. The rings have 1.75 %, 0.42 % and 0.16 % of the central brightness, much dimmer than the side lobes of a slit [2]. Of the energy, 84 % lies in the central disk and 91 % inside the second dark ring [2]. So when talking about the sharpness of an image, looking only at the size of the disk is not far wrong. The formula for the energy inside a circle was given by Rayleigh in 1881 [2].
 
 ### How far apart must two points be to look like two?
 
-When two stars sit close together, their Airy disks overlap. How far apart must they be to look like two? Rayleigh proposed taking as the boundary the case where the centre of one disk falls on the first dark ring of the other. The dip between the two peaks is then 0.735 of the peak (Figure 8(c)), and the eye can tell the two apart [2]. This is the Rayleigh criterion.
+When two stars sit close together, their Airy disks overlap. How far apart must they be to look like two? Rayleigh proposed taking as the boundary the case where the centre of one disk falls on the first dark ring of the other. The dip between the two peaks is then 0.735 of the peak (Fig 8(c)), and the eye can tell the two apart [2]. This is the Rayleigh criterion.
 
 $$
 \Delta\theta_{\min} = 1.22\,\frac{\lambda}{D}
@@ -236,7 +236,7 @@ The Strehl ratio and Maréchal criterion of [Geometrical Optics Foundations 4](/
 
 ### How does the light spread in front of and behind the focus?
 
-The Airy disk is a cross-section in the focal plane. How does the light spread in front of and behind the focus? Figure 8(d) calculates the region near the focus of an aberration-free lens, seen from the side. Following Born and Wolf, the axial distance $z$ and lateral distance $r$ were converted into the optical coordinates $u = k\,\mathrm{NA}^2 z$ and $v = k\,\mathrm{NA}\,r$ [2].
+The Airy disk is a cross-section in the focal plane. How does the light spread in front of and behind the focus? Fig 8(d) calculates the region near the focus of an aberration-free lens, seen from the side. Following Born and Wolf, the axial distance $z$ and lateral distance $r$ were converted into the optical coordinates $u = k\,\mathrm{NA}^2 z$ and $v = k\,\mathrm{NA}\,r$ [2].
 
 In geometrical optics the light would follow the cone drawn with dashed lines, gather at one point and spread again. Real light forms a bright region near the focus that is shaped like a cylinder, thicker than the cone. The on-axis intensity is $[\sin(u/4)/(u/4)]^2$, and the first zero is at $u = \pm 4\pi$, that is, $z = \pm 2\lambda/\mathrm{NA}^2$. Accepting a 20 % drop in intensity, the depth of focus is [2]
 
@@ -250,7 +250,7 @@ Also hidden in this figure is the phenomenon in which the phase passing through 
 
 ## 6. What changes when there are many slits?
 
-Shine white light on a CD and you see a rainbow (Figure 9). The information-bearing track on a CD's surface is wound in a tight spiral. Neighbouring turns of the track act like many slits placed side by side. What changes when there are many slits?
+Shine white light on a CD and you see a rainbow (Fig 9). The information-bearing track on a CD's surface is wound in a tight spiral. Neighbouring turns of the track act like many slits placed side by side. What changes when there are many slits?
 
 <img src="/assets/img/posts/wave-optics-diffraction/ext-cd-rainbow.jpg" alt="Rainbow-coloured rings made by light reflected from a CD and split by wavelength" width="460">
 _Figure 9. Diffraction from the surface of a CD. The closely spaced track acts as a reflection grating and sends white light to different angles by wavelength. (Source: Hapecko, [CD rainbow](https://commons.wikimedia.org/wiki/File:CD_rainbow.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))_
@@ -266,7 +266,7 @@ Here $\beta$ is the single-slit phase seen in Section 4, and $\alpha$ has the sa
 <img src="/assets/img/posts/wave-optics-diffraction/en/fig10-grating.png" alt="Far-field intensity of 2, 5 and 20 slits, and the sodium D lines resolved by two gratings" width="780">
 _Figure 10. (a) Far-field intensity of N slits of width 0.3d, drawn so that the principal peaks equal 1. The dashes are the single-slit envelope. The more slits, the thinner the principal peaks at the same positions, with N − 2 small peaks in between. (b) The sodium D lines (589.0 and 589.6 nm) entering the second diffraction order of a 600 lines/mm grating. The dotted lines are each line and the solid line their sum. With 400 lines they appear as one lump; with 600 lines they split in two._
 
-Where do the principal peaks stand? In Figure 10(a) the positions of the principal peaks do not depend on the number of slits. This is because they lie in the directions where the path differences of the light from all slits are integer multiples of the wavelength. Including obliquely incident light, the condition is
+Where do the principal peaks stand? In Fig 10(a) the positions of the principal peaks do not depend on the number of slits. This is because they lie in the directions where the path differences of the light from all slits are integer multiples of the wavelength. Including obliquely incident light, the condition is
 
 $$
 d(\sin\theta_m - \sin\theta_i) = m\lambda
@@ -282,7 +282,7 @@ $$
 \frac{\lambda}{\Delta\lambda} = mN
 $$
 
-The resolving power is the product of the diffraction order and the number of illuminated lines. The sodium D lines are 0.597 nm apart, so $\lambda/\Delta\lambda \approx 987$. In the second order, 494 lines are enough [1]. Figure 10(b) shows this. With 400 lines ($mN$ = 800) the two lines form one lump; with 600 lines ($mN$ = 1200) they split in two. A grating 15 cm long with 90,000 lines has $mN$ = 180,000 in the second order and resolves two lines 0.003 nm apart near 540 nm [1].
+The resolving power is the product of the diffraction order and the number of illuminated lines. The sodium D lines are 0.597 nm apart, so $\lambda/\Delta\lambda \approx 987$. In the second order, 494 lines are enough [1]. Fig 10(b) shows this. With 400 lines ($mN$ = 800) the two lines form one lump; with 600 lines ($mN$ = 1200) they split in two. A grating 15 cm long with 90,000 lines has $mN$ = 180,000 in the second order and resolves two lines 0.003 nm apart near 540 nm [1].
 
 What does the resolving power of a grating share with other spectroscopic instruments? The Fabry–Pérot of Part 1 overlapped beams bouncing hundreds of times off highly reflective mirrors. The grating does the same with tens of thousands of slits side by side. The Fourier transform spectroscopy of Part 2 obtained its resolution by scanning a long path difference. All three are alike in that the resolution is set by how long a path difference the interfering light spans.
 
@@ -304,18 +304,18 @@ $$
 
 This means that a component of spatial frequency $1/\Lambda$ is a plane wave travelling at angle $\theta$. This is the grating equation of Section 6 with $m = 1$. Any field can be written by Fourier transform as a sum of spatial-frequency components. Therefore any field is a sum of plane waves in different directions. This is called the angular spectrum [3, 4]. Free space spreads these plane waves out by direction. It is like a prism spreading light by colour, and Saleh and Teich liken it to a "spatial prism" [4].
 
-But if $\Lambda < \lambda$, then $\sin\theta > 1$ and no angle fits. Where does such a component go? Figure 11 gives the answer.
+But if $\Lambda < \lambda$, then $\sin\theta > 1$ and no angle fits. Where does such a component go? Fig 11 gives the answer.
 
 <img src="/assets/img/posts/wave-optics-diffraction/en/fig11-angular-spectrum.png" alt="A tilted plane wave behind a pattern of period 1.5λ, an evanescent wave behind a pattern of period 0.8λ, and the transfer function of free space" width="780">
 _Figure 11. (a) The field (real part) of light after a phase pattern of period 1.5λ. It becomes a single plane wave travelling at 41.8°. (b) Light after a pattern of period 0.8λ. It cannot travel and decays by 1/e every 0.21λ. (c) The factor by which the amplitude of each spatial-frequency component is multiplied after travelling a distance z through free space. Inside the grey band ($\lvert f\lambda\rvert < 1$) components pass unchanged with magnitude 1; outside, they vanish within a fraction of a wavelength._
 
-A component whose period is shorter than the wavelength becomes an evanescent wave that stays attached to the pattern and decays exponentially (Figure 11(b)). Travelling through free space amounts to multiplying each component by the transfer function [3]
+A component whose period is shorter than the wavelength becomes an evanescent wave that stays attached to the pattern and decays exponentially (Fig 11(b)). Travelling through free space amounts to multiplying each component by the transfer function [3]
 
 $$
 H(f_x, f_y) = \exp\!\left(i 2\pi z\sqrt{\frac{1}{\lambda^2} - f_x^2 - f_y^2}\right)
 $$
 
-Here $f_x, f_y$ are the spatial frequencies in the $x$ and $y$ directions, and $z$ is the propagation distance. Components with a positive quantity under the square root change only in phase and keep their magnitude. For a negative quantity the exponent becomes real and the magnitude shrinks (Figure 11(c)). This means that free space is a filter that passes only spatial frequencies up to $1/\lambda$.
+Here $f_x, f_y$ are the spatial frequencies in the $x$ and $y$ directions, and $z$ is the propagation distance. Components with a positive quantity under the square root change only in phase and keep their magnitude. For a negative quantity the exponent becomes real and the magnitude shrinks (Fig 11(c)). This means that free space is a filter that passes only spatial frequencies up to $1/\lambda$.
 
 What limit does this filter put on resolution? Under normal-incidence illumination, information in patterns with periods shorter than the wavelength vanishes before travelling even one wavelength from the object. So a lens far from the object cannot see such periods. Under oblique illumination the illumination frequency adds to that of the object pattern, so periods down to $\lambda/2$ still propagate. This is the fundamental limit of resolution, roughly $\lambda/2$ [3].
 
@@ -323,7 +323,7 @@ The $\lambda/D$ limit of Section 5 arises because the lens accepts only some of 
 
 How is this transfer function related to the Fresnel approximation of Section 4? Treating $f$ as small in the transfer function's square root and keeping the binomial expansion to the second term gives $e^{ikz}\exp[-i\pi\lambda z(f_x^2+f_y^2)]$. This is the same as the Fresnel approximation of Section 4 [3]. This means that the Fresnel approximation is a paraxial approximation that handles only small angles. So as long as the angles are small, it works well even close to the aperture, regardless of how large $N_F$ is. For a 1 cm radius aperture, a 1 m distance and 0.5 µm light, $N_F$ = 200, yet the error of the Fresnel approximation is negligible [4].
 
-This view is itself the computational method. Split the aperture field with an FFT, multiply by $H$, and transform back with an inverse FFT. Figures 2, 4 and 11 of this post and the probe of [Ptychography 3](/en/posts/ptycho-overlap-pie-epie/) were all computed this way. The practical catch is sampling. Two points are worth noting.
+This view is itself the computational method. Split the aperture field with an FFT, multiply by $H$, and transform back with an inverse FFT. Figs 2, 4 and 11 of this post and the probe of [Ptychography 3](/en/posts/ptycho-overlap-pie-epie/) were all computed this way. The practical catch is sampling. Two points are worth noting.
 
 - The first is the grid spacing. To hold all the propagating plane waves, the pixel spacing must be $\lambda/2$ or less. With a coarser grid, the large-angle components are cut off.
 - The second is the propagation distance. Consider a grid of $N$ pixels with spacing $\Delta x$. For the phase of the transfer function not to jump by more than π between neighbouring samples, roughly $z \le N\Delta x^2/\lambda$ is required. Propagating further makes light that crossed the periodic boundary come back from the other side and create spurious patterns. In that case widen the grid or switch to a far-field method. The far-field method computes the Fresnel approximation with a single FFT, and its output spacing is $\lambda z/N\Delta x$.

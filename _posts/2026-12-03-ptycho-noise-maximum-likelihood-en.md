@@ -15,7 +15,7 @@ When the specimen is easily damaged, as with X-rays or electrons, photons have t
 
 The data in the previous five posts had no noise. [Post 1](/en/posts/ptycho-computational-imaging-inverse-problem/) said that the noise model of photon-counting measurements would return in Post 6. This is that post.
 
-There are three questions. What happens to the algorithms so far when photons are scarce? What cost function reflects the noise properly, and how much better does it do? And what noise were the Fourier projections used so far assuming? The answer to the last question turns out to be the centre of this post. The calculations use the pinhole probe used since Post 3 and the 144-position Fermat spiral of Post 4. Each was repeated with three noise draws.
+There are three questions. What happens to the algorithms so far when photons are scarce? What cost function reflects the noise properly, and how much better does it do? And what noise were the Fourier projections used so far assuming? The answer to the last question turns out to be the centre of this post. To give the answer up front: the Fourier projection onto the measured amplitude was assuming that the amplitude fluctuates by the same amount in every pixel, and for pixels with more than a few photons that assumption is nearly indistinguishable from the noise of photon counting. The calculations use the pinhole probe used since Post 3 and the 144-position Fermat spiral of Post 4. Each was repeated with three noise draws.
 
 ## 1. How Much Does a Photon Count Fluctuate?
 

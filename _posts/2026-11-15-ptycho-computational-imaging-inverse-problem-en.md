@@ -39,7 +39,7 @@ If the edges are assumed to wrap around periodically, the matrix becomes a circu
 <img src="/assets/img/posts/ptycho-computational-imaging-inverse-problem/en/fig2-forward-model.png" alt="Original signal, blur kernels of the box and coded shutters, and the measurements from each" width="850">
 _Fig 2. The camera moves the same distance, but the measurement depends on how the shutter flutters. Left: the original signal. Centre: blur kernels of the box shutter (all 52 chips open) and the coded shutter (26 chips open). Right: the noiseless measurements from the two shutters._
 
-Fig. 2 includes a second shutter. Instead of staying open for all 52 chips, it opens and closes in a fixed sequence. This is the coded exposure of Raskar and colleagues (2006), which opens 26 of the 52 chips. What it changes is the subject of Section 7. Until then we work with the box shutter only.
+Fig 2 includes a second shutter. Instead of staying open for all 52 chips, it opens and closes in a fixed sequence. This is the coded exposure of Raskar and colleagues (2006), which opens 26 of the 52 chips. What it changes is the subject of Section 7. Until then we work with the box shutter only.
 
 ## 2. Why Does Dividing the Blur Backwards Break Down?
 
@@ -50,7 +50,7 @@ Goodman lists three defects of this naive approach. First, at frequencies the op
 <img src="/assets/img/posts/ptycho-computational-imaging-inverse-problem/en/fig3-transfer-function.png" alt="Transfer-function magnitude of the box and coded shutters" width="750">
 _Fig 3. The transfer-function magnitude of the box shutter (red) drops to zero at every multiple of 1/52 cycles per pixel; the coded shutter (blue) never reaches zero, at the cost of half the light. The vertical axis is logarithmic._
 
-The box shutter is the second case. A 52-sample box has a sinc-shaped transfer function that is exactly zero at 1/52, 2/52, … cycles per pixel, the points marked by triangles on the red curve in Fig. 3. Whatever the signal held at those frequencies is gone from the measurement.
+The box shutter is the second case. A 52-sample box has a sinc-shaped transfer function that is exactly zero at 1/52, 2/52, … cycles per pixel, the points marked by triangles on the red curve in Fig 3. Whatever the signal held at those frequencies is gone from the measurement.
 
 Without noise, then, can we invert? Yes. The components are gone, yet inversion still works because the signal has finite length. It ends at pixel 300, so the spectrum away from the zeros fixes the values at the zeros as well. There are 300 unknowns and 351 measurements.
 
@@ -96,12 +96,12 @@ The first term asks the solution to explain the measurement, the second to stay 
 
 $$ \hat{x} = \sum_i f_i \, \frac{u_i \cdot y}{s_i} \, v_i, \qquad f_i = \frac{s_i^2}{s_i^2 + \lambda^2} $$
 
-When $s_i \gg \lambda$, $f_i \approx 1$ and the component is kept; when $s_i \ll \lambda$, $f_i \approx 0$ and it is discarded. Only the components drowned in noise in Fig. 5 are suppressed. In the end, $\lambda$ is the threshold that decides from which singular value on we stop trusting the data.
+When $s_i \gg \lambda$, $f_i \approx 1$ and the component is kept; when $s_i \ll \lambda$, $f_i \approx 0$ and it is discarded. Only the components drowned in noise in Fig 5 are suppressed. In the end, $\lambda$ is the threshold that decides from which singular value on we stop trusting the data.
 
 <img src="/assets/img/posts/ptycho-computational-imaging-inverse-problem/en/fig6-tikhonov.png" alt="Tikhonov reconstructions for several lambda, lambda chosen by the discrepancy principle, and filter factors per singular value" width="900">
 _Fig 6. Left: Tikhonov reconstructions for $\lambda$ = 0.001 (grey), 0.052 (blue) and 0.5 (red); the dashed line is the true signal. Centre: residual (grey) and relative error (blue), with the $\lambda$ chosen by the discrepancy principle (red dashed). Right: filter factors for the three values of $\lambda$. Tikhonov regularization damps only the small-singular-value components._
 
-Too small a $\lambda$ (grey) leaves the noise in; too large (red) smears the signal as well. At the error-minimizing $\lambda = 0.052$ the relative error is 0.198. That point is the bottom of the blue curve in the middle panel of Fig. 6. Solving the same measurement without regularization gives roughly 1.2, so the error is almost six times smaller. The value differs slightly from the 1.5 in Fig. 4 because the noise realization is different.
+Too small a $\lambda$ (grey) leaves the noise in; too large (red) smears the signal as well. At the error-minimizing $\lambda = 0.052$ the relative error is 0.198. That point is the bottom of the blue curve in the middle panel of Fig 6. Solving the same measurement without regularization gives roughly 1.2, so the error is almost six times smaller. The value differs slightly from the 1.5 in Fig 4 because the noise realization is different.
 
 ### Wiener Filter and Maximum a Posteriori Estimate
 
@@ -115,7 +115,7 @@ That leaves the choice of $\lambda$. The "error-minimizing $\lambda$" above can 
 
 The most intuitive criterion is the discrepancy principle. The measurement contains noise. A solution that fits it more closely than the noise level ends up reconstructing the noise. So choose the $\lambda$ at which the residual $\lVert Ax - y \rVert$ equals the size of the noise, $\sigma \sqrt{m}$. Here $\sigma$ is the standard deviation of the noise and $m$ is the number of measurements.
 
-How good is a $\lambda$ chosen this way? As the middle panel of Fig. 6 shows, the principle gives $\lambda = 0.054$, practically the optimum, with a relative error of 0.200. Over 15 combinations of random seed and noise level, the worst case was only 6 % above the optimal error.
+How good is a $\lambda$ chosen this way? As the middle panel of Fig 6 shows, the principle gives $\lambda = 0.054$, practically the optimum, with a relative error of 0.200. Over 15 combinations of random seed and noise level, the worst case was only 6 % above the optimal error.
 
 The price is that $\sigma$ must be known. Measuring a detector's noise was the topic of [Metrology Image Processing 1](/en/posts/imgproc-sampling-noise-model/).
 
@@ -127,7 +127,7 @@ What if the matrix is millions by millions, too large for an SVD or an inverse? 
 
 $$ x_{k+1} = x_k + \omega A^{T}(y - A x_k) $$
 
-This is the Landweber iteration. Run to convergence, it reaches the least-squares solution, the ruined answer of Section 2. The path there is a different story; the left panel of Fig. 7 shows it.
+This is the Landweber iteration. Run to convergence, it reaches the least-squares solution, the ruined answer of Section 2. The path there is a different story; the left panel of Fig 7 shows it.
 
 <img src="/assets/img/posts/ptycho-computational-imaging-inverse-problem/en/fig7-landweber.png" alt="Landweber error versus iteration count and reconstructions at three iteration counts" width="850">
 _Fig 7. The relative error of the Landweber iteration is smallest, 0.18, at 303 iterations (left); run longer, the solution starts reconstructing the noise (right; dashed is the true signal). It improves first and deteriorates later._
@@ -159,7 +159,7 @@ Pushed to its limit, this direction can solve problems with more unknowns than m
 
 So far the measurement matrix $A$ was given, and only the computation changed. What if $A$ itself could be changed? In Section 2 the root of the trouble was the zeros of the transfer function. The fix is a blur without zeros.
 
-That is what the coded exposure of Raskar and colleagues does. Instead of leaving the shutter open for 52 chips, it opens 26 of them according to a binary code found by computer search. The camera moves just as far, but the blur kernel becomes a sparse code rather than a box. As the blue curve in Fig. 3 shows, its transfer function never touches zero. Its lowest point is 0.026, and its maximum is 0.5. The condition number drops from 231 to 17. The blur made by this shutter erases no frequency.
+That is what the coded exposure of Raskar and colleagues does. Instead of leaving the shutter open for 52 chips, it opens 26 of them according to a binary code found by computer search. The camera moves just as far, but the blur kernel becomes a sparse code rather than a box. As the blue curve in Fig 3 shows, its transfer function never touches zero. Its lowest point is 0.026, and its maximum is 0.5. The condition number drops from 231 to 17. The blur made by this shutter erases no frequency.
 
 It is not free. With the shutter open half the time, only half the light arrives. Which wins, the zeros removed or the light lost? For each shutter and each method, the best $\lambda$ was chosen and the errors compared. The answer turned out to depend on what kind of noise dominates. As read noise grows, the coded shutter's gain shrinks. With derivative Tikhonov the gain nearly vanishes at $\sigma = 0.01$ (0.169 → 0.156) and reverses at 0.03. With TV it is nearly a tie even at 0.03. Under shot noise, some gain almost always remains.
 

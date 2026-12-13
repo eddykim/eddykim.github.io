@@ -55,7 +55,7 @@ v = b2 * v + (1 - b2) * grad ** 2
 W -= lr * (m / (1 - b1 ** self._t)) / (np.sqrt(v / (1 - b2 ** self._t)) + eps)
 ```
 
-한 가지 주의할 것이 있다. 입력 반사율은 0.09~0.35 범위인데 출력 두께는 1200~1800이다. 이렇게 크기가 다른 입출력을 정규화(normalization)하지 않으면 학습이 아예 되지 않는다. 입력은 파장점별로 표준화하고, 출력은 $[-1,1]$로 선형 변환해 학습한 뒤 역변환했다. 전체 구현은 [`_code/optimization-nn-regression/`](https://github.com/eddykim/eddykim.github.io/tree/main/_code/optimization-nn-regression)에 있다.
+한 가지 주의할 것이 있다. 입력 반사율은 0.09~0.35 범위인데 출력 두께는 1200~1800이다. 이렇게 크기가 다른 입출력에 스케일 맞춤(normalization)을 하지 않으면 학습이 아예 되지 않는다. 입력은 파장점별로 표준화하고, 출력은 $[-1,1]$로 선형 변환해 학습한 뒤 역변환했다. 전체 구현은 [`_code/optimization-nn-regression/`](https://github.com/eddykim/eddykim.github.io/tree/main/_code/optimization-nn-regression)에 있다.
 
 ### 큰 망이 더 낫지 않다
 

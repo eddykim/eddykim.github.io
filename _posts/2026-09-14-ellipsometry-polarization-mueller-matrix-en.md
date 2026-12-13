@@ -37,7 +37,7 @@ A phase difference of 0 or $\pi$ gives a straight line through the origin regard
 <img src="/assets/img/posts/ellipsometry-polarization-mueller-matrix/en/fig1-polarization-trajectories.png" alt="Field trajectories for linear, circular and elliptical polarization" width="700">
 _Fig 2. Three trajectories from the same expression with only the amplitude ratio and phase difference changed. From left, (amplitude ratio, phase difference) is (1, 0), (1, π/2) and (0.55, π/4). The black dot marks $t=0$ and the red arrow the sense of rotation. The circle in the middle turns clockwise as seen looking into the source, so it is right-circular._
 
-All three trajectories in Figure 2 come from the same expression with only those two numbers changed. Post 1's $\Psi$ and $\Delta$ are exactly these two numbers. With light linearly polarized at 45° on the sample, the p and s components start with equal amplitude and phase, so the reflected ellipse has amplitude ratio $\lvert E_p \rvert/\lvert E_s \rvert = \tan\Psi$ and phase difference $\phi_p-\phi_s = \Delta$. In short, an ellipsometer measures the shape of the reflected ellipse. Describing a polarization state therefore reduces to the question of what mathematical object should represent this trajectory.
+All three trajectories in Fig 2 come from the same expression with only those two numbers changed. Post 1's $\Psi$ and $\Delta$ are exactly these two numbers. With light linearly polarized at 45° on the sample, the p and s components start with equal amplitude and phase, so the reflected ellipse has amplitude ratio $\lvert E_p \rvert/\lvert E_s \rvert = \tan\Psi$ and phase difference $\phi_p-\phi_s = \Delta$. In short, an ellipsometer measures the shape of the reflected ellipse. Describing a polarization state therefore reduces to the question of what mathematical object should represent this trajectory.
 
 ## 2. What can a Jones vector not describe?
 
@@ -47,7 +47,7 @@ $$ \mathbf{E} = \begin{bmatrix} \lvert E_x \rvert\, e^{j\phi_{e,x}} \\ \lvert E_
 
 The Jones vector expresses a polarization state with two complex numbers, four reals in all: two amplitudes and two phases. The overall phase does not show up in measurement, so three degrees of freedom remain. That compactness also simplifies propagation through an optical system. Represent each element by a 2×2 Jones matrix, and the state after several elements is just the ordered product of those matrices. This way of calculating is called Jones calculus.
 
-The difficulty lies in the premise. A Jones vector assumes that the two components hold a fixed phase relation, that is, a perfectly coherent oscillation. It treats the single trajectory of Figure 2 as persisting without wavering.
+The difficulty lies in the premise. A Jones vector assumes that the two components hold a fixed phase relation, that is, a perfectly coherent oscillation. It treats the single trajectory of Fig 2 as persisting without wavering.
 
 Light from a real source keeps its amplitude ratio and phase difference fixed only over short intervals of the order of the coherence time. Over longer times they often wander. Conversely, light that keeps them fixed, such as light fresh from a polarizer, is fully polarized however short its coherence time. The larger the wandering, the further the state drifts from "one fully polarized ellipse." A Jones vector has nowhere to put that wandering. An unpolarized state, such as natural light, in which the phase relation between $E_x$ and $E_y$ is entirely random, cannot be written as a Jones vector at all.
 
@@ -87,12 +87,12 @@ The more consequential difference is the range of states each can express. For a
 
 $$ S_0^2 \ge S_1^2 + S_2^2 + S_3^2 $$
 
-The slack in that inequality is exactly the territory a Jones vector cannot reach. Defining the degree of polarization $P = \sqrt{S_1^2+S_2^2+S_3^2}/S_0$, $P=1$ is fully polarized, $0<P<1$ partially polarized, and $P=0$ unpolarized. Figure 3 tells these three cases apart by the degree of polarization $P$.
+The slack in that inequality is exactly the territory a Jones vector cannot reach. Defining the degree of polarization $P = \sqrt{S_1^2+S_2^2+S_3^2}/S_0$, $P=1$ is fully polarized, $0<P<1$ partially polarized, and $P=0$ unpolarized. Fig 3 tells these three cases apart by the degree of polarization $P$.
 
 <img src="/assets/img/posts/ellipsometry-polarization-mueller-matrix/en/fig2-partial-polarization.png" alt="Ensembles of field trajectories for full, partial and zero polarization with the measured degree of polarization" width="700">
-_Fig 3. Ensembles of ellipses, each fully polarized at its instant. The share of one fixed ellipse (amplitude ratio 0.55 and phase difference π/4, as on the right of Figure 2) is 1, 0.5 and 0 from left to right, with random ellipses filling the rest. The degree of polarization computed from 2,000 ellipses is 1.00, 0.50 and 0.02; the middle and right panels draw 400 of them. A Jones vector can represent only the left panel._
+_Fig 3. Ensembles of ellipses, each fully polarized at its instant. The share of one fixed ellipse (amplitude ratio 0.55 and phase difference π/4, as on the right of Fig 2) is 1, 0.5 and 0 from left to right, with random ellipses filling the rest. The degree of polarization computed from 2,000 ellipses is 1.00, 0.50 and 0.02; the middle and right panels draw 400 of them. A Jones vector can represent only the left panel._
 
-Each panel can be read as the result of observing, repeatedly and over a period longer than the coherence time, a state that is fully polarized at any instant. Each instantaneous state is a single ellipse like those of Figure 2. On the left the same ellipse recurs exactly every time; it has the same shape as the ellipse on the right of Figure 2, and P=1.00. On the right a completely random ellipse appears each time, so that averaging leaves no preferred direction (P=0.02). The middle sits between them, with signal and noise mixed half and half (P=0.50). A Jones vector can express only the "single fixed frame" of the left panel.
+Each panel can be read as the result of observing, repeatedly and over a period longer than the coherence time, a state that is fully polarized at any instant. Each instantaneous state is a single ellipse like those of Fig 2. On the left the same ellipse recurs exactly every time; it has the same shape as the ellipse on the right of Fig 2, and P=1.00. On the right a completely random ellipse appears each time, so that averaging leaves no preferred direction (P=0.02). The middle sits between them, with signal and noise mixed half and half (P=0.50). A Jones vector can express only the "single fixed frame" of the left panel.
 
 Measuring a rough surface, a film of non-uniform thickness, or a transparent substrate with backside reflection on a real ellipsometer yields partially polarized light with P noticeably below 1. Published examples give 0.7–0.9. Jones calculus cannot be used in this case. This is why ellipsometry turns to the Stokes vector wherever depolarization has to be handled.
 
@@ -104,7 +104,7 @@ $$ S_{out} = M\, S_{in} $$
 
 Here each element of $M$ says how much of an input Stokes component is carried into an output Stokes component. The simplest example is an ideal depolarizer, $M = \mathrm{diag}(1, a, a, a)$ with $0 \le a \le 1$. It leaves $S_0$ alone and scales $S_1, S_2, S_3$ by $a$, so fully polarized input ($P=1$) leaves as partially polarized light with $P=a$. With $a=0.8$ the result falls within the published 0.7–0.9 quoted in section 3. A "transformation that lowers P," which no Jones matrix can write, takes a Mueller matrix only a few diagonal entries.
 
-The entire PSG-sample-PSA chain of Figure 1 equals the product of the individual Mueller matrices, ordered so that the incident-side element stands on the right. Written out, it is $$S_{out} = M_A M_C' M_{sample} M_C M_P S_{in}$$. For a system of ideal elements only, Jones matrices could do the same arithmetic.
+The entire PSG-sample-PSA chain of Fig 1 equals the product of the individual Mueller matrices, ordered so that the incident-side element stands on the right. Written out, it is $$S_{out} = M_A M_C' M_{sample} M_C M_P S_{in}$$. For a system of ideal elements only, Jones matrices could do the same arithmetic.
 
 Mueller matrices become necessary because of the depolarization seen in section 3. A sample whose surface is rough on the scale of the wavelength, for example, scatters part of the incident fully polarized light in random directions and reflects a partially polarized state. No 2×2 Jones matrix can reproduce that transformation, because the output cannot be written as a Jones vector. Smaller roughness hardly depolarizes and is often modelled as an effective medium approximation (EMA) layer.
 
@@ -138,12 +138,12 @@ $$ M_C(\Omega_C, \phi) = M_R(-\Omega_C) \begin{bmatrix} 1 & 0 & 0 & 0 \\ 0 & 1 &
 
 The central matrix in the reference orientation leaves $S_1$ alone and rotates the $(S_2, S_3)$ plane by $\phi$. For example, $+45°$ linear polarization $[1, 0, 1, 0]^T$ given $\phi=\pi/2$ becomes $[1, 0, 0, -1]^T$, left-circular light. In the reference orientation the fast axis is the x axis and the slow axis the y axis. The slow-axis component lags, so the phase difference $\delta$ becomes $-\pi/2$. As the simulation in section 7 shows, this rotation is the very mechanism that turns linear polarization into circular.
 
-Physical parts that do this include a wave plate, a Babinet-Soleil compensator and a liquid crystal variable retarder. Figure 4 shows a wave plate in a rotation mount.
+Physical parts that do this include a wave plate, a Babinet-Soleil compensator and a liquid crystal variable retarder. Fig 4 shows a wave plate in a rotation mount.
 
 <img src="/assets/img/posts/ellipsometry-polarization-mueller-matrix/ext-waveplate-rotation-mount.jpg" alt="A one-inch wave plate in a rotation mount" width="450">
 _Fig 4. A one-inch wave plate in a rotation mount. The degree scale around the rim reads how far the plate has been turned, and that turn changes the fast-axis azimuth $$\Omega_C$$. (Source: Geek3, [Optical-waveplate-1inch](https://commons.wikimedia.org/wiki/File:Optical-waveplate-1inch.jpg), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0))_
 
-What, then, sets the retardance $\phi$? Retarders are made of birefringent material, whose refractive index depends on the direction of polarization. The letter under the calcite crystal in Figure 5 appears twice for the same reason: two mutually perpendicular polarizations see different indices and take different paths.
+What, then, sets the retardance $\phi$? Retarders are made of birefringent material, whose refractive index depends on the direction of polarization. The letter under the calcite crystal in Fig 5 appears twice for the same reason: two mutually perpendicular polarizations see different indices and take different paths.
 
 <img src="/assets/img/posts/ellipsometry-polarization-mueller-matrix/ext-calcite-double-refraction.jpg" alt="The letter A seen doubled through a calcite crystal" width="450">
 _Fig 5. The letter "A" seen through a calcite crystal. Inside the crystal, two mutually perpendicular polarizations see different refractive indices and take different paths, so the letter appears doubled. (Source: Twyla Baker, [Calcite and double refraction (GeoDIL number - 670)](https://commons.wikimedia.org/wiki/File:Calcite_and_double_refraction_%28GeoDIL_number_-_670%29.jpg), [CC0](https://creativecommons.org/publicdomain/zero/1.0/deed.en))_
@@ -197,7 +197,7 @@ On that foundation, the Mueller matrices of the polarizer and the retarder were 
 
 ## References
 
-- Youngjoon Kim, "라인 스캔 분광기와 후초점면 분광 간섭을 이용한 스냅샷 각도 분해 엘립소메트리 개발" [Development of snapshot angle-resolved ellipsometry using a line-scan spectrometer and back-focal-plane spectral interference], Ph.D. dissertation, Seoul National University, 2025 (in Korean), sections 1.2 and 2.3.
+- Youngjoon Kim, "라인 스캔 분광기와 후초점면 분광 간섭을 이용한 스냅샷 각도 분해 엘립소메트리 개발" [Snapshot angle-resolved spectroscopic ellipsometry using line-scan spectrometer and back focal plane spectral interference], Ph.D. dissertation, Seoul National University, 2025 (in Korean), sections 1.2 and 2.3.
 - H. Fujiwara, *Spectroscopic Ellipsometry: Principles and Applications*, Wiley, 2007, ch. 3 (Jones and Stokes vectors, Mueller matrices).
 - R. M. A. Azzam and N. M. Bashara, *Ellipsometry and Polarized Light*, North-Holland, 1977, ch. 1–2 (mathematical representations of polarization).
 - E. Collett, *Field Guide to Polarization*, SPIE Press, 2005 (Stokes vectors, degree of polarization, Mueller calculus).

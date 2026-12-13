@@ -79,11 +79,11 @@ Why does the retarder sit at $45°$? Polarizer $0°$, retarder $45°$ and analyz
 <img src="/assets/img/posts/ellipsometer-snapshot-acse-system/en/fig1-signal-image.png" alt="Combined signal image spread over angle of incidence and wavelength" width="780">
 _Figure 1. Calculation for a 300 nm SiO₂ film on silicon in this configuration. (a) The detected image divided by the baseline signal, with angle of incidence vertical and wavelength horizontal. (b) Detected intensity along the $0°$, $25°$ and $55°$ lines; the grey dashed curve is the $0°$ line when the beam splitter is given a diattenuation of 0.04._
 
-Two things stand out in Figure 1(a). The top and bottom halves mirror each other, and the fringes vanish on the central $0°$ line alone. Fringe amplitude grows with angle of incidence. In (b) the $55°$ line swings strongly, the $25°$ line weakly, and the $0°$ line simply follows the shape of the source.
+Two things stand out in Fig 1(a). The top and bottom halves mirror each other, and the fringes vanish on the central $0°$ line alone. Fringe amplitude grows with angle of incidence. In (b) the $55°$ line swings strongly, the $25°$ line weakly, and the $0°$ line simply follows the shape of the source.
 
 Why do the fringes vanish at normal incidence? The answer is in [Post 1](/en/posts/ellipsometer-oblique-rotating-element/), Section 1. At normal incidence the plane of incidence is undefined, p and s cannot be told apart, and $\Psi = 45°$, $\Delta = 180°$ are fixed. Then $a = \cos 90° = 0$ and $b = \sin 90°\sin 180° = 0$, whatever the film thickness.
 
-This empty line is useful. Ideally the $0°$ line carries no fringes, so any fringes left on it belong to the instrument, not the sample. The grey dashed curve in Figure 1(b) is an example. A beam-splitter diattenuation of $D = 0.04$, meaning the transmittances of its two axes differ by about 8 %, leaves fringes of amplitude $2D/(1 + D^2) \approx 0.08$ on the $0°$ line after the light passes twice. In Post 5, Section 8, a redundant channel watched for retardance drift; here a line that ought to be empty watches the instrument.
+This empty line is useful. Ideally the $0°$ line carries no fringes, so any fringes left on it belong to the instrument, not the sample. The grey dashed curve in Fig 1(b) is an example. A beam-splitter diattenuation of $D = 0.04$, meaning the transmittances of its two axes differ by about 8 %, leaves fringes of amplitude $2D/(1 + D^2) \approx 0.08$ on the $0°$ line after the light passes twice. In Post 5, Section 8, a redundant channel watched for retardance drift; here a line that ought to be empty watches the instrument.
 
 ## 3. Why must the baseline signal be separated?
 
@@ -117,7 +117,7 @@ Two assumptions sit underneath. One is that the fringe is a single harmonic. The
 <img src="/assets/img/posts/ellipsometer-snapshot-acse-system/en/fig2-baseline-eem-ft.png" alt="Baseline signal from the extrema envelope compared with Fourier low-pass filtering" width="780">
 _Figure 2. Calculated comparison of baseline extraction. The source is a hypothetical spectrum imitating a white LED, with a spectral resolution of 1.92 nm included. (a) Detected signal and envelopes at $50°$ for a 300 nm SiO₂ film. (b) Relative error of the baseline on the same line; the grey bands are the outer 5 % at each end of the band. (c) Error as the retarder thickness, and so the fringe count $N$ in the band, is varied. Solid lines are the root-mean-square error over the band centre, dashed lines the maximum at the ends. (d) Beat fringes from a configuration with two retarders ($t$ and $t/2$), and the mean of their envelopes._
 
-In Figure 2(b) the EEM baseline error at the band centre is $1.0 \times 10^{-3}$, an order of magnitude smaller than the $9.2 \times 10^{-3}$ of Fourier low-pass filtering (FT). At the ends EEM reaches at most 5 % and FT 49 %. Without a window there is no Gibbs oscillation.
+In Fig 2(b) the EEM baseline error at the band centre is $1.0 \times 10^{-3}$, an order of magnitude smaller than the $9.2 \times 10^{-3}$ of Fourier low-pass filtering (FT). At the ends EEM reaches at most 5 % and FT 49 %. Without a window there is no Gibbs oscillation.
 
 Panel (c) shows the effect of fringe count. The number of fringes in the band is
 
@@ -135,7 +135,7 @@ For the source in this calculation the right-hand side never exceeds 0.05, with 
 
 For a 300 nm film, EEM's error was 2–30 times larger than FT's at $6°$–$10°$, and 6–13 times smaller again from $12°$ upward. Inside $4°$ almost no extrema survive, so the author's code falls back to Fourier low-pass filtering on those lines. EEM breaks down near the centre of the back focal plane. Those lines carry little sample information anyway, but they are also where the calibration map of Section 7 is least stable.
 
-The second is fringes that are not a single harmonic. Figure 2(d) adds a second retarder to the polarization generator. As Post 5, Section 4 saw in the Fourier domain, two retarders produce several channels, and in the wavelength domain the result is a beat pattern. Chapter 1 of the author's dissertation showed measured fringes with one retarder and with two; this figure redraws that comparison by calculation. The maxima and minima no longer sit on $$I_{DC}(1 \pm A)$$, so the mean of the two envelopes departs from the baseline. Here the relative error over the band centre was 34 % root-mean-square and 52 % at most, against 0.1 % with one retarder.
+The second is fringes that are not a single harmonic. Fig 2(d) adds a second retarder to the polarization generator. As Post 5, Section 4 saw in the Fourier domain, two retarders produce several channels, and in the wavelength domain the result is a beat pattern. Chapter 1 of the author's dissertation showed measured fringes with one retarder and with two; this figure redraws that comparison by calculation. The maxima and minima no longer sit on $$I_{DC}(1 \pm A)$$, so the mean of the two envelopes departs from the baseline. Here the relative error over the band centre was 34 % root-mean-square and 52 % at most, against 0.1 % with one retarder.
 
 This is why the instrument uses a single retarder. One retarder is enough to measure $\Psi$ and $\Delta$, and with one retarder the envelope mean is the baseline.
 
@@ -151,14 +151,14 @@ The magnitude of the analytic signal is the fringe envelope $A$, and its phase i
 
 $$Z\,e^{-j\phi} = A\,e^{-j\chi} = A\cos\chi - jA\sin\chi = a - j\,b$$
 
-The real part is $a$, and $b$ is the imaginary part with its sign flipped. Equation 11 of the author's journal paper gives the sign in this second line wrongly as $+$. Figure 3(b) plots both signs.
+The real part is $a$, and $b$ is the imaginary part with its sign flipped. Equation 11 of the author's journal paper gives the sign in this second line wrongly as $+$. Fig 3(b) plots both signs.
 
 $Z = A e^{j(\phi - \chi)}$ holds under a condition. It holds if the amplitude $A(\sigma)$ and phase $\chi(\sigma)$ change slowly enough compared with the carrier $\phi(\sigma)$ that their spectra do not overlap. This sufficient condition is Bedrosian's theorem. It is effectively the same condition as Post 5, Section 2, where $L$ had to be large enough for the channels to separate. In the end, a thick retarder separates the channels in Fourier demodulation and keeps the Bedrosian condition in Hilbert demodulation.
 
 <img src="/assets/img/posts/ellipsometer-snapshot-acse-system/en/fig3-hilbert-demod.png" alt="a and b read by the Hilbert transform, and the demodulation error" width="780">
 _Figure 3. Calculation at $40°$ for a 1000 nm SiO₂ film. Spectral-resolution blur is left out so that only the error of demodulation itself appears. (a) The normalized fringe and the magnitude of the analytic signal. (b) Values read from $Z$ after carrier removal, against the true values; the red dashed curve uses the imaginary part with its sign unchanged and comes out as the exact opposite of $b$. (c) Error in $(a, b)$ read with EEM and the Hilbert transform, against the error of the Fourier channel demodulation of Post 5._
 
-Figure 3(c) compares the two demodulations. At the band centre the Hilbert approach is better, with a root-mean-square error of $1.4 \times 10^{-2}$ against $2.4 \times 10^{-2}$ for Fourier channel demodulation. For a 1000 nm film, $a$ and $b$ change quickly with wavelength (570–600 nm in Figure 3(b)); the windowed Fourier approach shaves that change off, while the Hilbert approach reads point by point.
+Fig 3(c) compares the two demodulations. At the band centre the Hilbert approach is better, with a root-mean-square error of $1.4 \times 10^{-2}$ against $2.4 \times 10^{-2}$ for Fourier channel demodulation. For a 1000 nm film, $a$ and $b$ change quickly with wavelength (570–600 nm in Fig 3(b)); the windowed Fourier approach shaves that change off, while the Hilbert approach reads point by point.
 
 At the band edges the picture changes. In the outer 5 % the Hilbert approach reaches at most 0.61 and the Fourier approach 0.29, and at the long-wavelength end the Hilbert approach is clearly worse. The cause is not the baseline but the discrete Hilbert transform itself. A Hilbert transform computed by FFT over a finite band assumes the signal repeats periodically outside the window. Where that assumption fails at the ends, the error falls off inward roughly in inverse proportion to the distance from the edge. In the author's calculation it was 20–29 % at 1 % from the band edge, 1–3 % at 10 %, and 0.02 % at the centre. EEM solves the edge problem of the baseline, but the edge problem of demodulation remains.
 
@@ -209,7 +209,7 @@ The phase map in (b) is, at large angles, a parabola bending along wavelength: t
 
 Inside the central $\pm 20°$ even the sign changes. On the $15°$ line the fringe amplitude of bare silicon is about 0.04, while the instrument's own fringe from the beam splitter is twice that, 0.08. The phase on that line is set by the beam splitter, not by the sample. Removing just the beam-splitter error moves the centre value of that line from $+22°$ to $-59°$.
 
-The amplitude map in (a) shoots up at the centre. Towards normal incidence the theoretical amplitude of the reference sample, $$A_{ref}$$, goes to zero, so the ratio $$A_M/A_{ref}$$ grows and becomes unstable. The EEM breakdown of Section 4 overlaps at the same place. In the journal paper's measured amplitude map (its Figure 3(d)) the values near $0°$ were also the largest. The empty line of Section 2 becomes, here, the weak point of the calibration.
+The amplitude map in (a) shoots up at the centre. Towards normal incidence the theoretical amplitude of the reference sample, $$A_{ref}$$, goes to zero, so the ratio $$A_M/A_{ref}$$ grows and becomes unstable. The EEM breakdown of Section 4 overlaps at the same place. In the journal paper's measured amplitude map (its Fig 3(d)) the values near $0°$ were also the largest. The empty line of Section 2 becomes, here, the weak point of the calibration.
 
 Panel (c) shows what the calibration achieves. From $8°$ upward the root-mean-square residual in $(a, b)$ drops from 0.24 before calibration to 0.062 after. It fell nearly tenfold at $60°$, but the reduction is uneven across angles and stays below twofold near $20°$. The spike in the green dashed curve near $14°$ is the EEM breakdown of Section 4, occurring on the weak fringes of the reference sample, bare silicon.
 
@@ -240,7 +240,7 @@ Here $\operatorname{sinc} x = \sin(\pi x)/\pi x$.
 <img src="/assets/img/posts/ellipsometer-snapshot-acse-system/en/fig5-resolution-window.png" alt="Retarder thickness window and fringe visibility" width="780">
 _Figure 5. (a) Fringe visibility against retarder thickness. The green band is the thickness window recomputed in the manner of Post 5, and the dotted line is the journal paper's retarder; the top scale gives the number of fringes in the band. (b) One fringe period (black) of the 4.09 mm retarder, the spectral resolution (purple), and the visibility (orange)._
 
-Figure 5(b) shows where this instrument stands. One fringe period is 5.5 nm at 475 nm, 8.1 nm at 575 nm and 11.2 nm at 675 nm, with visibilities of 0.81, 0.91 and 0.95. Depending on wavelength, fringe amplitude is cut by up to nearly 20 %. That loss feeds straight into the wavenumber dependence of $$\varepsilon_A$$.
+Fig 5(b) shows where this instrument stands. One fringe period is 5.5 nm at 475 nm, 8.1 nm at 575 nm and 11.2 nm at 675 nm, with visibilities of 0.81, 0.91 and 0.95. Depending on wavelength, fringe amplitude is cut by up to nearly 20 %. That loss feeds straight into the wavenumber dependence of $$\varepsilon_A$$.
 
 In the author's calculation for a 100 nm film at $50°$, the $(a, b)$ error was 0.004 without the resolution limit and 0.052 with it. Using the true baseline gave the same 0.052. Most of the error here, then, comes from visibility, not from the baseline.
 
@@ -283,7 +283,7 @@ The question followed over seven posts is the one written at the end of Post 6. 
 ## References
 
 - Y. J. Kim, S. J. Lee, H. J. Pahk, "Snapshot angle-resolved channeled spectroscopic micro-ellipsometry for thin-film characterization," *Appl. Opt.* **64**, 3391 (2025), [doi:10.1364/AO.558576](https://doi.org/10.1364/AO.558576). The instrument, EEM, Hilbert demodulation, amplitude and phase calibration, the measured results, and Table S1 of the supplement.
-- Young Joon Kim, "Development of snapshot angle-resolved ellipsometry using a line-scan spectrograph and back focal plane spectral interference," Ph.D. dissertation, Seoul National University, 2025, Ch. 1 and Ch. 3.
+- Young Joon Kim, "Snapshot angle-resolved spectroscopic ellipsometry using line-scan spectrometer and back focal plane spectral interference," Ph.D. dissertation, Seoul National University, 2025, Ch. 1 and Ch. 3.
 - S. W. Lee et al., "Co-axial spectroscopic snap-shot ellipsometry for real-time thickness measurements with a small spot size," *Opt. Express* **28**, 25879 (2020). The azimuth combination of polarizer, retarder and analyzer.
 - N. Hagen, P. Buranasiri, Y. Otani, "Compensating for nonlinear dispersion in channeled spectropolarimetry," *Appl. Opt.* **59**, 5032 (2020). Nonlinear dispersion of the retardance.
 - E. Bedrosian, "A product theorem for Hilbert transforms," *Proc. IEEE* **51**, 868 (1963). The condition under which the analytic signal holds.
