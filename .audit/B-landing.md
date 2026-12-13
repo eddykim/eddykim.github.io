@@ -219,3 +219,13 @@ written_by:    Opus 5
   - **고침 커밋**은 이 보완 기록이 들어간 커밋 자신이다. 해시는
     `git log -1 --format=%h -- _data/locales/ko-KR.yml`로 얻는다.
   - "감사 동안 바꾸지 않을 파일"에 새 두 파일을 더했다. B-3에 탭 제목 점검을, D·E를 위와 같이 고쳤다.
+
+- **2026-12-13** (감사 대기 중, 감사 시작 전. 감사실 요청이 아니라 사용자 결정). 사용자가 "감사는 한동안
+  없을 것이다. 다음 작업을 먼저 해도 좋다"고 하고 질문 창에서 **감사 약속 파일의 동결을 풀었다**. 다음 단계 D
+  (검색·수익 기반, 신청서 `.audit/D-search.md`)가 약속 파일 가운데 `_config.yml`(탭·도구 defaults의 `seo.type`,
+  `social_preview_image`, 빈 `twitter:` 블록 주석), `sitemap.xml`(목록 탭의 lastmod), `_data/tools.yml`(머리 주석만)을
+  고쳤고, 새 파일 `_plugins/pages-lastmod-hook.rb`가 도구·탭의 날짜를 git 기록으로 바꾼다.
+  - **이 단계의 감사 범위 커밋은 그대로다.** 바뀐 것은 범위 뒤의 커밋에 있다(`.audit/D-search.md`의 `commits:`).
+  - **배포본은 신청서 때와 다르다.** 도구·탭 페이지의 `<head>`(JSON-LD 종류와 날짜, `og:image`, `twitter:*`)와
+    사이트맵의 lastmod가 바뀌었다. 화면에 보이는 본문·레이아웃·계산기 동작은 바뀌지 않았다.
+    감사 범위 그대로의 결과를 보려면 범위 끝 커밋을 따로 받아 빌드한다(`git worktree add <폴더> a8cb7e7`).

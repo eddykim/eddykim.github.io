@@ -181,3 +181,4 @@ written_by:    Fable 5.2
 
 | 날짜 | 감사실의 요청 | 고친 곳 | 커밋 |
 |---|---|---|---|
+| 2026-12-13 | 없음(사용자 결정: 감사 약속 해제) | 다음 단계 D가 약속 파일 `_config.yml`·`sitemap.xml`·`_data/tools.yml`을 고쳤다. 이 단계의 범위 커밋은 그대로이고, 배포본의 `<head>` 메타와 사이트맵 lastmod가 신청서 때와 다르다. 범위 그대로 보려면 `git worktree add <폴더> a8cb7e7`로 받아 빌드한다. 자세한 것은 `.audit/D-search.md` A절 | `1dd4f24` (D 코드), 이 기록은 그다음 커밋 |
