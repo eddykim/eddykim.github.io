@@ -9,7 +9,7 @@ description: >
   _drafts 의 글을 발행하기 전 점검에도 쓴다. 기계 점검 → 규약·기호표 → 주장 장부 →
   독립 검증 → 보고서 → 항목별 승인 → 최소 수정(한·영 동시) → 로컬 검증 → 확인 후 커밋 순서를
   강제한다. 원칙·근거 등급·검증자 절차·판정 어휘는 공통 스킬 fact-check(프로필 blog-post)의 것이고,
-  판정은 repo_kms의 주장 장부에 쓴다. 어투 교정은 revise-post, 새 글은 write-post 의 일이다.
+  판정은 hub의 주장 장부에 쓴다. 어투 교정은 revise-post, 새 글은 write-post 의 일이다.
 ---
 
 # 포스트 사실 검증
@@ -22,11 +22,11 @@ CLAUDE.md의 절대 규칙을 따른다. 특히 **커밋·푸시는 명시적 �
 훑지 않는다. 글 하나에 들어 있는 사실 진술을 빠짐없이 장부에 올리고, 각각을 외부 근거로 확인한다.
 
 이 스킬은 **공통 팩트체크 스킬 `fact-check`**(`~/.claude/skills/fact-check/SKILL.md`, 원본은
-`repo_kms/skills/fact-check/`)를 프로필 `blog-post`로 쓴다. 원칙 1~4, 근거 등급, 검증자 프롬프트, 판정
+`hub/skills/fact-check/`)를 프로필 `blog-post`로 쓴다. 원칙 1~4, 근거 등급, 검증자 프롬프트, 판정
 어휘와 심각도, 장부 기록은 거기 있고, 여기에는 블로그에 묶인 것(한·영판, 그림, `_references/`, 커밋 관문)만
 있다. 먼저 공통 스킬을 읽는다.
 
-스크립트는 `S=.claude/skills/fact-check-post/scripts`, 공통 명령은 `K=../repo_kms/tools/factcheck.py`로 잡는다.
+스크립트는 `S=.claude/skills/fact-check-post/scripts`, 공통 명령은 `K=../hub/tools/factcheck.py`로 잡는다.
 
 | 명령 | 하는 일 |
 | --- | --- |
@@ -34,7 +34,7 @@ CLAUDE.md의 절대 규칙을 따른다. 특히 **커밋·푸시는 명시적 �
 | `python3 $S/factcheck.py pair <한> <영>` | 한·영판의 수식과 숫자 차이 |
 | `python3 $S/factcheck.py lint <글>` | 수식 속 `|`, `http://`, 없는 그림 파일, 닫히지 않은 `$$` |
 | `python3 $S/factcheck.py claims <글>` | 주장 장부의 후보 줄 (식·연도·수치·인용·역사·캡션 태그) |
-| `python3 $K add <주장.json>` | 3단계의 장부를 repo_kms 주장 장부에 넣는다 (`owner: me`, `source.id: post:<slug>`) |
+| `python3 $K add <주장.json>` | 3단계의 장부를 hub 주장 장부에 넣는다 (`owner: me`, `source.id: post:<slug>`) |
 | `python3 $K record <판정.json> --by fact-check-post/<모델>` | 5단계의 판정을 장부에 쓴다. 옛 판정은 `verdict_history`에 남는다 |
 
 참조 파일은 공통 스킬에 있다. 필요할 때 읽는다.
@@ -64,7 +64,7 @@ CLAUDE.md 절대 규칙 4는 기존 포스트를 고치지 말라고 한다. 이
 전문은 공통 스킬 `fact-check`의 원칙 2~4에 있다. 이 블로그에 묶인 것만 덧붙인다.
 
 - 자료는 `_references/<slug>/` → `~/Library/CloudStorage/OneDrive-Personal/Documents/Research Library` →
-  분야별 1차 자료(`repo_kms/config/sources.yaml`의 광학·계측) → 공개 DB 순서로 찾는다. 로컬을 건너뛰고
+  분야별 1차 자료(`hub/config/sources.yaml`의 광학·계측) → 공개 DB 순서로 찾는다. 로컬을 건너뛰고
   "구할 수 없다"고 결론 낸 적이 두 번 있다. 공개 DB와 전문 확보 경로는 `research-sources` 스킬에 있다.
 - 계산도 원칙 3을 따른다. 글의 숫자를 보지 않은 채 원리에서 다시 계산하고 마지막에 맞춰 본다.
 - 이 블로그에서 가장 흔한 오탐은 규약 차이다. 부호, 회전 방향, 정규화 기준이 문헌과 다르면 오류가
@@ -157,7 +157,7 @@ python3 $S/factcheck.py claims <글>    # 후보 줄. 숫자 없는 주장은 �
   했는데 글이 "원인이다"라고 썼다면 과장이다.
 - 정의, 비유, 저자의 판단("이 편이 더 직관적이다")은 올리지 않는다.
 
-장부가 다 차면 **repo_kms의 주장 장부에 넣는다.** 스크래치패드에 JSON(목록. 항목마다 `text`, `kind`,
+장부가 다 차면 **hub의 주장 장부에 넣는다.** 스크래치패드에 JSON(목록. 항목마다 `text`, `kind`,
 `importance`, `locator`(줄 `L98/101`이나 `그림2`), `source: {"id": "post:<slug>", "url": "https://eddykim.github.io/posts/<slug>/",
 "published": "<글 날짜>"}`, `domain: "광학·계측"`)을 쓰고 `python3 $K add <파일>`을 돌린다. 줄 ID는 문장과
 `post:<slug>`에서 나오므로 같은 문장을 다시 넣어도 겹치지 않는다. 글을 고쳐 문장이 바뀌면 새 줄이 된다.
@@ -231,7 +231,7 @@ python3 $S/factcheck.py claims <글>    # 후보 줄. 숫자 없는 주장은 �
 ```markdown
 # <제목> 사실 검증 (YYYY-MM-DD)
 
-대상: _posts/<파일> (+ 영문판) / 장부 N건 (repo_kms claims.jsonl, post:<slug>) / 확인됨 a, 단서 b, 부분 c, 틀림 d, 시점 e, 규약 f, 불가 g
+대상: _posts/<파일> (+ 영문판) / 장부 N건 (hub claims.jsonl, post:<slug>) / 확인됨 a, 단서 b, 부분 c, 틀림 d, 시점 e, 규약 f, 불가 g
 
 ## 고칠 것 (심각도순)
 ### 1. [치명] L88 — S₃ 위상차 순서
@@ -306,6 +306,6 @@ git commit -m "..." -- <고친 파일들>
 게시된 글은 `date`와 파일명을 바꾸지 않으므로 `.claude/SCHEDULE.md`도 건드리지 않는다.
 푸시는 사용자의 명시적 지시가 있을 때만 한다.
 
-repo_kms의 장부(`ledgers/claims.jsonl`)는 이 저장소와 별개다. 그쪽은 작업 단위마다 커밋한다
-(`cd ../repo_kms && git add ledgers/claims.jsonl && git commit -m "팩트체크: post:<slug> — N건"`). 승인 관문은
+hub의 장부(`ledgers/claims.jsonl`)는 이 저장소와 별개다. 그쪽은 작업 단위마다 커밋한다
+(`cd ../hub && git add ledgers/claims.jsonl && git commit -m "팩트체크: post:<slug> — N건"`). 승인 관문은
 블로그 글을 고칠 때의 것이고 장부 기록에는 없다.

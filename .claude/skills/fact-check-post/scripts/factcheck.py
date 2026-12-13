@@ -8,7 +8,7 @@
 
 refs 의 판정은 "서지정보가 맞는가"까지다. 인용한 논문이 본문의 주장을 실제로 뒷받침하는지는
 스크립트가 알 수 없다. 그건 SKILL.md 4단계의 독립 검증이 한다. refs 의 구현은 공통 팩트체커
-(repo_kms/tools/factcheck.py)로 옮겼고 여기서는 그 명령을 부른다.
+(hub/tools/factcheck.py)로 옮겼고 여기서는 그 명령을 부른다.
 """
 import argparse
 import os
@@ -53,14 +53,14 @@ def body_lines(lines):
 
 # ── refs ──────────────────────────────────────────────────────────────────
 
-KMS = os.path.normpath(os.path.join(REPO, "..", "repo_kms", "tools", "factcheck.py"))
+HUB = os.path.normpath(os.path.join(REPO, "..", "hub", "tools", "factcheck.py"))
 
 
 def cmd_refs(a):
-    """서지 대조는 공통 팩트체커(repo_kms/tools/factcheck.py refs)가 한다. 인자를 그대로 넘긴다."""
-    if not os.path.exists(KMS):
-        sys.exit(f"공통 팩트체커를 찾지 못했다: {KMS}")
-    args = ["python3", KMS, "refs", a.post] + (["--json"] if a.json else []) + (["--no-links"] if a.no_links else [])
+    """서지 대조는 공통 팩트체커(hub/tools/factcheck.py refs)가 한다. 인자를 그대로 넘긴다."""
+    if not os.path.exists(HUB):
+        sys.exit(f"공통 팩트체커를 찾지 못했다: {HUB}")
+    args = ["python3", HUB, "refs", a.post] + (["--json"] if a.json else []) + (["--no-links"] if a.no_links else [])
     sys.exit(subprocess.run(args).returncode)
 
 
