@@ -29,7 +29,14 @@ lang-exclusive: ["ko"]
     {%- unless doc['lang-exclusive'] -%}{%- assign has_en = true -%}{%- endunless -%}
     {%- assign ko_url = doc.url | absolute_url -%}
     {%- capture en_url %}{{ site.url }}/en{{ doc.url }}{% endcapture -%}
+    {%- comment -%}
+      도구·탭의 날짜는 _plugins/pages-lastmod-hook.rb 가 git 기록에서 준다(빌드 시각이 아니다).
+      글 목록으로 채워지는 탭(글·아카이브·카테고리·태그)은 파일보다 최신 글 날짜가 내용의 변화다.
+    {%- endcomment -%}
     {%- assign lastmod = doc.last_modified_at | default: doc.date -%}
+    {%- if doc.layout == 'archives' or doc.layout == 'categories' or doc.layout == 'tags' or doc.page_id == 'posts' -%}
+      {%- assign lastmod = site.posts.first.date -%}
+    {%- endif -%}
     {%- capture alternates -%}
       <xhtml:link rel="alternate" hreflang="ko" href="{{ ko_url }}"/>
       {%- if has_en %}<xhtml:link rel="alternate" hreflang="en" href="{{ en_url }}"/>{% endif -%}

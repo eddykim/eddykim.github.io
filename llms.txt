@@ -1,0 +1,35 @@
+---
+permalink: /llms.txt
+layout: null
+lang: ko
+lang-exclusive: ["ko"]
+---
+{%- comment -%}
+  AI 에이전트·검색용 사이트 안내(llmstxt.org 형식). 2026-12-13 운영 개선 단계 D4.
+  도구는 _data/tools.yml, 글은 게시된 한국어 글(site.posts)에서 만든다 — 손으로 고칠 일이 없다.
+  sitemap.xml 처럼 기본 언어(ko) 빌드에서만 생성되고, 영문판은 짝이 있는 글에만 붙인다.
+{%- endcomment -%}
+# {{ site.title }}
+
+> Notes and in-browser tools on optical metrology: thin-film reflectance and ellipsometry, geometrical and wave optics, computational imaging and ptychography, electron microscopy, XPS, image processing, and optimization. Written by {{ site.social.name }}. Posts are written in Korean; most have an English edition under {{ site.url }}/en/.
+
+Search indexing is free. Use of this content for AI training or inference is governed by the RSL terms at {{ '/license.xml' | absolute_url }} and requires attribution with a link to the page. The tools run entirely in the visitor's browser; nothing is sent to a server.
+
+## Tools
+{% for tool in site.data.tools %}{% if tool.status == 'public' %}
+- [{{ tool.title.en }}]({{ site.url }}/en{{ tool.url }}): {{ tool.blurb.en }} Korean edition: {{ tool.url | absolute_url }}
+{%- endif %}{% endfor %}
+{% assign groups = site.posts | reverse | group_by_exp: 'p', "p.categories | join: ' / '" -%}
+{%- for g in groups %}
+## Posts: {{ g.name }}
+{% for p in g.items %}
+- [{{ p.title }}]({{ p.url | absolute_url }}){% if p.description %}: {{ p.description }}{% endif %}{% if p.available_languages contains 'en' %} English edition: {{ site.url }}/en{{ p.url }}{% endif %}
+{%- endfor %}
+{% endfor %}
+## Optional
+
+- [About]({{ site.url }}/en/about/): who writes this site and what it covers
+- [All posts by series]({{ site.url }}/en/posts/)
+- [Sitemap]({{ '/sitemap.xml' | absolute_url }}): every page in both languages, with hreflang pairs
+- [Atom feed]({{ '/feed.xml' | absolute_url }})
+- [License terms (RSL)]({{ '/license.xml' | absolute_url }})

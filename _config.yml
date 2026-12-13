@@ -31,8 +31,10 @@ url: "https://edkim.dev"
 github:
   username: eddykim # change to your GitHub username
 
-twitter:
-  username: # change to your Twitter username
+# twitter: 블록을 빈 값으로 두면 jekyll-seo-tag 가 `twitter:site` 를 빈 "@" 로 낸다.
+# X 계정이 없으므로 블록째 뺐다(2026-12-13 D3). 계정이 생기면 되살린다:
+# twitter:
+#   username: # change to your Twitter username
 
 social:
   # Change to your full name.
@@ -111,7 +113,8 @@ avatar: /assets/img/avatar.jpg
 
 # The URL of the site-wide social preview image used in SEO `og:image` meta tag.
 # It can be overridden by a customized `page.image` in front matter.
-social_preview_image: # string, local or CORS resources
+# 사이트 기본 카드는 tools/social_card.py 로 그린다(2026-12-13 D3).
+social_preview_image: /assets/img/site/social-card.png
 
 # boolean type, the global switch for TOC in posts.
 toc: true
@@ -254,6 +257,16 @@ defaults:
     values:
       layout: page
       permalink: /:title/
+      # 날짜가 있는 페이지를 jekyll-seo-tag 는 BlogPosting 으로 낸다. 탭은 글이 아니다(2026-12-13 D2).
+      seo:
+        type: WebPage
+  - scope:
+      path: ""
+      type: tools
+    values:
+      # 도구 페이지의 프로그램 표시(WebApplication)는 _includes/metadata-hook.html 이 _data/tools.yml 에서 낸다.
+      seo:
+        type: WebPage
 
 sass:
   style: compressed

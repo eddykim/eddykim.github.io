@@ -45,6 +45,47 @@
 {%- endif -%}
 
 {%- comment -%}
+  도구 페이지의 프로그램 표시(schema.org WebApplication).
+  jekyll-seo-tag 는 이 페이지를 WebPage 로만 낸다(_config.yml defaults 의 seo.type).
+  이름·설명·관련 글은 _data/tools.yml 에서 page_id 로 찾아 쓴다. 날짜는
+  _plugins/pages-lastmod-hook.rb 가 git 기록에서 준다(2026-12-13 D2).
+{%- endcomment -%}
+{%- if page.collection == 'tools' -%}
+  {%- assign tool = site.data.tools | where: 'id', page.page_id | first -%}
+  {%- if tool -%}
+    {%- assign L = page.lang | default: site.default_lang -%}
+    {%- assign prefix = '' -%}
+    {%- if L != site.default_lang -%}{%- assign prefix = '/' | append: L -%}{%- endif -%}
+    {%- assign app_url = site.url | append: prefix | append: page.url -%}
+    {%- assign modified = page.last_modified_at | default: page.date -%}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication",
+"name":{{ tool.title[L] | jsonify }},
+"description":{{ tool.blurb[L] | jsonify }},
+"url":{{ app_url | jsonify }},
+"inLanguage":{{ L | jsonify }},
+"applicationCategory":{{ tool.schema_category | default: 'EducationalApplication' | jsonify }},
+"operatingSystem":"Any",
+"browserRequirements":"Runs entirely in the browser; requires JavaScript.",
+"isAccessibleForFree":true,
+"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+"image":{{ site.social_preview_image | absolute_url | jsonify }},
+"datePublished":{{ page.date | date_to_xmlschema | jsonify }},
+"dateModified":{{ modified | date_to_xmlschema | jsonify }},
+"author":{"@type":"Person","name":{{ site.social.name | jsonify }},"url":{{ site.url | append: prefix | append: '/about/' | jsonify }}},
+"isPartOf":{"@type":"WebSite","name":{{ site.title | jsonify }},"url":{{ site.url | append: '/' | jsonify }}}
+{%- if tool.related.size > 0 -%},
+"subjectOf":[
+  {%- for r in tool.related -%}
+  {"@type":"BlogPosting","url":{{ site.url | append: prefix | append: r | jsonify }}}{% unless forloop.last %},{% endunless %}
+  {%- endfor -%}
+]
+{%- endif %}}
+</script>
+  {%- endif -%}
+{%- endif -%}
+
+{%- comment -%}
   RSL(Really Simple Licensing) 라이선스 선언.
   robots.txt 의 License 지시어를 Google 이 파싱 오류로 처리해서, 스펙이 함께
   규정하는 HTML link 방식으로 옮겼다. 기계 판독 대상은 /license.xml 로 동일하다.

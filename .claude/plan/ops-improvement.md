@@ -285,3 +285,82 @@ dig +short A edkim.dev @1.1.1.1; dig +short AAAA edkim.dev @1.1.1.1; dig +short 
 - **`.claude/skills/`의 옛 주소 둘은 그대로 두었다**: `add-web-figures/scripts/webimg.py`의 User-Agent,
   `fact-check-post/SKILL.md`의 장부 URL 예시(이 파일은 다른 세션의 미커밋 작업이 있어 손대지 않았다).
   옛 주소가 301로 넘어가므로 동작에는 지장이 없다.
+
+---
+
+# 단계 D — 검색·수익 기반 (2026-12-13 계획, 같은 날 승인 "응 진행해")
+
+**사용자 결정(2026-12-13, 질문 창)**: 감사는 한동안 없으니 다음 단계를 먼저 한다. 다음 단계는
+"검색·수익 기반"이고, **감사 약속 파일(_config.yml·_layouts·_tabs·_data·assets/css·assets/js/tools·_tools)의
+동결을 푼다.** 감사관이 볼 배포본이 신청서 때와 달라지므로, 바뀐 것을 C·B·A 신청서 보완 기록에 적는다.
+감사 범위 커밋(`3c67144^..a8cb7e7`)은 그대로다.
+
+## D0. 기준선 (2026-12-13, Chrome으로 직접 읽음)
+
+| 출처 | 기간 | 값 |
+|---|---|---|
+| Search Console `sc-domain:edkim.dev` | 12-08~12-11 (4일, 새 속성) | 노출 226 · 클릭 0 · 평균 순위 13.7 |
+| 같은 곳, 위 검색어 | 같은 기간 | reflection formula 28 · geometrical optics 27 · inverse problem 26 · spherical aberration 5 (전부 클릭 0) |
+| 같은 곳, 페이지 색인 | — | "데이터 처리 중" — 아직 숫자 없음 |
+| GoatCounter `eddykim` | 11-13~12-13 | 방문 36 (첫 화면 18, 계산기 2) |
+| 옛 속성 `eddykim.github.io` | — | 이 Chrome 계정(dudwns398)은 권한 없음. eddyoptics 계정에 있다 |
+
+한 줄로: 검색에는 나오기 시작했지만(평균 2쪽 위쪽) 아무도 누르지 않고, 방문은 월 수십이다.
+지금 돈을 버는 장치를 다는 것보다 **검색이 이 사이트를 바르게 읽게 하는 것**이 먼저다.
+
+## D0'. 배포본에서 찾은 결함 (2026-12-13, `curl`로 확인)
+
+1. **날짜 신호가 매일 바뀐다.** `/tools/`, 계산기(ko·en) 등 날짜가 없는 페이지의 사이트맵 `lastmod`와
+   JSON-LD `datePublished`·`dateModified`가 빌드 시각(매일 cron)이다. 검색엔진은 늘 바뀌는 lastmod를
+   믿지 않게 되고, 그러면 글의 진짜 수정일 신호까지 무시당한다.
+2. **도구 페이지가 검색엔진에 "블로그 글"(`BlogPosting`)로 보인다.** 프로그램이라는 표시가 없다.
+3. **공유 미리보기 그림이 없다.** `social_preview_image`가 비어 있고 글마다 `image`도 거의 없어
+   링크를 붙이면 그림 없는 카드가 된다. `twitter:site`가 빈 `@`로 나간다.
+4. `/llms.txt` 없음, `/ads.txt` 없음(애드센스 전이라 정상).
+
+## D 할 일
+
+| 번호 | 할 일 | 건드리는 파일 |
+|---|---|---|
+| D1 | 날짜 신호: 도구·목록 페이지 front matter에 고정 `date`·`last_modified_at`. 사이트맵 템플릿은 `last_modified_at`이 없는 페이지의 `lastmod`를 내보내지 않는다 | `_tools/*.md`, `_tabs/*.md`, `sitemap.xml` |
+| D2 | 도구 페이지 구조화 데이터: `WebApplication`(이름·설명·URL·언어·무료·브라우저에서 돔·저자·관련 글) JSON-LD를 `_data/tools.yml`에서 만들어 넣는다. seo-tag의 `BlogPosting`은 `WebPage`로 낮춘다 | `_includes/metadata-hook.html`, `_tools/*.md`, `_data/tools.yml` |
+| D3 | 공유 미리보기: 사이트 기본 카드 그림 1200×630 한 장(스크립트로 그림), `twitter:site` 빈 값 정리 | `_config.yml`, `assets/img/` |
+| D4 | `/llms.txt`(영문): 사이트 소개, 도구 목록, 시리즈별 글 목록, 이용 조건(RSL) 링크. Liquid로 `_data/tools.yml`과 글 목록에서 만들어 손으로 고칠 일이 없게 | 새 파일 `llms.txt` |
+| D5 | 검증: 로컬 빌드 + htmlproofer, 바뀐 JSON-LD를 schema.org 검증기와 구글 리치 결과 테스트로(사람이 붙여 넣거나 Chrome), 사이트맵 lastmod가 두 번 빌드해도 같은지 | — |
+| D6 | 기록: 신청서 `.audit/D-search.md`, C·B·A 신청서 보완 기록(동결 해제와 바뀐 파일), 이 절의 진행 | — |
+
+**관문**: D는 이정표가 아니다(사이트 갱신이고 커밋 하나로 되돌릴 수 있다). 신청서만 쌓고 NEXT 줄에
+`신청서 있음`을 더한다. 커밋·push는 사용자 지시가 있을 때.
+
+## 사용자가 정할 것 (D에서 하지 않는다. 기준선을 보고 권고만)
+
+- **애드센스 신청 — 권고: 지금은 미룬다.** 월 방문 36이면 수익은 사실상 0이고, 광고 스크립트가 도구
+  화면을 무겁게 한다. 2027-01-13 기준선을 다시 읽어 월 방문이 몇백을 넘으면 신청한다. 틀(꺼진 스위치,
+  `ads.txt.example`)은 이미 있다.
+- **Cloudflare 프록시와 AI 크롤러 과금 — 권고: 켜지 않는다.** 과금·차단은 프록시(주황 구름)를 켜야 되는데,
+  프록시 뒤에서는 GitHub Pages 인증서 자동 갱신(지금 것 만료 2027-03-09)이 막힐 수 있다. 크롤 양을
+  재는 것부터가 프록시를 켜야 되므로, 켜기 전에 갱신 문제를 따로 시험해야 한다. 별도 단계로 둔다.
+
+## D 밖으로 둔 후보 (다음 단계감)
+
+- **위 검색어에 걸린 글의 제목·설명 손보기**: 순위 13~14쪽인데 클릭이 0이다. 글을 고치는 일이라
+  revise-post 범위이고 사용자 요청이 있어야 한다.
+- **글에서 도구로 가는 길**: 계산기와 관련된 글 세 편(`_data/tools.yml`의 related)에 "이 식을 돌려 보는
+  도구" 상자를 레이아웃 쪽에서 자동으로 붙인다. 테마 gem의 post 레이아웃을 건드려야 해서 따로 판다.
+- **두 번째 도구**(두께 피팅, ARXPS, 중첩율 점검기).
+
+## D 진행 (2026-12-13, 윈도우) — D1~D4·D6 끝, D5는 push 뒤 외부 검증기 둘이 남았다
+
+신청서 `.audit/D-search.md`. 계획과 달라진 것 둘:
+
+- **D1을 손 날짜 대신 git 기록으로 했다.** `_plugins/pages-lastmod-hook.rb`가 도구·탭 문서에 git 첫 커밋 날짜(`date`)와
+  마지막 커밋 날짜(`last_modified_at`)를 준다. 글의 기존 훅과 같은 방식이고, front matter에 적으면 그 값이 이긴다.
+  목록 탭(글·아카이브·카테고리·태그)의 사이트맵 lastmod는 최신 게시 글 날짜.
+- **`WebPage`로 낮춘 것은 도구만이 아니라 탭 전부다**(`_config.yml` defaults). 날짜가 생기면 seo-tag가 `BlogPosting`으로 내서다.
+
+확인한 것: production 빌드 두 번의 `sitemap.xml`·`llms.txt`·도구 페이지가 바이트까지 같다. ld+json 550블록 파싱 실패 0.
+htmlproofer 550파일 오류 0. 글 페이지는 `BlogPosting` 그대로이고, 그림 없던 글에 카드가 `og:image`로 붙는다.
+
+**push 뒤 할 일**: validator.schema.org와 구글 리치 결과 테스트에 계산기 URL을 넣어 본다(리치 결과는 평점이 없어
+안 나오는 것이 정상). Search Console에서 사이트맵을 다시 제출할 필요는 없다(같은 주소).
+**2027-01-13**: D0 기준선을 다시 읽고 애드센스 신청 여부를 정한다.
