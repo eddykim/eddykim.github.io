@@ -99,15 +99,8 @@ function check(label, got, want, tol) {
   }
 }
 
-/* 4. 최적화 1편: 이 글의 _code/optimization-gradient-descent/reflectance_model.py 와 같은 모델.
- *    파이썬 값은 python -c 로 따로 낸 것(이 파일 끝 주석). 수직 입사라 Rs = Rp. */
-{
-  const st = decode(links['/posts/optimization-gradient-descent/']);
-  const py = { 450: 0.172425, 600: 0.238811, 750: 0.279393 }; // 아래 주석의 명령으로 다시 낸다(2026-12-14)
-  for (const [wl, want] of Object.entries(py)) {
-    check(`optimization R(${wl} nm)`, at(st, { wl: +wl }).Rs, want, 1e-5);
-  }
-}
+/* 4. 최적화 1편은 단계 F(2026-12-14)에서 두께 피팅 도구로 옮겼다. 그 링크의 점검은
+ *    _code/tools/thickness-fit/check_post_links.mjs 에 있다(같은 파이썬 기준값 셋을 그쪽으로 옮겼다). */
 
 /* 5. 파동광학 1편 그림5(a): 공기 중 물막 n=1.33, 589 nm, 첫 최대는 λ/4n = 110.7 nm("111 nm") */
 {
@@ -122,8 +115,3 @@ function check(label, got, want, tol) {
 
 console.log(fail ? `${fail} FAIL` : 'ok');
 process.exit(fail ? 1 : 0);
-
-/* 4번의 파이썬 기준값을 다시 내는 명령(저장소 루트에서):
- *   python -c "import sys; sys.path.insert(0,'_code/optimization-gradient-descent'); \
- *     from reflectance_model import reflectance as R; print([round(float(R(1490,w)),6) for w in (450,600,750)])"
- */

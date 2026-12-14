@@ -274,3 +274,99 @@ mjx-container[display="true"] {
   overflow-x: auto;
   overflow-y: hidden;
 }
+
+/* ── 두께 피팅 도구 (thickness-fit-ui.js) ─────────────────────────────── */
+
+.tkf-wide {
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.tkf-text {
+  width: 100%;
+  min-height: 8rem;
+  font-family: var(--bs-font-monospace, monospace);
+  font-size: 0.82rem;
+  line-height: 1.4;
+  resize: vertical;
+}
+
+.tkf-load {
+  margin-top: 0.6rem;
+}
+
+.tkf-file-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+/* 파일 입력은 단추 모양 라벨 안에 숨긴다. 키보드 초점은 그대로 받는다. */
+.tkf-file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.tkf-file-btn:focus-within {
+  outline: 2px solid var(--tfc-c1);
+  outline-offset: 1px;
+}
+
+.tkf-ticks {
+  display: flex;
+  gap: 0.7rem;
+}
+
+.tkf-tick {
+  display: inline-flex;
+  gap: 0.25rem;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--text-muted-color, #777);
+  cursor: pointer;
+}
+
+.tkf-section {
+  margin: 0.25rem 0 -0.25rem;
+}
+
+.tkf-run {
+  margin: 0 0 0.5rem;
+}
+
+.tkf-go {
+  padding: 0.45rem 1.6rem;
+  font-weight: 600;
+  border-color: var(--tfc-c1);
+}
+
+.tkf-go[disabled] {
+  cursor: progress;
+  opacity: 0.6;
+}
+
+.tkf-warn {
+  margin: 0.4rem 0 0.8rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.tkf-swatch-dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+}
+
+.tkf-params th,
+.tkf-params td {
+  padding-right: 1.2rem;
+}
+
+/* 층 카드 사이 간격. 계산기 화면은 건드리지 않으려고 피팅 도구 안으로만 한정한다. */
+#tkf .tfc-stack {
+  display: grid;
+  gap: 0.6rem;
+}

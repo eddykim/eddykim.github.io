@@ -26,7 +26,7 @@
     - /posts/wave-optics-interference/
   # 글 도입 끝(첫 ## 앞)에 이 도구로 가는 한 줄을 붙일 글. _plugins/tool-link-hook.rb 가 읽는다.
   # query 는 그 글의 예를 그대로 연 계산기 상태(비우면 기본 상태), example 은 그 예의 짧은 설명.
-  # 값의 출처는 각 글 본문과 _code. 확인 기록은 .claude/plan/ops-improvement.md 단계 E3.
+  # 값의 출처는 각 글 본문과 _code. 확인 기록은 .claude/plan/ops-improvement.md 단계 E3·F.
   in_posts:
     - post: /posts/ellipsometry-electromagnetic-fresnel/
       query: "axis=aoi&from=0&to=89&pts=357&wl=633&aoi=70&stack=air%7Cconst:n1.5:k0"
@@ -44,16 +44,56 @@
       example:
         ko: Si 위 SiO2 2 nm 시편의 Ψ·Δ를 입사각에 따라 본 것
         en: Ψ and Δ of a 2 nm SiO2 film on Si, against the angle of incidence
-    - post: /posts/optimization-gradient-descent/
-      query: "axis=wavelength&from=450&to=750&pts=300&wl=633&aoi=0&stack=air%7Csio2-flat:d1490%7Cconst:n3.9:k0.02"
-      example:
-        ko: 피팅 대상인 Si 위 SiO2 1490 nm의 450~750 nm 수직 입사 반사율
-        en: the normal-incidence reflectance of 1490 nm SiO2 on Si from 450 to 750 nm, the spectrum this post fits
     - post: /posts/wave-optics-interference/
       query: "axis=thickness&from=0&to=600&pts=601&wl=589&aoi=0&stack=air%7Cconst:d111:n1.33:k0%7Cair"
       example:
         ko: 공기 중 물막(n = 1.33)의 반사율을 589 nm에서 두께에 따라 본 것
         en: reflectance of a free-standing water film (n = 1.33) at 589 nm, against its thickness
+
+- id: thickness-fit
+  status: public
+  url: /tools/thickness-fit/
+  icon: fas fa-bullseye
+  title:
+    ko: 박막 두께 피팅
+    en: Thin-film thickness fit
+  blurb:
+    ko: 측정한 반사율 스펙트럼이나 Ψ·Δ에서 박막 두께와 그 불확도를 구한다. 격자 탐색으로 출발점을 고르고 Levenberg-Marquardt로 맞추며, 답이 하나뿐인지도 알려 준다. 데이터는 브라우저 밖으로 나가지 않는다.
+    en: Film thickness and its uncertainty from a measured reflectance spectrum or Ψ·Δ. A grid search picks the starting points, Levenberg-Marquardt does the fit, and the tool says whether the answer is unique. The data never leave the browser.
+  related:
+    - /posts/optimization-gradient-descent/
+    - /posts/optimization-newton-gauss-newton/
+    - /posts/optimization-levenberg-marquardt/
+    - /posts/optimization-global-heuristics/
+    - /posts/optimization-nn-regression/
+  # 최적화 방법론 1~5편은 같은 합성 데이터(Si 위 SiO2 1490 nm, seed 0)를 쓴다. 그 데이터를 예제로 연다.
+  # 1편은 단계 E 에서 계산기로 이었다가 단계 F 에서 이 도구로 옮겼다(한 글에 한 도구).
+  in_posts:
+    - post: /posts/optimization-gradient-descent/
+      query: "example=sio2-1490"
+      example:
+        ko: Si 위 SiO2 1490 nm 시료의 합성 반사율에서 두께를 찾는 것
+        en: finding the thickness from the synthetic reflectance of a 1490 nm SiO2 film on Si
+    - post: /posts/optimization-newton-gauss-newton/
+      query: "example=sio2-1490"
+      example:
+        ko: 1편과 같은 합성 반사율에서 두께를 맞추는 것
+        en: the thickness fit to the same synthetic reflectance as post 1
+    - post: /posts/optimization-levenberg-marquardt/
+      query: "example=sio2-1490"
+      example:
+        ko: 같은 합성 반사율을 LM으로 맞춘 두께와 그 불확도
+        en: the LM fit of the same synthetic reflectance, with its uncertainty
+    - post: /posts/optimization-global-heuristics/
+      query: "example=sio2-1490"
+      example:
+        ko: 두께 지형의 세 골짜기 1293, 1490, 1689 nm와 격자 탐색으로 고른 전역 최솟값
+        en: the three valleys of the thickness landscape at 1293, 1490 and 1689 nm, and the global minimum picked by grid search
+    - post: /posts/optimization-nn-regression/
+      query: "example=sio2-1490"
+      example:
+        ko: 회귀망과 견준 LM의 기준값 1490.12 nm
+        en: the LM reference value of 1490.12 nm that the regression network is compared against
 
 - id: arxps-thickness
   status: planned
