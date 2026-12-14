@@ -91,3 +91,29 @@ $accent-light: #b8564d;
 #avatar img {
   border: 2px solid var(--sidebar-border-color);
 }
+
+/* ── 위 막대의 라이트·다크 전환 단추 ─────────────────────────
+   _includes/topbar.html 이 검색 단추와 검색 칸 사이에 넣는다.
+   지금 다크면 해(라이트로 가기), 라이트면 달(다크로 가기)을 보인다.
+   data-bs-theme 은 theme.min.js 가 늘 채우므로 시스템 모드에서도 맞는다. */
+#mode-switch {
+  > i {
+    display: none;
+  }
+
+  @at-root :root[data-bs-theme='light'] & > i[data-show-in='light'],
+    :root[data-bs-theme='dark'] & > i[data-show-in='dark'] {
+    display: inline-block;
+  }
+
+  /* 넓은 화면: 이동 경로(왼쪽)와 검색 칸(오른쪽) 사이에서 검색 칸 쪽으로 붙인다 */
+  @media (min-width: 992px) {
+    margin-left: auto;
+    margin-right: 0.25rem;
+  }
+}
+
+/* 좁은 화면에서 검색을 펼치면 다른 단추처럼 숨긴다 */
+#topbar:has(#search-cancel.d-block) #mode-switch {
+  display: none;
+}

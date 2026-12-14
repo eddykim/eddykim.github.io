@@ -1,0 +1,114 @@
+{%- comment -%}
+  테마 원본(jekyll-theme-chirpy 7.6.0 _includes/topbar.html)을 덮어쓴다.
+  바꾼 것은 하나다. 검색 단추와 검색 칸 사이에 라이트·다크 전환 단추(#mode-switch)를 넣었다.
+  원본은 모드 메뉴를 사이드바 맨 아래에만 두어 눈에 잘 띄지 않는다(2026-12-14 사용자 요청).
+  누르면 지금 보이는 모드의 반대로 바꾸고 그 선택을 기억한다. 기본값은 그대로 운영체제를 따른다.
+  아이콘과 위치는 assets/css/jekyll-theme-chirpy.scss 의 #mode-switch 규칙이 맡는다.
+  테마를 올릴 때는 원본과 견주어 이 단추만 다시 옮긴다.
+{%- endcomment -%}
+<!-- The Top Bar -->
+
+<header id="topbar-wrapper" class="flex-shrink-0" aria-label="Top Bar">
+  <div
+    id="topbar"
+    class="d-flex align-items-center justify-content-between px-lg-3 h-100"
+  >
+    <nav id="breadcrumb" aria-label="Breadcrumb">
+      {% assign paths = page.url | split: '/' %}
+
+      {% if paths.size == 0 or page.layout == 'home' %}
+        <!-- index page -->
+        <span>{{ site.data.locales[include.lang].tabs.home | capitalize }}</span>
+
+      {% else %}
+        {% for item in paths %}
+          {% if forloop.first %}
+            <span>
+              <a href="{{ '/' | relative_url }}">
+                {{- site.data.locales[include.lang].tabs.home | capitalize -}}
+              </a>
+            </span>
+
+          {% elsif forloop.last %}
+            {% if page.collection == 'tabs' %}
+              <span>{{ site.data.locales[include.lang].tabs[item] | default: page.title }}</span>
+            {% else %}
+              <span>{{ page.title }}</span>
+            {% endif %}
+
+          {% elsif page.layout == 'category' or page.layout == 'tag' %}
+            <span>
+              <a href="{{ item | append: '/' | relative_url }}">
+                {{- site.data.locales[include.lang].tabs[item] | default: page.title -}}
+              </a>
+            </span>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+    </nav>
+    <!-- endof #breadcrumb -->
+
+    <button type="button" id="sidebar-trigger" class="btn btn-link" aria-label="Sidebar">
+      <i class="fas fa-bars fa-fw"></i>
+    </button>
+
+    <div id="topbar-title">
+      {% if page.layout == 'home' %}
+        {{- site.data.locales[include.lang].title | default: site.title -}}
+      {% elsif page.collection == 'tabs' or page.layout == 'page' %}
+        {%- capture tab_key -%}{{ page.url | split: '/' }}{%- endcapture -%}
+        {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}
+      {% else %}
+        {{- site.data.locales[include.lang].layout[page.layout] | default: page.layout | capitalize -}}
+      {% endif %}
+    </div>
+
+    <button type="button" id="search-trigger" class="btn btn-link" aria-label="Search">
+      <i class="fas fa-search fa-fw"></i>
+    </button>
+
+    {% unless site.theme_mode == 'light' or site.theme_mode == 'dark' %}
+      {%- if include.lang == 'en' -%}
+        {%- assign mode_label = 'Switch between light and dark mode' -%}
+      {%- else -%}
+        {%- assign mode_label = '라이트·다크 모드 전환' -%}
+      {%- endif -%}
+      <button type="button" id="mode-switch" class="btn btn-link" aria-label="{{ mode_label }}" title="{{ mode_label }}">
+        <i class="fa-solid fa-moon fa-fw" data-show-in="light"></i>
+        <i class="fa-solid fa-sun fa-fw" data-show-in="dark"></i>
+      </button>
+      <script>
+        (function () {
+          var btn = document.getElementById('mode-switch');
+          if (typeof Theme === 'undefined' || !Theme.isToggleable) {
+            btn.remove();
+            return;
+          }
+          btn.addEventListener('click', function () {
+            var next = Theme.isDark ? Theme.Mode.LIGHT : Theme.Mode.DARK;
+            Theme.update(next);
+            {%- comment -%} 사이드바 모드 메뉴의 선택 표시도 맞춘다(원본은 메뉴를 누를 때만 바꾼다). {%- endcomment %}
+            document.querySelectorAll('#sidebar .dropdown-item[data-theme-mode]').forEach(function (item) {
+              item.classList.toggle('active', item.dataset.themeMode === next);
+            });
+          });
+        })();
+      </script>
+    {% endunless %}
+
+    <search id="search" class="align-items-center ms-3 ms-lg-0">
+      <i class="fas fa-search fa-fw"></i>
+      <input
+        class="form-control"
+        id="search-input"
+        type="search"
+        aria-label="search"
+        autocomplete="off"
+        placeholder="{{ site.data.locales[include.lang].search.hint | capitalize }}..."
+      >
+    </search>
+    <button type="button" class="btn btn-link text-decoration-none" id="search-cancel">
+      {{- site.data.locales[include.lang].search.cancel -}}
+    </button>
+  </div>
+</header>
