@@ -96,7 +96,7 @@
 | 2026-12-27 | 일 | ellipsometer-snapshot-acse-system | 타원계측기 7편(완결) | 한·영 | 푸시됨 |
 | 2026-12-29 | 화 | ptycho-experimental-cpm | 계산 이미징과 타이코그래피 12편 | 한·영 | 푸시됨 |
 | 2026-12-31 | 목 | ptycho-experimental-distance-layers | 계산 이미징과 타이코그래피 13편 | 한·영 | 푸시됨 |
-| 2027-01-02 | 토 | | | | |
+| 2027-01-02 | 토 | ptycho-experimental-multispectral | 계산 이미징과 타이코그래피 14편 | 한·영 | 미커밋 |
 | 2027-01-04 | 월 | | | | |
 | 2027-01-06 | 수 | | | | |
 | 2027-01-08 | 금 | | | | |
