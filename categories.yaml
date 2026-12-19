@@ -9,7 +9,7 @@
 
 meta:
   version: 4
-  updated: 2026-12-15
+  updated: 2026-12-16
   slug_rule: "영문 소문자와 하이픈만. 한글 금지"
   post_path: "_posts/YYYY-MM-DD-slug.md"
   image_path: "assets/img/posts/<slug>/"
@@ -38,6 +38,7 @@ en_names:
     계측장비: Instrumentation
     푸리에광학: Fourier Optics
     박막모델링: Thin-Film Modeling
+    산란계측: Scatterometry
     최적화방법: Optimization
     머신러닝: Machine Learning
     이미지프로세싱: Image Processing
@@ -109,6 +110,12 @@ categories:
       - 렌즈
       - 결상
       - 푸리에
+      - 격자
+      - rcwa
+      - ocd
+      - 임계치수
+      - 산란계측
+      - 오버레이
 
     subcategories:
       전자기학:
@@ -127,6 +134,9 @@ categories:
         description: "공간주파수, 후초평면, 전달함수, MTF"
       박막모델링:
         description: "다층 박막 전자기파 해석, 전달행렬, 분산 모델, 피팅"
+      # 2026-12-16 신설(사용자 승인). OCD 시리즈가 쓴다.
+      산란계측:
+        description: "패턴 시료(격자)의 회절 계산(RCWA), 단면 형상 모델, 라이브러리·회귀, 감도·불확도, 회절 기반 오버레이"
 
     questions:
       - "다루는 물리량은 무엇인가? (반사율, 위상, 편광 상태 등)"
