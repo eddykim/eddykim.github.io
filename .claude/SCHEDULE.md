@@ -100,7 +100,7 @@
 | 2027-01-04 | 월 | ptycho-electron-4dstem | 계산 이미징과 타이코그래피 15편 | 한·영 | 푸시됨 |
 | 2027-01-06 | 수 | ptycho-deep-learning-4dstem | 계산 이미징과 타이코그래피 16편 | 한·영 | 푸시됨 |
 | 2027-01-08 | 금 | paper-review-ocd-azimuth-rcwa | 논문 리뷰 1편 | 한·영 | 푸시됨 |
-| 2027-01-10 | 일 | ocd-subwavelength-grating | 광학 임계치수 계측(OCD) 1편 | 한·영 | 미커밋 |
+| 2027-01-10 | 일 | ocd-subwavelength-grating | 광학 임계치수 계측(OCD) 1편 | 한·영 | 푸시됨 |
 | 2027-01-12 | 화 | | | | |
 | 2027-01-14 | 목 | | | | |
 | 2027-01-16 | 토 | | | | |
