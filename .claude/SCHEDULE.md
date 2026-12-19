@@ -101,7 +101,7 @@
 | 2027-01-06 | 수 | ptycho-deep-learning-4dstem | 계산 이미징과 타이코그래피 16편 | 한·영 | 푸시됨 |
 | 2027-01-08 | 금 | paper-review-ocd-azimuth-rcwa | 논문 리뷰 1편 | 한·영 | 푸시됨 |
 | 2027-01-10 | 일 | ocd-subwavelength-grating | 광학 임계치수 계측(OCD) 1편 | 한·영 | 푸시됨 |
-| 2027-01-12 | 화 | | | | |
+| 2027-01-12 | 화 | ptycho-near-field-tomography-bragg | 계산 이미징과 타이코그래피 17편 | 한·영 | 미커밋 |
 | 2027-01-14 | 목 | | | | |
 | 2027-01-16 | 토 | | | | |
 | 2027-01-18 | 월 | | | | |
@@ -114,5 +114,4 @@
 
 | slug | 글 | 등록일 | 남은 일 |
 |---|---|---|---|
-| ptycho-near-field-tomography-bragg | 계산 이미징과 타이코그래피 17편 | 2026-12-16 | 한국어 승인(12-19), 영문판 |
 | paper-review-sipe-holographic-ellipsometry | 논문 리뷰 2편 (SIPE) | 2026-12-16 | 한국어 초안 검토, 영문판 |
