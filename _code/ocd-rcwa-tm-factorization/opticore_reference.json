@@ -1,0 +1,2416 @@
+{
+ "title": "Cross-check numbers for the blog OCD series, part 3 (TM polarization and Li's factorization rule)",
+ "requested_by": "eddykim.github.io blog window",
+ "made": "2026-12-22",
+ "code": {
+  "commit": "e73eac8",
+  "note": "the commit whose src/ and milab/src/ were imported; the commit that adds this file changes neither",
+  "script": "crosscheck/blog_ocd/part3_rcwa_tm.py",
+  "python": "3.13.7",
+  "numpy": "2.5.2",
+  "seconds_total": 1276.2
+ },
+ "E_conventions": {
+  "tm_order0_is_r_p": "yes. rcwa.py's TM amplitudes are ratios of reflected to incident H_y (H along the lines). With the conjugate taken (index_convention below) order 0 is r_p = (N2 cos t1 - N1 cos t2) / (N2 cos t1 + N1 cos t2), no further sign: at normal incidence r_p = -r_s, rho = -1. Checked on bare Si (a line as wide as the period, through GratingModel) at 400 nm, 0 and 65 deg, in fresnel_check: the opticore r_p matches the formula with N2 = n - ik and differs from it with N2 = n + ik by the conjugation.",
+  "fresnel_check_bare_si_400nm": {
+   "N1": 1.0,
+   "N2_n_minus_ik": [
+    5.56740299,
+    -0.3861194
+   ],
+   "by_aoi_deg": {
+    "0": {
+     "r_s_opticore": [
+      -0.6965146633,
+      0.0178429095
+     ],
+     "r_p_opticore": [
+      0.6965146633,
+      -0.0178429095
+     ],
+     "r_p_formula_n_minus_ik": [
+      0.6965146633,
+      -0.0178429095
+     ],
+     "r_p_formula_n_plus_ik": [
+      0.6965146633,
+      0.0178429095
+     ],
+     "abs_r_p_minus_formula_n_minus_ik": 1.2e-16,
+     "abs_r_p_minus_formula_n_plus_ik": 0.036,
+     "abs_r_s_minus_formula_n_minus_ik": 1.1e-16
+    },
+    "65": {
+     "r_s_opticore": [
+      -0.8577523797,
+      0.0094087567
+     ],
+     "r_p_opticore": [
+      0.4104080533,
+      -0.0280287231
+     ],
+     "r_p_formula_n_minus_ik": [
+      0.4104080533,
+      -0.0280287231
+     ],
+     "r_p_formula_n_plus_ik": [
+      0.4104080533,
+      0.0280287231
+     ],
+     "abs_r_p_minus_formula_n_minus_ik": 3.2e-16,
+     "abs_r_p_minus_formula_n_plus_ik": 0.056,
+     "abs_r_s_minus_formula_n_minus_ik": 2.3e-16
+    }
+   },
+   "branch": "N2 cos t2 taken with Im <= 0 for n - ik (decaying into the substrate under exp(+i omega t)), Im >= 0 for n + ik"
+  },
+  "index_convention": "every r_p and r_s in this file is in the N = n - ik convention (k >= 0 for absorption, time dependence exp(+i omega t)). The RCWA core works in exp(-i omega t) with eps = (n + ik)^2; metrology.scatterometry, and the direct calls in B, cross once going in (eps_rcwa = conj(N)^2) and once coming out (r = conj(r_rcwa)). For the n + ik convention take the complex conjugate of every r. Efficiencies do not depend on it.",
+  "order_sign": "opticore's order m leaves with kx = kx0 + m K, K = 2 pi / pitch (kx/k0 = sin(aoi) + m lambda / pitch), angles measured from the normal toward +x, the incident beam tilted toward +x (OpticStudio's sign; the same as part 2). An implementation that numbers orders by kx = kx0 - m K calls opticore's order m its order -m. In D the substrate orders are labelled by opticore's m; the kx_over_k0 given with each one fixes it without reference to a sign convention.",
+  "phase_reference_plane": "the top of the grating (the incidence-side face of the stack), as in part 2",
+  "geometry": "grating vector along x, lines along y, plane of incidence x-z (classical mount, azimuth 0). p = TM (H along the lines), s = TE.",
+  "orders": "N orders each side means harmonics -N..N, 2N + 1 in all",
+  "staircase": "slice_profile(profile, n_slabs): equal-height slabs; each slab's width is the trapezoid's width at the slab's middle height",
+  "si_table": {
+   "source": "D. E. Aspnes and A. A. Studna, Phys. Rev. B 27, 985 (1983), via refractiveindex.info (CC0)",
+   "file": "milab/src/milab/data/nk/Si_Aspnes1983.yml",
+   "table_range_nm": [
+    206.6,
+    826.6
+   ],
+   "table_points_392_to_448_nm": [
+    399.9,
+    413.3,
+    427.5,
+    442.8
+   ],
+   "interpolation": "n and k each linear in wavelength (numpy.interp) between table points; no extrapolation. eps = N^2 is formed after the interpolation. In D only the interpolated n is used."
+  },
+  "units": "wavelengths and lengths in nm, angles in degrees, kx normalized by k0 = 2 pi / lambda"
+ },
+ "A_nominal": {
+  "description": "milab.targets.ocd_line nominal, complex zeroth-order (specular) r_p, N = n - ik convention, Li's inverse rule (the default)",
+  "target": {
+   "pitch_nm": 100.0,
+   "cd_mid_nm": 45.0,
+   "ht_nm": 80.0,
+   "swa_deg": 86.0,
+   "aoi_deg": 65.0,
+   "line_and_substrate": "Si, Aspnes and Studna 1983",
+   "ambient": "air, n = 1",
+   "profile": "symmetric trapezoid centred on x = 0, cd_mid the width at half height, swa from the substrate plane (90 = vertical), staircase of equal-height slabs"
+  },
+  "wavelength_nm": [
+   300.0,
+   310.0,
+   320.0,
+   330.0,
+   340.0,
+   350.0,
+   360.0,
+   370.0,
+   380.0,
+   390.0,
+   400.0,
+   410.0,
+   420.0,
+   430.0,
+   440.0,
+   450.0,
+   460.0,
+   470.0,
+   480.0,
+   490.0,
+   500.0,
+   510.0,
+   520.0,
+   530.0,
+   540.0,
+   550.0,
+   560.0,
+   570.0,
+   580.0,
+   590.0,
+   600.0,
+   610.0,
+   620.0,
+   630.0,
+   640.0,
+   650.0,
+   660.0,
+   670.0,
+   680.0,
+   690.0,
+   700.0,
+   710.0,
+   720.0,
+   730.0,
+   740.0,
+   750.0,
+   760.0,
+   770.0,
+   780.0,
+   790.0,
+   800.0
+  ],
+  "settings": {
+   "fit": {
+    "fourier_orders_each_side": 30,
+    "harmonics_total": 61,
+    "staircase_slabs": 32,
+    "r_p_real": [
+     -0.5730970284,
+     -0.5840769269,
+     -0.5975373519,
+     -0.6098471804,
+     -0.620222705,
+     -0.6319409041,
+     -0.6431148337,
+     -0.6293716998,
+     -0.6051230767,
+     -0.5004813897,
+     -0.3382850771,
+     -0.3083785283,
+     -0.3819030643,
+     -0.4719139205,
+     -0.5360862549,
+     -0.5734262985,
+     -0.59315382,
+     -0.6015485904,
+     -0.6021023106,
+     -0.5967228971,
+     -0.5880073692,
+     -0.5771155281,
+     -0.5669408083,
+     -0.5569342665,
+     -0.5455276738,
+     -0.5337199616,
+     -0.5211519219,
+     -0.5082662263,
+     -0.4951974217,
+     -0.4819276813,
+     -0.4691046484,
+     -0.4562290472,
+     -0.4433327736,
+     -0.4307863959,
+     -0.4183035978,
+     -0.4059138359,
+     -0.3939545261,
+     -0.3822377088,
+     -0.3706751651,
+     -0.3593151972,
+     -0.348384427,
+     -0.3376304117,
+     -0.3270600516,
+     -0.3166948179,
+     -0.3067300121,
+     -0.2969533508,
+     -0.287366909,
+     -0.2779720303,
+     -0.2687787023,
+     -0.2597847897,
+     -0.250980432
+    ],
+    "r_p_imag": [
+     0.3916345236,
+     0.3257782333,
+     0.2732203157,
+     0.2240181821,
+     0.1768177338,
+     0.12957549,
+     0.0671044039,
+     -0.002096799,
+     -0.0788043674,
+     -0.1665438637,
+     -0.1168879116,
+     0.025545914,
+     0.1131875111,
+     0.1268020868,
+     0.0956743668,
+     0.0519760464,
+     0.0067769517,
+     -0.0339354098,
+     -0.0717723909,
+     -0.1050119438,
+     -0.1344492707,
+     -0.1595164692,
+     -0.1807301454,
+     -0.2015534152,
+     -0.2212377037,
+     -0.2392155529,
+     -0.2558090246,
+     -0.2705861341,
+     -0.2838603033,
+     -0.295966424,
+     -0.3071311276,
+     -0.317343188,
+     -0.3266495076,
+     -0.3350649849,
+     -0.3427129079,
+     -0.34963673,
+     -0.3559007618,
+     -0.3615661155,
+     -0.3666652184,
+     -0.371247116,
+     -0.3754614755,
+     -0.379227877,
+     -0.3825721833,
+     -0.3855277987,
+     -0.3882379148,
+     -0.3906126482,
+     -0.3926715122,
+     -0.3944329284,
+     -0.3959350034,
+     -0.3971944483,
+     -0.3982070956
+    ],
+    "abs_r_p": [
+     0.6941309703,
+     0.6687879438,
+     0.657038985,
+     0.6496904874,
+     0.6449346593,
+     0.6450884543,
+     0.646606287,
+     0.6293751926,
+     0.6102327967,
+     0.5274641978,
+     0.3579100128,
+     0.3094348242,
+     0.3983231894,
+     0.4886527577,
+     0.5445567529,
+     0.5757770655,
+     0.5931925331,
+     0.6025050362,
+     0.6063649631,
+     0.6058925022,
+     0.6031826196,
+     0.5987552394,
+     0.5950506411,
+     0.5922833413,
+     0.5886820572,
+     0.5848769769,
+     0.5805493801,
+     0.5758050128,
+     0.5707864384,
+     0.565553193,
+     0.5607037549,
+     0.555744224,
+     0.5506758111,
+     0.5457521993,
+     0.5407680068,
+     0.5357349019,
+     0.5309100874,
+     0.526151805,
+     0.5213860953,
+     0.516654461,
+     0.512194327,
+     0.5077480454,
+     0.5033187387,
+     0.4989261381,
+     0.4947847803,
+     0.4906725318,
+     0.4865908516,
+     0.4825409668,
+     0.4785462545,
+     0.4746067496,
+     0.4707016764
+    ],
+    "arg_r_p_deg": [
+     145.652661,
+     150.848709,
+     155.42804,
+     159.829952,
+     164.087812,
+     168.412472,
+     174.043154,
+     -179.809116,
+     -172.580205,
+     -161.594242,
+     -160.938393,
+     175.264461,
+     163.491357,
+     164.960005,
+     169.881058,
+     174.820795,
+     179.345408,
+     -176.771172,
+     -173.202248,
+     -170.019222,
+     -167.120592,
+     -164.549041,
+     -162.318689,
+     -160.10491,
+     -157.92508,
+     -155.857875,
+     -153.855745,
+     -151.970463,
+     -150.177521,
+     -148.444651,
+     -146.78652,
+     -145.178349,
+     -143.617051,
+     -142.124279,
+     -140.672502,
+     -139.259804,
+     -137.905162,
+     -136.591939,
+     -135.311594,
+     -134.064299,
+     -132.857724,
+     -131.678996,
+     -130.527054,
+     -129.401661,
+     -128.31074,
+     -127.242991,
+     -126.197606,
+     -125.173823,
+     -124.170446,
+     -123.186668,
+     -122.222253
+    ],
+    "seconds": 71.6
+   },
+   "synthetic": {
+    "fourier_orders_each_side": 60,
+    "harmonics_total": 121,
+    "staircase_slabs": 64,
+    "r_p_real": [
+     -0.5738312341,
+     -0.5845491121,
+     -0.5978360937,
+     -0.6099967093,
+     -0.6202345341,
+     -0.6318119722,
+     -0.6427401884,
+     -0.6287073938,
+     -0.6044405121,
+     -0.4999108732,
+     -0.337699804,
+     -0.3076007774,
+     -0.3809711313,
+     -0.4710113825,
+     -0.5353301356,
+     -0.5728148626,
+     -0.5926583798,
+     -0.6011345104,
+     -0.6017481286,
+     -0.5964082303,
+     -0.587720688,
+     -0.5768489695,
+     -0.5667038797,
+     -0.5567244421,
+     -0.5453378476,
+     -0.5335449011,
+     -0.5209885063,
+     -0.5081110976,
+     -0.4950484825,
+     -0.4817838155,
+     -0.4689650805,
+     -0.4560931288,
+     -0.4431999893,
+     -0.4306561276,
+     -0.4181755578,
+     -0.4057878009,
+     -0.3938301548,
+     -0.3821148277,
+     -0.3705536887,
+     -0.359195052,
+     -0.3482654846,
+     -0.337512642,
+     -0.3269434357,
+     -0.3165793389,
+     -0.3066155735,
+     -0.2968399536,
+     -0.2872545579,
+     -0.2778607332,
+     -0.2686684675,
+     -0.2596756264,
+     -0.2508723518
+    ],
+    "r_p_imag": [
+     0.390895074,
+     0.3249889804,
+     0.2724013148,
+     0.2231742018,
+     0.1759519444,
+     0.1286706534,
+     0.0661572709,
+     -0.0028660151,
+     -0.0792458313,
+     -0.1669444057,
+     -0.1173331648,
+     0.0251080102,
+     0.1129716006,
+     0.1268594828,
+     0.0958946387,
+     0.0522596703,
+     0.0070729598,
+     -0.0336442865,
+     -0.0714968831,
+     -0.1047542075,
+     -0.1342059349,
+     -0.1592791882,
+     -0.180493554,
+     -0.2013292314,
+     -0.2210283377,
+     -0.2390190048,
+     -0.2556246751,
+     -0.2704125635,
+     -0.2836962849,
+     -0.2958110671,
+     -0.306982576,
+     -0.3172007764,
+     -0.326512654,
+     -0.3349327428,
+     -0.3425848409,
+     -0.3495124395,
+     -0.3557795604,
+     -0.3614476099,
+     -0.3665491573,
+     -0.3711332356,
+     -0.3753493154,
+     -0.3791172802,
+     -0.3824630092,
+     -0.3854199074,
+     -0.3881310155,
+     -0.3905066551,
+     -0.3925663493,
+     -0.3943285286,
+     -0.3958312906,
+     -0.3970913555,
+     -0.3981045788
+    ],
+    "abs_r_p": [
+     0.694320707,
+     0.6688164934,
+     0.6569706776,
+     0.6495403834,
+     0.6447092089,
+     0.6447809746,
+     0.6461360029,
+     0.6287139263,
+     0.6096131843,
+     0.5270496331,
+     0.357502768,
+     0.3086238008,
+     0.3973683246,
+     0.4877961161,
+     0.5438512074,
+     0.5751938281,
+     0.5927005837,
+     0.6020752757,
+     0.6059807048,
+     0.6055379602,
+     0.6028489363,
+     0.5984351205,
+     0.5947530667,
+     0.5920097667,
+     0.5884274756,
+     0.5846368498,
+     0.5803214611,
+     0.57558652,
+     0.5705756585,
+     0.5653493012,
+     0.5605056188,
+     0.555551325,
+     0.5504877326,
+     0.5455681831,
+     0.5405878008,
+     0.5355582926,
+     0.5307365509,
+     0.5259810988,
+     0.5212181126,
+     0.5164890743,
+     0.5120312064,
+     0.5075871311,
+     0.5031599781,
+     0.4987694687,
+     0.4946299578,
+     0.4905195263,
+     0.4864396362,
+     0.4823915168,
+     0.4783985327,
+     0.4744607208,
+     0.4705573212
+    ],
+    "arg_r_p_deg": [
+     145.737225,
+     150.927462,
+     155.503832,
+     159.904382,
+     164.162095,
+     168.488936,
+     174.123239,
+     -179.738814,
+     -172.530776,
+     -161.533344,
+     -160.840312,
+     175.333559,
+     163.483021,
+     164.925985,
+     169.844218,
+     174.78716,
+     179.316248,
+     -176.796613,
+     -173.224151,
+     -170.038079,
+     -167.137064,
+     -164.564139,
+     -162.333473,
+     -160.118401,
+     -157.937025,
+     -155.868435,
+     -153.864975,
+     -151.978458,
+     -150.184372,
+     -148.450437,
+     -146.79141,
+     -145.182402,
+     -143.62032,
+     -142.126842,
+     -140.674401,
+     -139.261079,
+     -137.905871,
+     -136.592119,
+     -135.311273,
+     -134.063508,
+     -132.856504,
+     -131.677368,
+     -130.525039,
+     -129.399277,
+     -128.308015,
+     -127.239939,
+     -126.194242,
+     -125.170161,
+     -124.166499,
+     -123.182451,
+     -122.217775
+    ],
+    "seconds": 1084.3
+   }
+  },
+  "fit_minus_synthetic": {
+   "max_abs_r_p": 0.001042,
+   "at_wavelength_nm": 300.0
+  }
+ },
+ "B_li_vs_classical": {
+  "description": "rectangular Si line on Si, TM, complex zeroth-order r_p against the Fourier orders kept on each side, with Li's inverse rule and with the classical factorization",
+  "geometry": {
+   "pitch_nm": 100.0,
+   "fill_factor": 0.45,
+   "cd_nm": 45.00000000000001,
+   "ht_nm": 80.0,
+   "swa_deg": 90.0,
+   "slabs": 1,
+   "aoi_deg": 65.0,
+   "line_and_substrate": "Si, Aspnes and Studna 1983",
+   "ambient_and_gaps": "air, n = 1",
+   "line_position": "centred on x = 0 (symmetric profile)"
+  },
+  "rules": {
+   "li": "TM operator inv(A) (Kx inv(E) Kx - I), A = Toeplitz matrix of 1/eps(x) (inverse rule, rcwa.py default); companion field V = A W diag(Kz)",
+   "classical": "the same with A replaced by inv(E) (Layer.inv_eps_convmat = None), i.e. operator E (Kx inv(E) Kx - I) and V = inv(E) W diag(Kz)"
+  },
+  "method": "rcwa.solve_grating called directly on the layer GratingModel builds (slice_profile + slabs_to_layers), eps = conj(N)^2 going in and r_p = conj(r) coming out, as metrology.scatterometry does",
+  "wavelengths": {
+   "400": {
+    "wavelength_nm": 400.0,
+    "si_index_n_minus_ik": [
+     5.567403,
+     0.386119
+    ],
+    "li": [
+     {
+      "N": 2,
+      "harmonics_total": 5,
+      "r_p": [
+       -0.2580611169,
+       -0.0121011323
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.2583446873,
+      "arg_r_p_deg": -177.315224,
+      "abs_minus_own_N200": 0.047236
+     },
+     {
+      "N": 3,
+      "harmonics_total": 7,
+      "r_p": [
+       -0.2762214047,
+       -0.05162517
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.2810043106,
+      "arg_r_p_deg": -169.413681,
+      "abs_minus_own_N200": 0.010623
+     },
+     {
+      "N": 5,
+      "harmonics_total": 11,
+      "r_p": [
+       -0.2704190055,
+       -0.0567290795
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.2763053148,
+      "arg_r_p_deg": -168.152176,
+      "abs_minus_own_N200": 0.0029217
+     },
+     {
+      "N": 7,
+      "harmonics_total": 15,
+      "r_p": [
+       -0.2689611164,
+       -0.0577020184
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.2750810881,
+      "arg_r_p_deg": -167.891497,
+      "abs_minus_own_N200": 0.0011703
+     },
+     {
+      "N": 10,
+      "harmonics_total": 21,
+      "r_p": [
+       -0.2684498774,
+       -0.0582749718
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.2747022188,
+      "arg_r_p_deg": -167.752285,
+      "abs_minus_own_N200": 0.00050073
+     },
+     {
+      "N": 15,
+      "harmonics_total": 31,
+      "r_p": [
+       -0.2680630125,
+       -0.0583272223
+      ],
+      "seconds": 0.01,
+      "abs_r_p": 0.2743352757,
+      "arg_r_p_deg": -167.72448,
+      "abs_minus_own_N200": 0.00011947
+     },
+     {
+      "N": 20,
+      "harmonics_total": 41,
+      "r_p": [
+       -0.2680254636,
+       -0.0583222862
+      ],
+      "seconds": 0.01,
+      "abs_r_p": 0.2742975359,
+      "arg_r_p_deg": -167.72382,
+      "abs_minus_own_N200": 8.2521e-05
+     },
+     {
+      "N": 30,
+      "harmonics_total": 61,
+      "r_p": [
+       -0.2679766479,
+       -0.0583211616
+      ],
+      "seconds": 0.03,
+      "abs_r_p": 0.2742495975,
+      "arg_r_p_deg": -167.721881,
+      "abs_minus_own_N200": 4.1162e-05
+     },
+     {
+      "N": 40,
+      "harmonics_total": 81,
+      "r_p": [
+       -0.2679579543,
+       -0.0583073171
+      ],
+      "seconds": 0.06,
+      "abs_r_p": 0.2742283875,
+      "arg_r_p_deg": -167.723877,
+      "abs_minus_own_N200": 1.9032e-05
+     },
+     {
+      "N": 60,
+      "harmonics_total": 121,
+      "r_p": [
+       -0.2679493901,
+       -0.0582988602
+      ],
+      "seconds": 0.16,
+      "abs_r_p": 0.274218221,
+      "arg_r_p_deg": -167.725223,
+      "abs_minus_own_N200": 8.5368e-06
+     },
+     {
+      "N": 120,
+      "harmonics_total": 241,
+      "r_p": [
+       -0.2679480769,
+       -0.058292088
+      ],
+      "seconds": 0.72,
+      "abs_r_p": 0.2742154982,
+      "arg_r_p_deg": -167.726548,
+      "abs_minus_own_N200": 2.1961e-06
+     },
+     {
+      "N": 200,
+      "harmonics_total": 401,
+      "r_p": [
+       -0.2679493843,
+       -0.0582903234
+      ],
+      "seconds": 2.68,
+      "abs_r_p": 0.2742164006,
+      "arg_r_p_deg": -167.726966,
+      "abs_minus_own_N200": 0.0
+     }
+    ],
+    "classical": [
+     {
+      "N": 2,
+      "harmonics_total": 5,
+      "r_p": [
+       -0.2252783869,
+       0.0302551596
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.2273009597,
+      "arg_r_p_deg": 172.350877,
+      "abs_minus_own_N200": 0.097575,
+      "abs_minus_li_N200": 0.098291
+     },
+     {
+      "N": 3,
+      "harmonics_total": 7,
+      "r_p": [
+       -0.2428476956,
+       0.0029565942
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.2428656927,
+      "arg_r_p_deg": 179.302476,
+      "abs_minus_own_N200": 0.065464,
+      "abs_minus_li_N200": 0.066191
+     },
+     {
+      "N": 5,
+      "harmonics_total": 11,
+      "r_p": [
+       -0.2577738033,
+       -0.0253969482
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.2590218883,
+      "arg_r_p_deg": -174.373141,
+      "abs_minus_own_N200": 0.033692,
+      "abs_minus_li_N200": 0.034431
+     },
+     {
+      "N": 7,
+      "harmonics_total": 15,
+      "r_p": [
+       -0.2621706453,
+       -0.0360649178
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.2646396144,
+      "arg_r_p_deg": -172.167394,
+      "abs_minus_own_N200": 0.022221,
+      "abs_minus_li_N200": 0.022964
+     },
+     {
+      "N": 10,
+      "harmonics_total": 21,
+      "r_p": [
+       -0.2645803729,
+       -0.0424542024
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.2679647981,
+      "arg_r_p_deg": -170.884104,
+      "abs_minus_own_N200": 0.015444,
+      "abs_minus_li_N200": 0.016191
+     },
+     {
+      "N": 15,
+      "harmonics_total": 31,
+      "r_p": [
+       -0.2662581429,
+       -0.0485773398
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.2706532036,
+      "arg_r_p_deg": -169.660419,
+      "abs_minus_own_N200": 0.0091118,
+      "abs_minus_li_N200": 0.0098591
+     },
+     {
+      "N": 20,
+      "harmonics_total": 41,
+      "r_p": [
+       -0.2664690201,
+       -0.0507604084
+      ],
+      "seconds": 0.01,
+      "abs_r_p": 0.2712606823,
+      "arg_r_p_deg": -169.214788,
+      "abs_minus_own_N200": 0.0069272,
+      "abs_minus_li_N200": 0.0076741
+     },
+     {
+      "N": 30,
+      "harmonics_total": 61,
+      "r_p": [
+       -0.2671481171,
+       -0.0533814707
+      ],
+      "seconds": 0.02,
+      "abs_r_p": 0.272429253,
+      "arg_r_p_deg": -168.699998,
+      "abs_minus_own_N200": 0.0042264,
+      "abs_minus_li_N200": 0.0049738
+     },
+     {
+      "N": 40,
+      "harmonics_total": 81,
+      "r_p": [
+       -0.2672740596,
+       -0.0545350642
+      ],
+      "seconds": 0.05,
+      "abs_r_p": 0.2727810407,
+      "arg_r_p_deg": -168.467574,
+      "abs_minus_own_N200": 0.0030683,
+      "abs_minus_li_N200": 0.0038155
+     },
+     {
+      "N": 60,
+      "harmonics_total": 121,
+      "r_p": [
+       -0.2675207425,
+       -0.0557995918
+      ],
+      "seconds": 0.12,
+      "abs_r_p": 0.2732781406,
+      "arg_r_p_deg": -168.218143,
+      "abs_minus_own_N200": 0.00178,
+      "abs_minus_li_N200": 0.0025273
+     },
+     {
+      "N": 120,
+      "harmonics_total": 241,
+      "r_p": [
+       -0.2677475124,
+       -0.0570555081
+      ],
+      "seconds": 0.79,
+      "abs_r_p": 0.2737591303,
+      "arg_r_p_deg": -167.970517,
+      "abs_minus_own_N200": 0.00050382,
+      "abs_minus_li_N200": 0.0012512
+     },
+     {
+      "N": 200,
+      "harmonics_total": 401,
+      "r_p": [
+       -0.2678313363,
+       -0.057552304
+      ],
+      "seconds": 3.02,
+      "abs_r_p": 0.2739450536,
+      "arg_r_p_deg": -167.872547,
+      "abs_minus_own_N200": 0.0,
+      "abs_minus_li_N200": 0.0007474
+     }
+    ]
+   },
+   "600": {
+    "wavelength_nm": 600.0,
+    "si_index_n_minus_ik": [
+     3.948498,
+     0.027397
+    ],
+    "li": [
+     {
+      "N": 2,
+      "harmonics_total": 5,
+      "r_p": [
+       -0.4924211272,
+       -0.2972127228
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.5751642975,
+      "arg_r_p_deg": -148.8859,
+      "abs_minus_own_N200": 0.0021314
+     },
+     {
+      "N": 3,
+      "harmonics_total": 7,
+      "r_p": [
+       -0.4904889215,
+       -0.2980175745
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.5739284423,
+      "arg_r_p_deg": -148.717433,
+      "abs_minus_own_N200": 0.00067309
+     },
+     {
+      "N": 5,
+      "harmonics_total": 11,
+      "r_p": [
+       -0.4910040351,
+       -0.2982991261
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.5745148658,
+      "arg_r_p_deg": -148.720111,
+      "abs_minus_own_N200": 0.00036517
+     },
+     {
+      "N": 7,
+      "harmonics_total": 15,
+      "r_p": [
+       -0.4910208095,
+       -0.298401741
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.5745824871,
+      "arg_r_p_deg": -148.712235,
+      "abs_minus_own_N200": 0.00029511
+     },
+     {
+      "N": 10,
+      "harmonics_total": 21,
+      "r_p": [
+       -0.4909165448,
+       -0.2984172058
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.574501421,
+      "arg_r_p_deg": -148.705516,
+      "abs_minus_own_N200": 0.00021899
+     },
+     {
+      "N": 15,
+      "harmonics_total": 31,
+      "r_p": [
+       -0.4908908614,
+       -0.2985156623
+      ],
+      "seconds": 0.01,
+      "abs_r_p": 0.5745306245,
+      "arg_r_p_deg": -148.695796,
+      "abs_minus_own_N200": 0.000123
+     },
+     {
+      "N": 20,
+      "harmonics_total": 41,
+      "r_p": [
+       -0.490867914,
+       -0.2985552624
+      ],
+      "seconds": 0.03,
+      "abs_r_p": 0.574531595,
+      "arg_r_p_deg": -148.691232,
+      "abs_minus_own_N200": 7.8479e-05
+     },
+     {
+      "N": 30,
+      "harmonics_total": 61,
+      "r_p": [
+       -0.4908420885,
+       -0.2985782068
+      ],
+      "seconds": 0.05,
+      "abs_r_p": 0.5745214543,
+      "arg_r_p_deg": -148.687939,
+      "abs_minus_own_N200": 4.3952e-05
+     },
+     {
+      "N": 40,
+      "harmonics_total": 81,
+      "r_p": [
+       -0.4908315441,
+       -0.2985908212
+      ],
+      "seconds": 0.06,
+      "abs_r_p": 0.5745190016,
+      "arg_r_p_deg": -148.686318,
+      "abs_minus_own_N200": 2.7651e-05
+     },
+     {
+      "N": 60,
+      "harmonics_total": 121,
+      "r_p": [
+       -0.4908215172,
+       -0.2985998523
+      ],
+      "seconds": 0.16,
+      "abs_r_p": 0.574515129,
+      "arg_r_p_deg": -148.685029,
+      "abs_minus_own_N200": 1.4164e-05
+     },
+     {
+      "N": 120,
+      "harmonics_total": 241,
+      "r_p": [
+       -0.4908131933,
+       -0.2986068107
+      ],
+      "seconds": 0.6,
+      "abs_r_p": 0.5745116345,
+      "arg_r_p_deg": -148.684004,
+      "abs_minus_own_N200": 3.3163e-06
+     },
+     {
+      "N": 200,
+      "harmonics_total": 401,
+      "r_p": [
+       -0.490810572,
+       -0.2986088422
+      ],
+      "seconds": 2.57,
+      "abs_r_p": 0.5745104509,
+      "arg_r_p_deg": -148.683695,
+      "abs_minus_own_N200": 0.0
+     }
+    ],
+    "classical": [
+     {
+      "N": 2,
+      "harmonics_total": 5,
+      "r_p": [
+       -0.483690269,
+       -0.2276907415
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.5346020484,
+      "arg_r_p_deg": -154.791914,
+      "abs_minus_own_N200": 0.070501,
+      "abs_minus_li_N200": 0.071275
+     },
+     {
+      "N": 3,
+      "harmonics_total": 7,
+      "r_p": [
+       -0.4862978685,
+       -0.2503360822
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.5469495141,
+      "arg_r_p_deg": -152.761527,
+      "abs_minus_own_N200": 0.047709,
+      "abs_minus_li_N200": 0.048483
+     },
+     {
+      "N": 5,
+      "harmonics_total": 11,
+      "r_p": [
+       -0.4891055702,
+       -0.269524187
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.558451024,
+      "arg_r_p_deg": -151.142808,
+      "abs_minus_own_N200": 0.028359,
+      "abs_minus_li_N200": 0.029135
+     },
+     {
+      "N": 7,
+      "harmonics_total": 15,
+      "r_p": [
+       -0.4899863254,
+       -0.277893041
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.5633037735,
+      "arg_r_p_deg": -150.440499,
+      "abs_minus_own_N200": 0.019955,
+      "abs_minus_li_N200": 0.020732
+     },
+     {
+      "N": 10,
+      "harmonics_total": 21,
+      "r_p": [
+       -0.4902065085,
+       -0.2827876561
+      ],
+      "seconds": 0.0,
+      "abs_r_p": 0.5659251536,
+      "arg_r_p_deg": -150.020447,
+      "abs_minus_own_N200": 0.015056,
+      "abs_minus_li_N200": 0.015833
+     },
+     {
+      "N": 15,
+      "harmonics_total": 31,
+      "r_p": [
+       -0.4906427446,
+       -0.2885935195
+      ],
+      "seconds": 0.01,
+      "abs_r_p": 0.569224492,
+      "arg_r_p_deg": -149.536178,
+      "abs_minus_own_N200": 0.0092395,
+      "abs_minus_li_N200": 0.010017
+     },
+     {
+      "N": 20,
+      "harmonics_total": 41,
+      "r_p": [
+       -0.4906985094,
+       -0.2910437532
+      ],
+      "seconds": 0.01,
+      "abs_r_p": 0.5705186179,
+      "arg_r_p_deg": -149.326916,
+      "abs_minus_own_N200": 0.0067886,
+      "abs_minus_li_N200": 0.0075659
+     },
+     {
+      "N": 30,
+      "harmonics_total": 61,
+      "r_p": [
+       -0.4907510117,
+       -0.293452525
+      ],
+      "seconds": 0.03,
+      "abs_r_p": 0.5717962398,
+      "arg_r_p_deg": -149.122002,
+      "abs_minus_own_N200": 0.0043793,
+      "abs_minus_li_N200": 0.0051567
+     },
+     {
+      "N": 40,
+      "harmonics_total": 81,
+      "r_p": [
+       -0.490778107,
+       -0.294752827
+      ],
+      "seconds": 0.07,
+      "abs_r_p": 0.5724878857,
+      "arg_r_p_deg": -149.011702,
+      "abs_minus_own_N200": 0.0030788,
+      "abs_minus_li_N200": 0.0038562
+     },
+     {
+      "N": 60,
+      "harmonics_total": 121,
+      "r_p": [
+       -0.4907964445,
+       -0.2960250018
+      ],
+      "seconds": 0.19,
+      "abs_r_p": 0.5731596214,
+      "arg_r_p_deg": -148.903624,
+      "abs_minus_own_N200": 0.0018065,
+      "abs_minus_li_N200": 0.0025839
+     },
+     {
+      "N": 120,
+      "harmonics_total": 241,
+      "r_p": [
+       -0.490808244,
+       -0.2973129924
+      ],
+      "seconds": 0.75,
+      "abs_r_p": 0.5738359938,
+      "arg_r_p_deg": -148.794111,
+      "abs_minus_own_N200": 0.00051848,
+      "abs_minus_li_N200": 0.0012959
+     },
+     {
+      "N": 200,
+      "harmonics_total": 401,
+      "r_p": [
+       -0.4908102465,
+       -0.2978314637
+      ],
+      "seconds": 3.0,
+      "abs_r_p": 0.5741065048,
+      "arg_r_p_deg": -148.749958,
+      "abs_minus_own_N200": 0.0,
+      "abs_minus_li_N200": 0.00077738
+     }
+    ]
+   }
+  },
+  "direct_path_vs_GratingModel_li_N30_max_abs": 0.0,
+  "note": "abs_minus_own_N200 = |r_p(N) - r_p(200)| within the same rule; abs_minus_li_N200 = |r_p_classical(N) - r_p_li(200)|. direct_path_vs_GratingModel_li_N30_max_abs: the direct solve_grating call here against GratingModel.rt() at N = 30, both wavelengths."
+ },
+ "C_ocd_line_orders": {
+  "description": "ocd_line nominal at 32 slabs, 400 nm, 65 deg, TM, Li's rule: zeroth-order r_p against N. The staircase (32 slabs) is the same at every N, so only the Fourier truncation changes.",
+  "wavelength_nm": 400.0,
+  "staircase_slabs": 32,
+  "by_orders": [
+   {
+    "N": 10,
+    "harmonics_total": 21,
+    "r_p": [
+     -0.3410431785,
+     -0.1156818326
+    ],
+    "seconds": 0.15,
+    "abs_r_p": 0.360128777,
+    "arg_r_p_deg": -161.263066,
+    "abs_minus_N160": 0.0041159
+   },
+   {
+    "N": 20,
+    "harmonics_total": 41,
+    "r_p": [
+     -0.3389556001,
+     -0.1166755445
+    ],
+    "seconds": 0.51,
+    "abs_r_p": 0.3584746595,
+    "arg_r_p_deg": -161.005475,
+    "abs_minus_N160": 0.0018436
+   },
+   {
+    "N": 40,
+    "harmonics_total": 81,
+    "r_p": [
+     -0.3379455551,
+     -0.1169560295
+    ],
+    "seconds": 2.74,
+    "abs_r_p": 0.3576113967,
+    "arg_r_p_deg": -160.910312,
+    "abs_minus_N160": 0.00080869
+   },
+   {
+    "N": 80,
+    "harmonics_total": 161,
+    "r_p": [
+     -0.3374121613,
+     -0.1169747711
+    ],
+    "seconds": 10.84,
+    "abs_r_p": 0.3571135165,
+    "arg_r_p_deg": -160.879482,
+    "abs_minus_N160": 0.000275
+   },
+   {
+    "N": 160,
+    "harmonics_total": 321,
+    "r_p": [
+     -0.3371372073,
+     -0.1169795741
+    ],
+    "seconds": 65.74,
+    "abs_r_p": 0.356855317,
+    "arg_r_p_deg": -160.864293,
+    "abs_minus_N160": 0.0
+   }
+  ],
+  "note": "abs_minus_N160 = |r_p(N) - r_p(160)|"
+ },
+ "D_lossless_efficiencies": {
+  "description": "ocd_line nominal at 32 slabs with absorption switched off: line and substrate eps = n^2, n the real part of the Aspnes and Studna table (k dropped), gaps and ambient eps = 1. 65 deg, N = 30. Per-order efficiencies of every propagating order and the totals, TE and TM.",
+  "fourier_orders_each_side": 30,
+  "staircase_slabs": 32,
+  "aoi_deg": 65.0,
+  "efficiency_definition": "power fraction through a plane parallel to the surface (z-component of the Poynting vector). TE: R_m = |r_m|^2 Re(kz_m) / kz_0, T_m = |t_m|^2 Re(kz_m,sub) / kz_0. TM (H_y amplitudes): R_m the same, T_m = |t_m|^2 Re(kz_m,sub / eps_sub) / (kz_0 / eps_in). Evanescent orders carry zero.",
+  "substrate_order_cutoffs_nm": {
+   "+1": 419.737294,
+   "-1": null,
+   "note": "wavelength in 392-448 nm where the transmitted order grazes in the substrate, |sin(aoi) + m lambda / pitch| = n_Si(lambda); null if it does not cross in this band. In the ambient only order 0 propagates over the whole band (pitch 100 nm)."
+  },
+  "rows": [
+   {
+    "wavelength_nm": 392.0,
+    "n_si_real": 5.883452,
+    "eps_line_and_substrate": 34.615003,
+    "TE": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.678591240453
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.013692213,
+       "angle_deg_in_substrate": -30.812617,
+       "T": 0.187343172827
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 8.86133,
+       "T": 0.121354248797
+      },
+      {
+       "order": 1,
+       "kx_over_k0": 4.826307787,
+       "angle_deg_in_substrate": 55.116751,
+       "T": 0.012711337923
+      }
+     ],
+     "total_R": 0.678591240453,
+     "total_T": 0.321408759547,
+     "R_plus_T_minus_1": 3.331e-15,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.8219874851,
+      0.0541092862
+     ]
+    },
+    "TM": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.300721380088
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.013692213,
+       "angle_deg_in_substrate": -30.812617,
+       "T": 0.426764359394
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 8.86133,
+       "T": 0.251479115616
+      },
+      {
+       "order": 1,
+       "kx_over_k0": 4.826307787,
+       "angle_deg_in_substrate": 55.116751,
+       "T": 0.021035144902
+      }
+     ],
+     "total_R": 0.300721380088,
+     "total_T": 0.699278619913,
+     "R_plus_T_minus_1": 2.816e-13,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.4123325537,
+      -0.3615290379
+     ]
+    }
+   },
+   {
+    "wavelength_nm": 396.0,
+    "n_si_real": 5.724742,
+    "eps_line_and_substrate": 32.77267,
+    "TE": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.647080345067
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.053692213,
+       "angle_deg_in_substrate": -32.236827,
+       "T": 0.154455455171
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 9.109058,
+       "T": 0.174055096551
+      },
+      {
+       "order": 1,
+       "kx_over_k0": 4.866307787,
+       "angle_deg_in_substrate": 58.216935,
+       "T": 0.024409103211
+      }
+     ],
+     "total_R": 0.647080345067,
+     "total_T": 0.352919654933,
+     "R_plus_T_minus_1": -5.662e-15,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.802185938,
+      0.0598169373
+     ]
+    },
+    "TM": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.169801309044
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.053692213,
+       "angle_deg_in_substrate": -32.236827,
+       "T": 0.571917366376
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 9.109058,
+       "T": 0.205562497647
+      },
+      {
+       "order": 1,
+       "kx_over_k0": 4.866307787,
+       "angle_deg_in_substrate": 58.216935,
+       "T": 0.052718826933
+      }
+     ],
+     "total_R": 0.169801309044,
+     "total_T": 0.830198690956,
+     "R_plus_T_minus_1": -8.993e-14,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.2571053064,
+      -0.3220220031
+     ]
+    }
+   },
+   {
+    "wavelength_nm": 400.0,
+    "n_si_real": 5.567403,
+    "eps_line_and_substrate": 30.995976,
+    "TE": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.65048096317
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.093692213,
+       "angle_deg_in_substrate": -33.757536,
+       "T": 0.098193225332
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 9.368773,
+       "T": 0.225220939962
+      },
+      {
+       "order": 1,
+       "kx_over_k0": 4.906307787,
+       "angle_deg_in_substrate": 61.794258,
+       "T": 0.026104871536
+      }
+     ],
+     "total_R": 0.65048096317,
+     "total_T": 0.34951903683,
+     "R_plus_T_minus_1": -5.773e-15,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.8031754511,
+      0.0734176945
+     ]
+    },
+    "TM": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.051937113025
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.093692213,
+       "angle_deg_in_substrate": -33.757536,
+       "T": 0.69857203912
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 9.368773,
+       "T": 0.158083476791
+      },
+      {
+       "order": 1,
+       "kx_over_k0": 4.906307787,
+       "angle_deg_in_substrate": 61.794258,
+       "T": 0.091407371064
+      }
+     ],
+     "total_R": 0.051937113025,
+     "total_T": 0.948062886974,
+     "R_plus_T_minus_1": -1.112e-13,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.133828583,
+      -0.1844641521
+     ]
+    }
+   },
+   {
+    "wavelength_nm": 404.0,
+    "n_si_real": 5.463522,
+    "eps_line_and_substrate": 29.850077,
+    "TE": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.659493398452
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.133692213,
+       "angle_deg_in_substrate": -34.99929,
+       "T": 0.081979422663
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 9.548558,
+       "T": 0.236630179011
+      },
+      {
+       "order": 1,
+       "kx_over_k0": 4.946307787,
+       "angle_deg_in_substrate": 64.868187,
+       "T": 0.021896999874
+      }
+     ],
+     "total_R": 0.659493398452,
+     "total_T": 0.340506601548,
+     "R_plus_T_minus_1": -3.109e-15,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.8088163377,
+      0.0728665245
+     ]
+    },
+    "TM": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.013997578158
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.133692213,
+       "angle_deg_in_substrate": -34.99929,
+       "T": 0.71627735447
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 9.548558,
+       "T": 0.161309722863
+      },
+      {
+       "order": 1,
+       "kx_over_k0": 4.946307787,
+       "angle_deg_in_substrate": 64.868187,
+       "T": 0.108415344509
+      }
+     ],
+     "total_R": 0.013997578158,
+     "total_T": 0.986002421842,
+     "R_plus_T_minus_1": -1.066e-14,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.1103549902,
+      -0.0426538896
+     ]
+    }
+   },
+   {
+    "wavelength_nm": 408.0,
+    "n_si_real": 5.359642,
+    "eps_line_and_substrate": 28.72576,
+    "TE": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.662044522204
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.173692213,
+       "angle_deg_in_substrate": -36.309467,
+       "T": 0.078150333174
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 9.735412,
+       "T": 0.242219226638
+      },
+      {
+       "order": 1,
+       "kx_over_k0": 4.986307787,
+       "angle_deg_in_substrate": 68.48842,
+       "T": 0.017585917985
+      }
+     ],
+     "total_R": 0.662044522204,
+     "total_T": 0.337955477796,
+     "R_plus_T_minus_1": -2.442e-15,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.8108193585,
+      0.067944757
+     ]
+    },
+    "TM": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.030237341758
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.173692213,
+       "angle_deg_in_substrate": -36.309467,
+       "T": 0.659447756965
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 9.735412,
+       "T": 0.205098435878
+      },
+      {
+       "order": 1,
+       "kx_over_k0": 4.986307787,
+       "angle_deg_in_substrate": 68.48842,
+       "T": 0.105216465399
+      }
+     ],
+     "total_R": 0.030237341758,
+     "total_T": 0.969762658242,
+     "R_plus_T_minus_1": -2.022e-13,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.1542693183,
+      0.0802391375
+     ]
+    }
+   },
+   {
+    "wavelength_nm": 412.0,
+    "n_si_real": 5.255761,
+    "eps_line_and_substrate": 27.623026,
+    "TE": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.659366019828
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.213692213,
+       "angle_deg_in_substrate": -37.695207,
+       "T": 0.078179037538
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 9.929764,
+       "T": 0.24903500185
+      },
+      {
+       "order": 1,
+       "kx_over_k0": 5.026307787,
+       "angle_deg_in_substrate": 73.007398,
+       "T": 0.013419940784
+      }
+     ],
+     "total_R": 0.659366019828,
+     "total_T": 0.340633980172,
+     "R_plus_T_minus_1": -1.354e-14,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.8096486798,
+      0.061927661
+     ]
+    },
+    "TM": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.078570956573
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.213692213,
+       "angle_deg_in_substrate": -37.695207,
+       "T": 0.563432710608
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 9.929764,
+       "T": 0.273435169463
+      },
+      {
+       "order": 1,
+       "kx_over_k0": 5.026307787,
+       "angle_deg_in_substrate": 73.007398,
+       "T": 0.084561163355
+      }
+     ],
+     "total_R": 0.078570956573,
+     "total_T": 0.921429043427,
+     "R_plus_T_minus_1": 1.887e-14,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.2326918613,
+      0.1562864493
+     ]
+    }
+   },
+   {
+    "wavelength_nm": 416.0,
+    "n_si_real": 5.172373,
+    "eps_line_and_substrate": 26.753445,
+    "TE": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.654675731547
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.253692213,
+       "angle_deg_in_substrate": -38.980222,
+       "T": 0.078699709143
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 10.091512,
+       "T": 0.257487922114
+      },
+      {
+       "order": 1,
+       "kx_over_k0": 5.066307787,
+       "angle_deg_in_substrate": 78.376829,
+       "T": 0.009136637196
+      }
+     ],
+     "total_R": 0.654675731547,
+     "total_T": 0.345324268453,
+     "R_plus_T_minus_1": 7.772e-15,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.8071554325,
+      0.0563545859
+     ]
+    },
+    "TM": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.125907329793
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.253692213,
+       "angle_deg_in_substrate": -38.980222,
+       "T": 0.477805353099
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 10.091512,
+       "T": 0.340144257751
+      },
+      {
+       "order": 1,
+       "kx_over_k0": 5.066307787,
+       "angle_deg_in_substrate": 78.376829,
+       "T": 0.056143059356
+      }
+     ],
+     "total_R": 0.125907329793,
+     "total_T": 0.874092670207,
+     "R_plus_T_minus_1": 1.328e-13,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.3019841773,
+      0.186313946
+     ]
+    }
+   },
+   {
+    "wavelength_nm": 420.0,
+    "n_si_real": 5.098852,
+    "eps_line_and_substrate": 25.998293,
+    "TE": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.648099873153
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.293692213,
+       "angle_deg_in_substrate": -40.238246,
+       "T": 0.079853243981
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 10.238581,
+       "T": 0.272046882866
+      }
+     ],
+     "total_R": 0.648099873153,
+     "total_T": 0.351900126847,
+     "R_plus_T_minus_1": 7.105e-15,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.8035804775,
+      0.0485622213
+     ]
+    },
+    "TM": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.160378813904
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.293692213,
+       "angle_deg_in_substrate": -40.238246,
+       "T": 0.421614363587
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 10.238581,
+       "T": 0.418006822509
+      }
+     ],
+     "total_R": 0.160378813904,
+     "total_T": 0.839621186096,
+     "R_plus_T_minus_1": 1.841e-13,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.3453827686,
+      0.2027055921
+     ]
+    }
+   },
+   {
+    "wavelength_nm": 424.0,
+    "n_si_real": 5.025331,
+    "eps_line_and_substrate": 25.253952,
+    "TE": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.631805925777
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.333692213,
+       "angle_deg_in_substrate": -41.557982,
+       "T": 0.087263545586
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 10.390023,
+       "T": 0.280930528637
+      }
+     ],
+     "total_R": 0.631805925777,
+     "total_T": 0.368194074223,
+     "R_plus_T_minus_1": 5.773e-15,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.7935423441,
+      0.0457872673
+     ]
+    },
+    "TM": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.219419450499
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.333692213,
+       "angle_deg_in_substrate": -41.557982,
+       "T": 0.327736579405
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 10.390023,
+       "T": 0.452843970096
+      }
+     ],
+     "total_R": 0.219419450499,
+     "total_T": 0.780580549501,
+     "R_plus_T_minus_1": 1.157e-13,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.4160434111,
+      0.2152378464
+     ]
+    }
+   },
+   {
+    "wavelength_nm": 428.0,
+    "n_si_real": 4.954203,
+    "eps_line_and_substrate": 24.544124,
+    "TE": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.61950694553
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.373692213,
+       "angle_deg_in_substrate": -42.919945,
+       "T": 0.090589212319
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 10.540888,
+       "T": 0.289903842151
+      }
+     ],
+     "total_R": 0.61950694553,
+     "total_T": 0.38049305447,
+     "R_plus_T_minus_1": 3.109e-15,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.7857256833,
+      0.0462827846
+     ]
+    },
+    "TM": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.264922541999
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.373692213,
+       "angle_deg_in_substrate": -42.919945,
+       "T": 0.256676614945
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 10.540888,
+       "T": 0.478400843056
+      }
+     ],
+     "total_R": 0.264922541999,
+     "total_T": 0.735077458001,
+     "R_plus_T_minus_1": 7.283e-14,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.4737268307,
+      0.2012596132
+     ]
+    }
+   },
+   {
+    "wavelength_nm": 432.0,
+    "n_si_real": 4.899824,
+    "eps_line_and_substrate": 24.008271,
+    "TE": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.611549949507
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.413692213,
+       "angle_deg_in_substrate": -44.162599,
+       "T": 0.091471082611
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 10.659234,
+       "T": 0.296978967882
+      }
+     ],
+     "total_R": 0.611549949507,
+     "total_T": 0.388450050493,
+     "R_plus_T_minus_1": 1.554e-15,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.7805414228,
+      0.0480107991
+     ]
+    },
+    "TM": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.295928909628
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.413692213,
+       "angle_deg_in_substrate": -44.162599,
+       "T": 0.208990607512
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 10.659234,
+       "T": 0.495080482861
+      }
+     ],
+     "total_R": 0.295928909628,
+     "total_T": 0.704071090372,
+     "R_plus_T_minus_1": 7.572e-14,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.5133227301,
+      0.1800796614
+     ]
+    }
+   },
+   {
+    "wavelength_nm": 436.0,
+    "n_si_real": 4.845444,
+    "eps_line_and_substrate": 23.478332,
+    "TE": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.605681148246
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.453692213,
+       "angle_deg_in_substrate": -45.46082,
+       "T": 0.09096764196
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 10.780283,
+       "T": 0.303351209794
+      }
+     ],
+     "total_R": 0.605681148246,
+     "total_T": 0.394318851754,
+     "R_plus_T_minus_1": 1.377e-14,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.7766164992,
+      0.0504773352
+     ]
+    },
+    "TM": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.320387316589
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.453692213,
+       "angle_deg_in_substrate": -45.46082,
+       "T": 0.171303186985
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 10.780283,
+       "T": 0.508309496425
+      }
+     ],
+     "total_R": 0.320387316589,
+     "total_T": 0.679612683411,
+     "R_plus_T_minus_1": -1.805e-13,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.5444208812,
+      0.1548974523
+     ]
+    }
+   },
+   {
+    "wavelength_nm": 440.0,
+    "n_si_real": 4.791065,
+    "eps_line_and_substrate": 22.954307,
+    "TE": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.601847064842
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.493692213,
+       "angle_deg_in_substrate": -46.820197,
+       "T": 0.089262791835
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 10.904131,
+       "T": 0.308890143322
+      }
+     ],
+     "total_R": 0.601847064842,
+     "total_T": 0.398152935158,
+     "R_plus_T_minus_1": -3.997e-15,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.7739606821,
+      0.0532158561
+     ]
+    },
+    "TM": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.339336168091
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.493692213,
+       "angle_deg_in_substrate": -46.820197,
+       "T": 0.141475516188
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 10.904131,
+       "T": 0.519188315721
+      }
+     ],
+     "total_R": 0.339336168091,
+     "total_T": 0.660663831909,
+     "R_plus_T_minus_1": 7.061e-14,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.5682850526,
+      0.1280166671
+     ]
+    }
+   },
+   {
+    "wavelength_nm": 444.0,
+    "n_si_real": 4.740561,
+    "eps_line_and_substrate": 22.472918,
+    "TE": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.599995358975
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.533692213,
+       "angle_deg_in_substrate": -48.194883,
+       "T": 0.08662183253
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 11.021746,
+       "T": 0.313382808494
+      }
+     ],
+     "total_R": 0.599995358975,
+     "total_T": 0.400004641025,
+     "R_plus_T_minus_1": -1.554e-15,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.7725881319,
+      0.0557040166
+     ]
+    },
+    "TM": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.353286683671
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.533692213,
+       "angle_deg_in_substrate": -48.194883,
+       "T": 0.118571150054
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 11.021746,
+       "T": 0.528142166275
+      }
+     ],
+     "total_R": 0.353286683671,
+     "total_T": 0.646713316329,
+     "R_plus_T_minus_1": -1.199e-14,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.5856142611,
+      0.101698677
+     ]
+    }
+   },
+   {
+    "wavelength_nm": 448.0,
+    "n_si_real": 4.699098,
+    "eps_line_and_substrate": 22.081518,
+    "TE": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.599791221829
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.573692213,
+       "angle_deg_in_substrate": -49.508832,
+       "T": 0.083468078637
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 11.120233,
+       "T": 0.316740699534
+      }
+     ],
+     "total_R": 0.599791221829,
+     "total_T": 0.400208778171,
+     "R_plus_T_minus_1": 7.327e-15,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.7723203527,
+      0.0575542756
+     ]
+    },
+    "TM": {
+     "reflected": [
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "R": 0.362992691768
+      }
+     ],
+     "transmitted": [
+      {
+       "order": -1,
+       "kx_over_k0": -3.573692213,
+       "angle_deg_in_substrate": -49.508832,
+       "T": 0.101664012562
+      },
+      {
+       "order": 0,
+       "kx_over_k0": 0.906307787,
+       "angle_deg_in_substrate": 11.120233,
+       "T": 0.535343295671
+      }
+     ],
+     "total_R": 0.362992691768,
+     "total_T": 0.637007308232,
+     "R_plus_T_minus_1": -1.377e-13,
+     "efficiency_outside_listed_orders": 0.0,
+     "zeroth_order_r": [
+      -0.597444371,
+      0.077800484
+     ]
+    }
+   }
+  ],
+  "zeroth_order_r_note": "TE: r_s, TM: r_p, both n - ik convention (here every medium is lossless, so this is only the time convention: the n + ik values are the complex conjugates)"
+ }
+}
