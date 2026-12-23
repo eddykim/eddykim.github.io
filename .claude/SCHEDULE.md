@@ -104,7 +104,7 @@
 | 2027-01-12 | 화 | ptycho-near-field-tomography-bragg | 계산 이미징과 타이코그래피 17편 | 한·영 | 푸시됨 |
 | 2027-01-14 | 목 | ocd-rcwa-fourier-modes | 광학 임계치수 계측(OCD) 2편 | 한·영 | 푸시됨 |
 | 2027-01-16 | 토 | ptycho-phase-unwrapping | 계산 이미징과 타이코그래피 18편(마지막) | 한·영 | 푸시됨 |
-| 2027-01-18 | 월 | ocd-rcwa-tm-factorization | 광학 임계치수 계측(OCD) 3편 | 한·영 | 미커밋 |
+| 2027-01-18 | 월 | ocd-rcwa-tm-factorization | 광학 임계치수 계측(OCD) 3편 | 한·영 | 푸시됨 |
 | 2027-01-20 | 수 | | | | |
 | 2027-01-22 | 금 | | | | |
 | 2027-01-24 | 일 | | | | |
